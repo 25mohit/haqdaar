@@ -407,7 +407,9 @@ export default function Questionnaire() {
             submitFailed ? t(langCode, "error.generic") : undefined
           }
           primary={{
-            label: t(langCode, isLastVisibleStep ? "nav.submit" : "nav.next"),
+            label: submitting
+              ? t(langCode, "status.sending")
+              : t(langCode, isLastVisibleStep ? "nav.submit" : "nav.next"),
             disabled: !answers.stateCode || submitting,
             onClick: () => {
               if (answers.stateCode) commitAndAdvance({});

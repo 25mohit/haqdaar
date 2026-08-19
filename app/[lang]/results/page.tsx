@@ -50,7 +50,22 @@ export default function ResultsPage() {
   // Nothing has been read yet (first paint, effect not yet run). Render nothing rather
   // than flash the empty-state screen.
   if (pending === undefined) {
-    return <div dir={dir} className="min-h-[60vh]" />;
+    // Not an empty div: a person on a slow phone sees a blank screen and assumes the app
+    // broke. This is announced too, so it is not a purely visual reassurance.
+    return (
+      <div
+        dir={dir}
+        role="status"
+        aria-live="polite"
+        className="measure flex min-h-[50vh] flex-col items-center justify-center gap-4 px-5"
+      >
+        <span
+          aria-hidden="true"
+          className="size-10 animate-spin rounded-full border-4 border-border border-t-accent motion-reduce:animate-none"
+        />
+        <p className="text-lg text-text-muted">{t(langCode, "status.loading")}</p>
+      </div>
+    );
   }
 
   // A hard refresh, a direct visit, or a second read: there is nothing to show. This must

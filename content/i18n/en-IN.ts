@@ -63,6 +63,8 @@ const messages: Record<MessageKey, string> = {
   "nav.exit": "Start again",
   "results.print": "Print this list",
   "results.title": "What you may be able to get",
+  "status.loading": "Loading…",
+  "status.sending": "Sending…",
 };
 
 export default messages;

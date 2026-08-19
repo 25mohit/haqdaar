@@ -66,6 +66,8 @@ const messages: Record<MessageKey, string> = {
   "nav.exit": "மீண்டும் தொடங்கு",
   "results.print": "இந்தப் பட்டியலை அச்சிடுங்கள்",
   "results.title": "உங்களுக்கு என்ன கிடைக்கக்கூடும்",
+  "status.loading": "ஏற்றுகிறது…",
+  "status.sending": "அனுப்புகிறது…",
 };
 
 export default messages;

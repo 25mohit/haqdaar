@@ -66,6 +66,8 @@ const messages: Record<MessageKey, string> = {
   "nav.exit": "دوبارہ شروع کریں",
   "results.print": "یہ فہرست پرنٹ کریں",
   "results.title": "آپ کو کیا مل سکتا ہے",
+  "status.loading": "لوڈ ہو رہا ہے…",
+  "status.sending": "بھیجا جا رہا ہے…",
 };
 
 export default messages;
