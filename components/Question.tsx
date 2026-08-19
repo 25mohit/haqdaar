@@ -131,7 +131,7 @@ export default function Question({
             className="sheen pop mt-7 inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-[var(--radius-lg)] bg-accent-fill px-6 py-4 text-xl font-bold text-accent-text shadow-[var(--shadow-sm)] hover:bg-accent-fill-hover disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
           >
             {primary.label}
-            <ArrowRight aria-hidden="true" className="size-6 rtl:rotate-180" strokeWidth={2.2} />
+            <ArrowRight aria-hidden="true" className="size-6 rtl:rotate-180" strokeWidth={2} />
           </button>
         )}
       </div>

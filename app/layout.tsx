@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Plus_Jakarta_Sans, Geist, Geist_Mono } from "next/font/google";
 import {
@@ -18,6 +18,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
 import SiteFooter from "@/components/SiteFooter";
+import { t } from "@/content/i18n";
 import { APP_NAME } from "@/lib/config";
 import { LANG_HEADER, getLanguage } from "@/lib/languages";
 import "./globals.css";
@@ -159,10 +160,33 @@ const SCRIPT_FONT_VARIABLES = [
   notoArabic.variable,
 ].join(" ");
 
-export const metadata: Metadata = {
-  title: APP_NAME,
-  description: "Find out what government support you may be entitled to.",
+/**
+ * Title and description are generated per request from the locale the middleware
+ * resolved, so a Tamil visitor's browser tab, bookmark and shared link are all in Tamil
+ * rather than in English. `app.tagline` already exists in all thirteen languages.
+ */
+/**
+ * Theme colour matches --bg in each theme, so the browser chrome does not fight the page.
+ * It lives in `viewport` rather than `metadata` — Next moved it there, and leaving it in
+ * metadata emits a build warning and is ignored.
+ */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eeedff" },
+    { media: "(prefers-color-scheme: dark)", color: "#14152a" },
+  ],
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const requestHeaders = await headers();
+  const langCode = requestHeaders.get(LANG_HEADER) ?? "en-IN";
+  return {
+    title: APP_NAME,
+    description: t(langCode, "app.tagline"),
+    applicationName: APP_NAME,
+    icons: { icon: "/favicon.ico" },
+  };
+}
 
 /**
  * `children` is typed explicitly rather than via Next's generated `LayoutProps<"/">`: that

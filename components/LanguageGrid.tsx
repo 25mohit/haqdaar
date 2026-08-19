@@ -33,7 +33,7 @@ export default function LanguageGrid({
                 title={verifiedLabel}
                 aria-label={verifiedLabel}
               >
-                <BadgeCheck aria-hidden="true" className="size-5" strokeWidth={2.2} />
+                <BadgeCheck aria-hidden="true" className="size-5" strokeWidth={2} />
               </span>
             )}
             <span className="text-xl font-semibold leading-tight text-text">
