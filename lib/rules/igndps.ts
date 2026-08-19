@@ -8,10 +8,11 @@ import type { Scheme } from "@/lib/rules/types";
  * conflicting figures from state mirrors (age 18-79 nearly everywhere; a
  * central benefit of Rs.300 in most states but Rs.200 in two Madhya
  * Pradesh districts). The encoding brief's ruling of 18-59 and Rs.300
- * instead follows the live nsap.dord.gov.in portal's own text, verified in
- * the ignoaps research note (research/ignoaps.md) after that portal's
- * replacement domain was discovered — that source is cited here,
- * superseding the state-mirror figures.
+ * instead follows the live nsap.dord.gov.in portal's own eligibility text —
+ * the controller's own direct fetch of https://nsap.dord.gov.in/, quoted
+ * verbatim in the Task 5a section of
+ * .superpowers/sdd/2026-08-19-haqdaar/progress.md — superseding the
+ * state-mirror figures.
  *
  * Criteria omitted for lack of an official source:
  * - No disability-percentage test. The ministry's own wording is "severe
@@ -46,12 +47,12 @@ const scheme: Scheme = {
   ],
   stateTopUpPossible: true,
   sources: [
-    { url: "https://nsap.dord.gov.in/circular.do?method=faq", checkedOn: "2026-08-19" },
     { url: "https://nsap.dord.gov.in/", checkedOn: "2026-08-19" },
     {
       url: "https://khargone.nic.in/en/scheme/indira-gandhi-national-disabled-pension-scheme/",
       checkedOn: "2026-08-19",
     },
+    { url: "https://lsgkerala.gov.in/en/welfarepension/ipcp", checkedOn: "2026-08-19" },
   ],
   criteria: [
     {

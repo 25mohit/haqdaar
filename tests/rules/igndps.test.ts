@@ -60,4 +60,10 @@ describe("igndps", () => {
     const [d] = evaluate({ ...base, disabilityPercent: 10 }, [scheme]);
     expect(d.failed).not.toContain("hasDisabilityCertificate");
   });
+
+  it("is a near miss, never not-eligible, for someone with no ration card", () => {
+    const [d] = evaluate({ ...base, rationCard: "none" }, [scheme]);
+    expect(d.failed).toContain("bpl");
+    expect(d.outcome).toBe("near_miss");
+  });
 });

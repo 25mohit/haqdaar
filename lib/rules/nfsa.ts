@@ -20,8 +20,8 @@ const scheme: Scheme = {
   benefit:
     "If you hold an Antyodaya (AAY) card, your household gets 35 kg of foodgrain a month. " +
     "If you hold a Priority Household (PHH) card, you get 5 kg of foodgrain per person a month. " +
-    "Foodgrain is currently free of cost under a central government notification covering " +
-    "January 2024 through December 2028.",
+    "Foodgrain is currently free of cost — Maharashtra's state food department reports this " +
+    "runs January 2024 through December 2028 under a central government notification.",
   documents: [
     "Aadhaar card for all household members",
     "Address proof",

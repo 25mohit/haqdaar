@@ -43,6 +43,30 @@ const fixture: Scheme = {
   ],
 };
 
+// A second fixture whose two criteria BOTH declare withinReach — for the
+// "multiple within-reach failures still merge into a single near-miss"
+// case. `fixture` above cannot exercise this: its `lowIncome` criterion
+// declares no withinReach at all, so any scenario failing both of
+// `fixture`'s criteria falls to not_eligible instead.
+const bothWithinReach: Scheme = {
+  ...fixture,
+  id: "bothWithinReach",
+  criteria: [
+    {
+      id: "age60",
+      describe: "You are 60 or older",
+      test: (a) => a.ageYears >= 60,
+      withinReach: (a) => a.ageYears >= 57,
+    },
+    {
+      id: "bpl",
+      describe: "Your household is on the BPL list",
+      test: (a) => a.rationCard === "antyodaya" || a.rationCard === "priority",
+      withinReach: () => true,
+    },
+  ],
+};
+
 describe("evaluate", () => {
   it("qualifies when every criterion passes", () => {
     const [d] = evaluate({ ...answers, ageYears: 67 }, [fixture]);
@@ -68,6 +92,19 @@ describe("evaluate", () => {
     const [d] = evaluate({ ...answers, ageYears: 58, monthlyHouseholdIncomeInr: 9000 }, [fixture]);
     expect(d.outcome).toBe("not_eligible");
     expect(d.failed).toEqual(["age60", "lowIncome"]);
+  });
+
+  it("is a near miss when multiple failing criteria are all within reach", () => {
+    const [d] = evaluate({ ...answers, ageYears: 58, rationCard: "none" }, [bothWithinReach]);
+    expect(d.outcome).toBe("near_miss");
+    expect(d.failed).toEqual(["age60", "bpl"]);
+    expect(d.blocking?.id).toBe("age60");
+  });
+
+  it("is not eligible when one of two failing criteria declares no withinReach at all", () => {
+    const [d] = evaluate({ ...answers, ageYears: 58, monthlyHouseholdIncomeInr: 5000 }, [fixture]);
+    expect(d.outcome).toBe("not_eligible");
+    expect(d.blocking).toBeNull();
   });
 
   it("never mutates the answers it is given", () => {

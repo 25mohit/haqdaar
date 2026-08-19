@@ -54,12 +54,13 @@ describe("pmkisan", () => {
     expect(d.failed).not.toContain("notHighPensioner");
   });
 
-  it("fails notHighPensioner at the Rs.10,000 pension threshold", () => {
+  it("fails notHighPensioner at the Rs.10,000 pension threshold, but as a near miss", () => {
     const [d] = evaluate(
       { ...base, alreadyReceivesGovernmentPension: true, monthlyHouseholdIncomeInr: 10000 },
       [scheme],
     );
     expect(d.failed).toContain("notHighPensioner");
+    expect(d.outcome).toBe("near_miss");
   });
 
   it("passes notHighPensioner unconditionally when no pension is received at all", () => {

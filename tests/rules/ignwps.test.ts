@@ -55,4 +55,20 @@ describe("ignwps", () => {
     const [d] = evaluate({ ...base, ageYears: 60 }, [scheme]);
     expect(d.failed).toContain("age40to59");
   });
+
+  it("is a near miss at the bottom of the within-reach band (37)", () => {
+    const [d] = evaluate({ ...base, ageYears: 37 }, [scheme]);
+    expect(d.outcome).toBe("near_miss");
+  });
+
+  it("is not eligible just below the within-reach band (36)", () => {
+    const [d] = evaluate({ ...base, ageYears: 36 }, [scheme]);
+    expect(d.outcome).toBe("not_eligible");
+  });
+
+  it("is a near miss, never not-eligible, for someone with no ration card", () => {
+    const [d] = evaluate({ ...base, rationCard: "none" }, [scheme]);
+    expect(d.failed).toContain("bpl");
+    expect(d.outcome).toBe("near_miss");
+  });
 });

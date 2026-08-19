@@ -7,11 +7,12 @@ import type { Scheme } from "@/lib/rules/types";
  * could not reach nsap.nic.in (DNS dead) and recorded two conflicting
  * figures from state mirrors — 40-79 (Maharashtra, Nagaland, Assam) and
  * 40-64 (a 2009 West Bengal order). The encoding brief's ruling of 40-59
- * instead follows the live nsap.dord.gov.in portal's own text, verified in
- * the ignoaps research note (research/ignoaps.md) after that portal's
- * replacement domain was discovered — that source is cited here for the
- * age range and the Rs.300 benefit figure, superseding both state-mirror
- * values. The 2009 West Bengal order is not encoded.
+ * instead follows the live nsap.dord.gov.in portal's own eligibility text —
+ * the controller's own direct fetch of https://nsap.dord.gov.in/, quoted
+ * verbatim in the Task 5a section of
+ * .superpowers/sdd/2026-08-19-haqdaar/progress.md — superseding both
+ * state-mirror values for the age range and the Rs.300 benefit figure.
+ * The 2009 West Bengal order is not encoded.
  *
  * Criteria omitted for lack of an official source:
  * - No "already receives another pension" exclusion — claimed on aggregator
@@ -40,7 +41,6 @@ const scheme: Scheme = {
   ],
   stateTopUpPossible: true,
   sources: [
-    { url: "https://nsap.dord.gov.in/circular.do?method=faq", checkedOn: "2026-08-19" },
     { url: "https://nsap.dord.gov.in/", checkedOn: "2026-08-19" },
     {
       url: "https://prd.wb.gov.in/services/resources/Notification/05100010.pdf",

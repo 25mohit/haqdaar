@@ -14,9 +14,9 @@ export function evaluate(answers: Answers, schemes: Scheme[]): Determination[] {
       return { schemeId: scheme.id, outcome: "qualifies", failed, blocking: null };
     }
 
-    const only = failedCriteria.length === 1 ? failedCriteria[0] : null;
-    if (only?.withinReach?.(answers)) {
-      return { schemeId: scheme.id, outcome: "near_miss", failed, blocking: only };
+    const allWithinReach = failedCriteria.every((c) => c.withinReach?.(answers) === true);
+    if (allWithinReach) {
+      return { schemeId: scheme.id, outcome: "near_miss", failed, blocking: failedCriteria[0] };
     }
 
     return { schemeId: scheme.id, outcome: "not_eligible", failed, blocking: null };
