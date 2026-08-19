@@ -27,6 +27,8 @@ const messages: Record<MessageKey, string> = {
   "q.marital.single": "ఒంటరిగా ఉన్నవారు",
   "q.disability.label": "మీ దగ్గర వికలాంగ ధృవీకరణ పత్రం ఉందా?",
   "q.disability.example": "ఆ పత్రంపై ఒక శాతం రాసి ఉంటుంది",
+  "q.disabilityPercent.label": "మీ ధృవీకరణ పత్రంపై ఎంత శాతం రాసి ఉంది?",
+  "q.disabilityPercent.example": "ఉదాహరణకు: 60",
   "q.existingPension.label": "మీరు ఇప్పటికే ఏదైనా ప్రభుత్వ పింఛను పొందుతున్నారా?",
   "q.existingPension.example": "ప్రతి నెలా మీ బ్యాంకు ఖాతాలోకి వచ్చే డబ్బు",
   "q.state.label": "మీరు ఏ రాష్ట్రంలో నివసిస్తున్నారు?",

@@ -27,6 +27,8 @@ const messages: Record<MessageKey, string> = {
   "q.marital.single": "தனியாக இருப்பவர்",
   "q.disability.label": "உங்களிடம் மாற்றுத்திறனாளி சான்றிதழ் உள்ளதா?",
   "q.disability.example": "அந்த சான்றிதழில் ஒரு சதவீதம் இருக்கும்",
+  "q.disabilityPercent.label": "உங்கள் சான்றிதழில் எத்தனை சதவீதம் இருக்கிறது?",
+  "q.disabilityPercent.example": "உதாரணமாக: 60",
   "q.existingPension.label": "நீங்கள் ஏற்கனவே ஏதேனும் அரசு ஓய்வூதியம் பெறுகிறீர்களா?",
   "q.existingPension.example": "ஒவ்வொரு மாதமும் உங்கள் வங்கிக் கணக்கிற்கு வரும் பணம்",
   "q.state.label": "நீங்கள் எந்த மாநிலத்தில் வசிக்கிறீர்கள்?",

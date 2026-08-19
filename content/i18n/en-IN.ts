@@ -24,6 +24,8 @@ const messages: Record<MessageKey, string> = {
   "q.marital.single": "Single",
   "q.disability.label": "Do you have a disability certificate?",
   "q.disability.example": "The certificate shows a percentage on it",
+  "q.disabilityPercent.label": "What percentage does your disability certificate show?",
+  "q.disabilityPercent.example": "For example: 60",
   "q.existingPension.label": "Do you already receive any government pension?",
   "q.existingPension.example": "Money that comes to your bank account every month",
   "q.state.label": "Which state do you live in?",

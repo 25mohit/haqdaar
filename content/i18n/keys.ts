@@ -10,6 +10,7 @@ export const KEYS = [
   "q.marital.label", "q.marital.example",
   "q.marital.married", "q.marital.widowed", "q.marital.single",
   "q.disability.label", "q.disability.example",
+  "q.disabilityPercent.label", "q.disabilityPercent.example",
   "q.existingPension.label", "q.existingPension.example",
   "q.state.label", "q.state.example",
   "nav.next", "nav.back", "nav.submit", "nav.yes", "nav.no",

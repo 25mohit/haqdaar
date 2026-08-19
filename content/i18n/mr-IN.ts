@@ -27,6 +27,8 @@ const messages: Record<MessageKey, string> = {
   "q.marital.single": "एकटे",
   "q.disability.label": "तुमच्याकडे अपंगत्व प्रमाणपत्र आहे का?",
   "q.disability.example": "त्या प्रमाणपत्रावर एक टक्केवारी लिहिलेली असते",
+  "q.disabilityPercent.label": "तुमच्या प्रमाणपत्रावर किती टक्केवारी लिहिली आहे?",
+  "q.disabilityPercent.example": "उदाहरणार्थ: 60",
   "q.existingPension.label": "तुम्हाला आधीच कोणतीही सरकारी पेन्शन मिळते का?",
   "q.existingPension.example": "दर महिन्याला तुमच्या बँक खात्यात येणारे पैसे",
   "q.state.label": "तुम्ही कोणत्या राज्यात राहता?",

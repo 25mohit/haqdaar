@@ -27,6 +27,8 @@ const messages: Record<MessageKey, string> = {
   "q.marital.single": "ಒಂಟಿ",
   "q.disability.label": "ನಿಮ್ಮ ಬಳಿ ಅಂಗವೈಕಲ್ಯ ಪ್ರಮಾಣಪತ್ರ ಇದೆಯೇ?",
   "q.disability.example": "ಆ ಪ್ರಮಾಣಪತ್ರದಲ್ಲಿ ಒಂದು ಶೇಕಡಾವಾರು ಬರೆದಿರುತ್ತದೆ",
+  "q.disabilityPercent.label": "ನಿಮ್ಮ ಪ್ರಮಾಣಪತ್ರದಲ್ಲಿ ಎಷ್ಟು ಶೇಕಡಾವಾರು ಬರೆದಿದೆ?",
+  "q.disabilityPercent.example": "ಉದಾಹರಣೆಗೆ: 60",
   "q.existingPension.label": "ನೀವು ಈಗಾಗಲೇ ಯಾವುದಾದರೂ ಸರ್ಕಾರಿ ಪಿಂಚಣಿ ಪಡೆಯುತ್ತಿದ್ದೀರಾ?",
   "q.existingPension.example": "ಪ್ರತಿ ತಿಂಗಳು ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಬರುವ ಹಣ",
   "q.state.label": "ನೀವು ಯಾವ ರಾಜ್ಯದಲ್ಲಿ ವಾಸಿಸುತ್ತೀರಿ?",

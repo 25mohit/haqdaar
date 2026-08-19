@@ -272,7 +272,11 @@ export default function Questionnaire() {
     case "hasDisability":
       return booleanStep("hasDisability", "q.disability.label", "q.disability.example");
     case "disabilityPercent":
-      return numberStep("disabilityPercent", "q.disability.label", "q.disability.example");
+      return numberStep(
+        "disabilityPercent",
+        "q.disabilityPercent.label",
+        "q.disabilityPercent.example",
+      );
     case "alreadyReceivesGovernmentPension":
       return booleanStep(
         "alreadyReceivesGovernmentPension",

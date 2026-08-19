@@ -27,6 +27,8 @@ const messages: Record<MessageKey, string> = {
   "q.marital.single": "अकेले",
   "q.disability.label": "क्या आपके पास विकलांगता प्रमाण पत्र है?",
   "q.disability.example": "प्रमाण पत्र पर एक प्रतिशत लिखा होता है",
+  "q.disabilityPercent.label": "प्रमाण पत्र पर कितना प्रतिशत लिखा है?",
+  "q.disabilityPercent.example": "उदाहरण के लिए: 60",
   "q.existingPension.label": "क्या आपको पहले से कोई सरकारी पेंशन मिलती है?",
   "q.existingPension.example": "वह पैसा जो हर महीने आपके बैंक खाते में आता है",
   "q.state.label": "आप किस राज्य में रहते हैं?",
