@@ -99,7 +99,7 @@ function TrustBadges() {
         return (
           <li
             key={badge.key}
-            className="flex items-center gap-2 rounded-full border border-accent-soft-border bg-accent-soft px-4 py-2 text-accent"
+            className="pill border border-accent-soft-border bg-accent-soft text-accent"
           >
             <Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={2} />
             <span className="text-base font-semibold leading-tight">
@@ -120,7 +120,7 @@ export default function Home() {
     <div className="w-full">
       {/* Hero */}
       <section className="aurora border-b border-border">
-        <div className="measure flex flex-col items-center px-5 py-14 text-center sm:py-20">
+        <div className="measure flex flex-col items-center px-5 py-12 text-center sm:py-16">
           <div className="flex w-full flex-col items-center">
           <TrustBadges />
 
@@ -138,7 +138,7 @@ export default function Home() {
             </h2>
             <LanguageGrid
               verifiedLabel={`${VERIFIED_LABEL.hi} — ${VERIFIED_LABEL.en}`}
-              className="mt-4"
+              className="mt-5"
             />
 
             {/* The caveat sits beside the choice it applies to, not at the foot of the page. */}
@@ -151,11 +151,11 @@ export default function Home() {
             </Notice>
           </div>
 
-          <dl className="mt-10 grid grid-cols-3 gap-3">
+          <dl className="mt-10 grid w-full grid-cols-3 items-stretch gap-3">
             {STATS.map((stat) => (
               <div
                 key={stat.value}
-                className="card flex flex-col items-center px-2 py-4 text-center"
+                className="card flex h-full flex-col items-center justify-center gap-1 px-2 py-5 text-center"
               >
                 <dt className="font-display text-4xl font-extrabold tabular-nums leading-none text-accent">
                   <CountUp value={Number(stat.value)} />
@@ -221,7 +221,7 @@ export default function Home() {
       </section>
 
       {/* How it works — a real sequence, so it is numbered and visually connected. */}
-      <section className="measure px-5 py-14">
+      <section className="measure px-5 py-12">
         <ol className="relative">
           {STEPS.map((step, index) => (
             <li key={step.title.en} className="relative flex gap-5 pb-8 last:pb-0">
@@ -239,7 +239,7 @@ export default function Home() {
               )}
               <span
                 aria-hidden="true"
-                className="relative z-10 grid size-11 shrink-0 place-items-center rounded-full bg-accent-fill font-display text-xl font-extrabold tabular-nums text-accent-text shadow-[var(--shadow-sm)]"
+                className="bubble relative z-10 bg-accent-fill font-display text-xl font-extrabold tabular-nums text-accent-text shadow-[var(--shadow-sm)]"
               >
                 {index + 1}
               </span>
@@ -258,7 +258,7 @@ export default function Home() {
 
       {/* The six schemes, named and priced from the registry rather than retyped. */}
       <section className="border-y border-border bg-bg-elevated">
-        <div className="measure px-5 py-14">
+        <div className="measure px-5 py-12">
           <h2 className="font-display text-center text-2xl font-extrabold text-text sm:text-3xl">
             <Pair text={SCHEMES_HEADING} />
           </h2>
@@ -298,14 +298,14 @@ export default function Home() {
       </section>
 
       {/* Why you can trust it */}
-      <section className="measure px-5 py-14">
-        <div className="grid gap-5 sm:grid-cols-2">
+      <section className="measure px-5 py-12">
+        <div className="grid items-stretch gap-4 sm:grid-cols-2">
           {TRUST.map((item, index) => (
-            <Reveal key={item.title.en} delay={index * 80} className="card pop p-6">
+            <Reveal key={item.title.en} delay={index * 80} className="card pop h-full p-6">
               {(() => {
                 const Icon = TRUST_ICON[item.key];
                 return (
-                  <span className="grid size-11 place-items-center rounded-[var(--radius-md)] bg-accent-soft text-accent">
+                  <span className="bubble bubble-square bg-accent-soft text-accent">
                     <Icon aria-hidden="true" className="size-6" strokeWidth={2} />
                   </span>
                 );

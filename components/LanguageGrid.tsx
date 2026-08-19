@@ -18,14 +18,14 @@ export default function LanguageGrid({
   className?: string;
 }) {
   return (
-    <ul className={`grid grid-cols-2 gap-3 sm:grid-cols-3 ${className}`}>
+    <ul className={`grid grid-cols-2 items-stretch gap-3 sm:grid-cols-3 ${className}`}>
       {LANGUAGES.map((lang) => (
         <li key={lang.code}>
           <Link
             href={`/${lang.code}/questions`}
             lang={lang.code}
             dir={lang.rtl ? "rtl" : "ltr"}
-            className="card pop relative flex min-h-[3.5rem] flex-col items-center justify-center gap-0.5 px-3 py-4 text-center no-underline"
+            className="card pop relative flex h-full min-h-[4.5rem] flex-col items-center justify-center gap-0.5 px-3 py-3 text-center no-underline"
           >
             {lang.nativeSpeakerReviewed && (
               <span

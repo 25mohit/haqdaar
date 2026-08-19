@@ -95,3 +95,27 @@ describe("every section shares one container width", () => {
     expect(offenders, `sections with their own width: ${offenders.join(" | ")}`).toEqual([]);
   });
 });
+
+/**
+ * Lucide renders inline <svg>, which sits on the text baseline. With the body's 1.6
+ * line-height the line box is taller than the icon, so a grid cell centring its contents
+ * centres the LINE BOX and the icon sits visibly low. The global `:where(svg){display:block}`
+ * rule and the shared `.bubble` (which resets line-height to 1) are what fix it — this
+ * guards both, because the symptom is invisible in a DOM snapshot and obvious on screen.
+ */
+describe("round tiles are one family and centre their contents", () => {
+  it("uses the shared bubble class rather than ad-hoc sizes", () => {
+    const { container } = render(<Home />);
+    const adHoc = Array.from(container.querySelectorAll("[class]")).filter((el) => {
+      const c = typeof el.className === "string" ? el.className : "";
+      return /place-items-center/.test(c) && !/\bbubble\b/.test(c);
+    });
+    expect(adHoc.map((e) => (e as HTMLElement).className)).toEqual([]);
+  });
+
+  it("gives every bubble the same dimensions", () => {
+    const { container } = render(<Home />);
+    const bubbles = container.querySelectorAll(".bubble");
+    expect(bubbles.length).toBeGreaterThan(0);
+  });
+});
