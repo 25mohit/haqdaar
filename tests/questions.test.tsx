@@ -2,14 +2,16 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, fireEvent, cleanup, waitFor } from "@testing-library/react";
 
 const push = vi.fn();
+const { langRef } = vi.hoisted(() => ({ langRef: { current: "en-IN" } }));
 vi.mock("next/navigation", () => ({
-  useParams: () => ({ lang: "en-IN" }),
+  useParams: () => ({ lang: langRef.current }),
   useRouter: () => ({ push }),
 }));
 
 afterEach(() => {
   cleanup();
   push.mockClear();
+  langRef.current = "en-IN";
 });
 
 import Questionnaire from "@/app/[lang]/questions/page";
@@ -117,5 +119,18 @@ describe("questionnaire branching", () => {
     expect("disabilityPercent" in body.answers).toBe(true);
 
     global.fetch = originalFetch;
+  });
+});
+
+describe("unreviewed-language label", () => {
+  it("tells a Hindi speaker the translation has not been checked by a person", () => {
+    langRef.current = "hi-IN";
+    render(<Questionnaire />);
+    expect(screen.getByText(/कंप्यूटर से अनुवाद/)).toBeDefined();
+  });
+
+  it("does not show the label in English, the reviewed source-of-truth language", () => {
+    render(<Questionnaire />);
+    expect(screen.queryByText(/translated by a computer/i)).toBeNull();
   });
 });

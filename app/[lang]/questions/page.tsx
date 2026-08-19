@@ -127,6 +127,12 @@ export default function Questionnaire() {
 
   const stepId = STEP_IDS[stepIndex];
   const backLabel = t(langCode, "nav.back");
+  // The spec requires unreviewed languages to be labelled as such. Twelve of the thirteen
+  // i18n files are machine-translated and say so in a source comment, which nobody using
+  // the app can see; this is the same fact, on the screen.
+  const notice = language.nativeSpeakerReviewed
+    ? undefined
+    : t(langCode, "language.unreviewed");
   const onBack =
     stepIndex === 0
       ? undefined
@@ -196,6 +202,7 @@ export default function Questionnaire() {
         example={t(langCode, exampleKey)}
         backLabel={backLabel}
         onBack={onBack}
+        notice={notice}
         primary={{
           label: t(langCode, isLastVisibleStep ? "nav.submit" : "nav.next"),
           disabled: !valid || submitting,
@@ -214,7 +221,14 @@ export default function Questionnaire() {
     options: { value: string; key: MessageKey }[],
   ) {
     return (
-      <Question dir={dir} label={t(langCode, labelKey)} example={t(langCode, exampleKey)} backLabel={backLabel} onBack={onBack}>
+      <Question
+        dir={dir}
+        label={t(langCode, labelKey)}
+        example={t(langCode, exampleKey)}
+        backLabel={backLabel}
+        onBack={onBack}
+        notice={notice}
+      >
         <ChoiceButtons
           options={options.map((o) => ({ value: o.value, label: t(langCode, o.key) }))}
           selected={answers[field]}
@@ -232,7 +246,14 @@ export default function Questionnaire() {
     const patchForNo: PartialAnswers =
       field === "hasDisability" ? { hasDisability: false, disabilityPercent: null } : { [field]: false };
     return (
-      <Question dir={dir} label={t(langCode, labelKey)} example={t(langCode, exampleKey)} backLabel={backLabel} onBack={onBack}>
+      <Question
+        dir={dir}
+        label={t(langCode, labelKey)}
+        example={t(langCode, exampleKey)}
+        backLabel={backLabel}
+        onBack={onBack}
+        notice={notice}
+      >
         <ChoiceButtons
           options={[
             { value: "yes", label: t(langCode, "nav.yes") },
@@ -292,6 +313,7 @@ export default function Questionnaire() {
           example={t(langCode, "q.state.example")}
           backLabel={backLabel}
           onBack={onBack}
+          notice={notice}
           primary={{
             label: t(langCode, isLastVisibleStep ? "nav.submit" : "nav.next"),
             disabled: !answers.stateCode || submitting,

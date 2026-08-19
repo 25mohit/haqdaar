@@ -3,14 +3,16 @@ import { render, screen, cleanup, waitFor } from "@testing-library/react";
 import SchemeCard from "@/components/SchemeCard";
 
 const push = vi.fn();
+const { langRef } = vi.hoisted(() => ({ langRef: { current: "en-IN" } }));
 vi.mock("next/navigation", () => ({
-  useParams: () => ({ lang: "en-IN" }),
+  useParams: () => ({ lang: langRef.current }),
   useRouter: () => ({ push }),
 }));
 
 afterEach(() => {
   cleanup();
   push.mockClear();
+  langRef.current = "en-IN";
 });
 
 import ResultsPage from "@/app/[lang]/results/page";
@@ -133,5 +135,21 @@ describe("ResultsPage with pending results", () => {
     expect(
       screen.getByText(/Check your name in the 2011 deprivation census list/),
     ).toBeDefined();
+  });
+});
+
+describe("ResultsPage unreviewed-language label", () => {
+  it("labels an unreviewed language on the results screen too, not only the questionnaire", async () => {
+    langRef.current = "ta-IN";
+    setPendingResults({ results: [result], langCode: "ta-IN" });
+    render(<ResultsPage />);
+    await waitFor(() => expect(screen.getByText(/கணினியால் மொழிபெயர்/)).toBeDefined());
+  });
+
+  it("shows no such label in English", async () => {
+    setPendingResults({ results: [result], langCode: "en-IN" });
+    render(<ResultsPage />);
+    await waitFor(() => expect(screen.getByText("Fixture Pension")).toBeDefined());
+    expect(screen.queryByText(/translated by a computer/i)).toBeNull();
   });
 });

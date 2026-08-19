@@ -22,6 +22,7 @@ export const KEYS = [
   "results.source", "results.checkedOn", "results.stateTopUp",
   "results.disclaimer",
   "results.empty.message", "results.empty.action",
+  "language.unreviewed",
   "error.generic",
 ] as const;
 

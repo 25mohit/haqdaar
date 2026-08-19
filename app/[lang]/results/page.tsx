@@ -79,7 +79,10 @@ export default function ResultsPage() {
           </section>
         );
       })}
-      <p className="text-xl text-gray-600">{t(langCode, "results.disclaimer")}</p>
+      <p className="text-xl text-gray-700">{t(langCode, "results.disclaimer")}</p>
+      {!language.nativeSpeakerReviewed && (
+        <p className="text-lg text-gray-700">{t(langCode, "language.unreviewed")}</p>
+      )}
     </div>
   );
 }

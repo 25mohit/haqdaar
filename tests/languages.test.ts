@@ -24,6 +24,16 @@ describe("languages", () => {
     }
   });
 
+  it("flags every language except English as not yet reviewed by a native speaker", () => {
+    // This mechanically locks the spec constraint "unreviewed languages are labelled as
+    // such". Flipping a flag to true is then a deliberate, reviewable diff that has to be
+    // made at the same time as the i18n file's own `Native-speaker reviewed:` header.
+    for (const lang of LANGUAGES) {
+      expect(lang.nativeSpeakerReviewed, `${lang.code}`).toBe(lang.code === "en-IN");
+    }
+    expect(LANGUAGES.filter((l) => !l.nativeSpeakerReviewed)).toHaveLength(12);
+  });
+
   it("recognises supported codes only", () => {
     expect(isSupported("ta-IN")).toBe(true);
     expect(isSupported("fr-FR")).toBe(false);

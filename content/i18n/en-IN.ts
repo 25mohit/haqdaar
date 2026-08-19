@@ -51,6 +51,7 @@ const messages: Record<MessageKey, string> = {
   "results.empty.message":
     "We could not find your answers. This can happen after a refresh. Please answer the questions again.",
   "results.empty.action": "Start again",
+  "language.unreviewed": "This language was translated by a computer. Nobody who speaks it has checked it yet, so some words may be wrong.",
   "error.generic": "Something went wrong. Please try again.",
 };
 

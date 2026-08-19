@@ -122,7 +122,8 @@ most mistakes before you touch anything else.
 
 1. Add a row to `LANGUAGES` in [`lib/languages.ts`](lib/languages.ts): BCP-47 `code`,
    `englishName`, `nativeLabel` (the label shown on the picker, in the language's own
-   script), and `rtl` (`true` only for Urdu today).
+   script), `rtl` (`true` only for Urdu today), and `nativeSpeakerReviewed` (`false` until
+   a native speaker has genuinely read the whole translation file).
 2. Create `content/i18n/<code>.ts` exporting a `Record<MessageKey, string>` — every key
    listed in [`content/i18n/keys.ts`](content/i18n/keys.ts) must have a non-empty
    translation. `tests/i18n.test.ts` enforces both "every language has a table" and "every
@@ -133,7 +134,13 @@ most mistakes before you touch anything else.
 4. Start the file with a `Native-speaker reviewed: NO — machine-translated. Must be
    reviewed by a native speaker before this language is offered to a real user.` comment
    (or `YES` once it genuinely has been) — every existing non-English file in
-   `content/i18n/` carries this today. See [Language status](#language-status).
+   `content/i18n/` carries this today. The comment and the `nativeSpeakerReviewed` flag
+   from step 1 are the same fact and must be flipped together: the comment is for whoever
+   reads the source, the flag is what puts the `language.unreviewed` notice in front of
+   the person actually using the app, on both the questionnaire and the results screen.
+   `tests/languages.test.ts` asserts that everything except `en-IN` is currently flagged
+   unreviewed, so flipping one is a deliberate diff. See
+   [Language status](#language-status).
 5. If the script isn't already covered in `app/layout.tsx`, add its Noto Sans family via
    `next/font/google`, subsetted to that script only, and add its CSS variable to the
    `--font-script-stack` list in `app/globals.css` (see
@@ -186,8 +193,13 @@ speaker. Each of those files says so at the top of the file, in a comment:
 // native speaker before this language is offered to a real user.
 ```
 
-Do not point a real user at any of the twelve non-English languages until that review has
-happened and the comment has been updated to `YES`. This applies to the fixed UI strings in
+Every one of those twelve also carries `nativeSpeakerReviewed: false` in
+[`lib/languages.ts`](lib/languages.ts), and every questionnaire screen and the results
+screen render the `language.unreviewed` notice off that flag — so the person reading the
+app is told, in their own language, that a computer translated it and nobody who speaks it
+has checked it yet. Do not point a real user at any of the twelve non-English languages
+until that review has happened, the comment has been updated to `YES`, and the flag has
+been flipped with it. This applies to the fixed UI strings in
 `content/i18n/`; it does not apply to the Claude-generated explanation prose, which is
 produced live, in the requested language, by the model described above (and which itself
 degrades to English stub text with no API key set, as it does throughout this repo's test

@@ -21,6 +21,12 @@ type QuestionProps = {
    * big action for that screen, and immediately advances.
    */
   primary?: PrimaryAction;
+  /**
+   * Rendered under the primary action when set — today, the "this language has not been
+   * checked by a native speaker" label the spec requires on every unreviewed language.
+   * It sits last so it never pushes the question or the answer control off a small screen.
+   */
+  notice?: string;
 };
 
 /**
@@ -36,6 +42,7 @@ export default function Question({
   backLabel,
   onBack,
   primary,
+  notice,
 }: QuestionProps) {
   return (
     <div dir={dir} className="mx-auto flex min-h-dvh max-w-md flex-col p-6">
@@ -63,6 +70,7 @@ export default function Question({
           {primary.label}
         </button>
       )}
+      {notice && <p className="mt-6 text-lg text-gray-700">{notice}</p>}
     </div>
   );
 }
