@@ -18,8 +18,8 @@ type SchemeCardProps = {
  * language. This is reinforcement for someone scanning, not the signal itself.
  */
 const OUTCOME_STYLE: Record<string, { band: string; rail: string }> = {
-  qualifies: { band: "bg-granted-soft", rail: "bg-granted" },
-  near_miss: { band: "bg-pending-soft", rail: "bg-pending" },
+  qualifies: { band: "bg-granted-soft", rail: "bg-granted-rail" },
+  near_miss: { band: "bg-pending-soft", rail: "bg-pending-rail" },
   not_eligible: { band: "bg-neutral-soft", rail: "bg-border-strong" },
 };
 
@@ -56,7 +56,7 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
     !failedCriteria.includes(nextStep);
 
   return (
-    <article className="card overflow-hidden">
+    <article className="card pop overflow-hidden">
       <div className={`flex gap-4 ${style.band}`}>
         <div className={`w-1.5 shrink-0 ${style.rail}`} aria-hidden="true" />
         <div className="min-w-0 flex-1 py-5 pe-5">

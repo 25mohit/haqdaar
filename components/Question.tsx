@@ -64,7 +64,7 @@ export default function Question({
           className="h-2 w-full overflow-hidden rounded-full bg-neutral-soft"
         >
           <div
-            className="h-full rounded-full bg-accent transition-[width] duration-300 ease-out"
+            className="h-full rounded-full bg-accent-fill shadow-[0_0_12px_var(--mint-glow)] transition-[width] duration-500 ease-out"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -77,7 +77,7 @@ export default function Question({
         <button
           type="button"
           onClick={onBack}
-          className="mb-6 inline-flex min-h-12 w-fit items-center gap-2 rounded-xl px-4 py-2 text-xl font-medium text-text-muted transition-colors hover:bg-neutral-soft hover:text-text"
+          className="mb-6 inline-flex min-h-12 w-fit items-center gap-2 rounded-xl px-4 py-2 text-xl font-medium text-text-muted transition-colors hover:bg-neutral-soft hover:text-text active:scale-95"
         >
           <span aria-hidden="true">&larr;</span>
           {backLabel}
@@ -100,7 +100,7 @@ export default function Question({
             type="button"
             onClick={primary.onClick}
             disabled={primary.disabled}
-            className="mt-8 min-h-14 w-full rounded-2xl bg-accent px-6 py-4 text-2xl font-semibold text-accent-text shadow-[var(--shadow-sm)] transition-all hover:bg-accent-hover hover:shadow-[var(--shadow-md)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+            className="sheen pop mt-8 min-h-14 w-full rounded-2xl bg-accent-fill px-6 py-4 text-2xl font-bold text-accent-text shadow-[var(--shadow-sm)] hover:bg-accent-fill-hover disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
           >
             {primary.label}
           </button>

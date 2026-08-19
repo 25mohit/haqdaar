@@ -16,126 +16,142 @@
 
 :root {
   /*
-   * Deep teal-green as the brand, not the default SaaS blue. It reads as civic rather than
-   * commercial, it is the colour this product's own semantics want anyway ("granted"), and
-   * it does not borrow the Indian flag's palette, which would imply an official endorsement
-   * this tool does not have. Amber is the only second hue, reserved for "you are close".
+   * Built from four given colours: mint #17E774, indigo #575A8B, pale lavender #EEEDFF,
+   * muted lavender #8E8EB1.
    *
-   * Every value below is a measured pair, not a guess: the worst ratio a person actually
-   * reads anywhere in either theme is 4.9:1.
+   * The one hard constraint they impose: mint on pale lavender is 1.43:1. It cannot carry
+   * text on a light background, and no amount of wanting it to changes that. So mint is a
+   * *fill* here — buttons, rails, the progress bar, checkbox glyphs, glows — with very dark
+   * green ink on it (9.5:1), and it becomes a text colour only in dark mode, where it hits
+   * 10.9:1. `--accent-ink` is a deep green of the same hue, derived for the places light
+   * mode needs green text.
+   *
+   * The indigo and muted lavender are used as given. The near-black text is derived from
+   * the indigo's own hue so the family stays coherent.
    */
-  --brand-50: #e9f7f4;
-  --brand-100: #c9ece5;
-  --brand-300: #5ecbb8;
-  --brand-500: #12a08a;
-  --brand-600: #0d7a69;
-  --brand-700: #0a5c50;
-  --brand-800: #07463d;
-  --brand-900: #04302a;
+  --mint: #17e774;
+  --mint-bright: #3ff08d;
+  --mint-deep: #0b7a41;
+  --mint-ink: #052915;
+  --mint-glow: rgb(23 231 116 / 0.35);
 
-  --amber-50: #fdf5e8;
-  --amber-100: #fbeacd;
-  --amber-600: #a86400;
-  --amber-700: #8a5200;
+  --indigo: #575a8b;
+  --indigo-deep: #3d3f66;
+  --lavender: #eeedff;
+  --lavender-muted: #8e8eb1;
 
-  --n-0: #ffffff;
-  --n-50: #f6f8f8;
-  --n-100: #eceff0;
-  --n-200: #dde3e3;
-  --n-300: #c3cccc;
-  --n-500: #667474;
-  --n-600: #4c5a59;
-  --n-700: #33403f;
-  --n-800: #1d2a29;
-  --n-900: #0f1a19;
-  --n-950: #080f0e;
+  --n-ink: #23243d;
+  --n-muted: #4b4e79;
+  --n-faint: #6f719c;
+  --n-border: #dcdaf3;
+  --n-border-strong: #b9b6dd;
 
-  --bg: var(--n-50);
-  --bg-elevated: var(--n-0);
-  --surface: var(--n-0);
-  --surface-raised: var(--n-0);
-  --text: var(--n-900);
-  --text-muted: var(--n-600);
-  --text-faint: var(--n-500);
-  --border: var(--n-200);
-  --border-strong: var(--n-300);
+  --bg: var(--lavender);
+  --bg-elevated: #f7f6ff;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --text: var(--n-ink);
+  --text-muted: var(--n-muted);
+  --text-faint: var(--n-faint);
+  --border: var(--n-border);
+  --border-strong: var(--n-border-strong);
 
-  --accent: var(--brand-700);
-  --accent-hover: var(--brand-800);
-  --accent-text: var(--n-0);
-  --accent-soft: var(--brand-50);
-  --accent-soft-border: var(--brand-100);
+  --accent: var(--mint-deep);
+  --accent-hover: #096433;
+  --accent-fill: var(--mint);
+  --accent-fill-hover: var(--mint-bright);
+  --accent-text: var(--mint-ink);
+  --accent-soft: #e2fced;
+  --accent-soft-border: #b4f0cd;
 
-  --granted: var(--brand-700);
-  --granted-soft: var(--brand-50);
-  --pending: var(--amber-700);
-  --pending-soft: var(--amber-50);
-  --neutral-soft: var(--n-100);
+  --granted: var(--mint-deep);
+  --granted-soft: #e2fced;
+  --granted-rail: var(--mint);
+  --pending: #8a5200;
+  --pending-soft: #fdf5e8;
+  --pending-rail: #e0a53c;
+  --neutral-soft: #e7e5f8;
 
-  --shadow-sm: 0 1px 2px rgb(8 15 14 / 0.05), 0 1px 3px rgb(8 15 14 / 0.05);
-  --shadow-md: 0 2px 4px rgb(8 15 14 / 0.04), 0 10px 24px rgb(8 15 14 / 0.08);
-  --shadow-lg: 0 4px 8px rgb(8 15 14 / 0.05), 0 24px 48px rgb(8 15 14 / 0.12);
-  --ring: 0 0 0 3px rgb(13 122 105 / 0.4);
+  --shadow-sm: 0 1px 2px rgb(35 36 61 / 0.06), 0 1px 3px rgb(35 36 61 / 0.05);
+  --shadow-md: 0 2px 4px rgb(35 36 61 / 0.05), 0 10px 24px rgb(35 36 61 / 0.10);
+  --shadow-lg: 0 4px 8px rgb(35 36 61 / 0.06), 0 24px 56px rgb(35 36 61 / 0.16);
+  --shadow-pop: 0 12px 32px rgb(35 36 61 / 0.16), 0 0 0 1px var(--accent-soft-border),
+    0 0 28px var(--mint-glow);
+  --ring: 0 0 0 3px rgb(23 231 116 / 0.55), 0 0 0 5px rgb(35 36 61 / 0.25);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: var(--n-950);
-    --bg-elevated: var(--n-900);
-    --surface: var(--n-900);
-    --surface-raised: var(--n-800);
-    --text: #eaf2f0;
-    --text-muted: #a2b3b1;
-    --text-faint: #7f918f;
-    --border: #22302e;
-    --border-strong: #354744;
+    --bg: #14152a;
+    --bg-elevated: #191b33;
+    --surface: #1e2040;
+    --surface-raised: #2a2c52;
+    --text: var(--lavender);
+    --text-muted: #adacd0;
+    --text-faint: var(--lavender-muted);
+    --border: #32345c;
+    --border-strong: #464879;
 
-    --accent: var(--brand-300);
-    --accent-hover: #7fd9c8;
-    --accent-text: var(--n-950);
-    --accent-soft: #0c211d;
-    --accent-soft-border: #16362f;
+    --accent: var(--mint);
+    --accent-hover: var(--mint-bright);
+    --accent-fill: var(--mint);
+    --accent-fill-hover: var(--mint-bright);
+    --accent-text: var(--mint-ink);
+    --accent-soft: #0d2b1e;
+    --accent-soft-border: #17472f;
 
-    --granted: var(--brand-300);
-    --granted-soft: #0c211d;
+    --granted: var(--mint);
+    --granted-soft: #0d2b1e;
+    --granted-rail: var(--mint);
     --pending: #f2b64a;
     --pending-soft: #2a1f0d;
-    --neutral-soft: #16211f;
+    --pending-rail: #f2b64a;
+    --neutral-soft: #232546;
 
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.6);
     --shadow-md: 0 2px 4px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.55);
     --shadow-lg: 0 4px 8px rgb(0 0 0 / 0.5), 0 28px 56px rgb(0 0 0 / 0.6);
-    --ring: 0 0 0 3px rgb(94 203 184 / 0.45);
+    --shadow-pop: 0 14px 36px rgb(0 0 0 / 0.6), 0 0 0 1px var(--accent-soft-border),
+      0 0 34px var(--mint-glow);
+    --ring: 0 0 0 3px rgb(23 231 116 / 0.6), 0 0 0 5px rgb(0 0 0 / 0.4);
+
   }
 }
 
 :root[data-theme="dark"] {
-    --bg: var(--n-950);
-    --bg-elevated: var(--n-900);
-    --surface: var(--n-900);
-    --surface-raised: var(--n-800);
-    --text: #eaf2f0;
-    --text-muted: #a2b3b1;
-    --text-faint: #7f918f;
-    --border: #22302e;
-    --border-strong: #354744;
+    --bg: #14152a;
+    --bg-elevated: #191b33;
+    --surface: #1e2040;
+    --surface-raised: #2a2c52;
+    --text: var(--lavender);
+    --text-muted: #adacd0;
+    --text-faint: var(--lavender-muted);
+    --border: #32345c;
+    --border-strong: #464879;
 
-    --accent: var(--brand-300);
-    --accent-hover: #7fd9c8;
-    --accent-text: var(--n-950);
-    --accent-soft: #0c211d;
-    --accent-soft-border: #16362f;
+    --accent: var(--mint);
+    --accent-hover: var(--mint-bright);
+    --accent-fill: var(--mint);
+    --accent-fill-hover: var(--mint-bright);
+    --accent-text: var(--mint-ink);
+    --accent-soft: #0d2b1e;
+    --accent-soft-border: #17472f;
 
-    --granted: var(--brand-300);
-    --granted-soft: #0c211d;
+    --granted: var(--mint);
+    --granted-soft: #0d2b1e;
+    --granted-rail: var(--mint);
     --pending: #f2b64a;
     --pending-soft: #2a1f0d;
-    --neutral-soft: #16211f;
+    --pending-rail: #f2b64a;
+    --neutral-soft: #232546;
 
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.6);
     --shadow-md: 0 2px 4px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.55);
     --shadow-lg: 0 4px 8px rgb(0 0 0 / 0.5), 0 28px 56px rgb(0 0 0 / 0.6);
-    --ring: 0 0 0 3px rgb(94 203 184 / 0.45);
+    --shadow-pop: 0 14px 36px rgb(0 0 0 / 0.6), 0 0 0 1px var(--accent-soft-border),
+      0 0 34px var(--mint-glow);
+    --ring: 0 0 0 3px rgb(23 231 116 / 0.6), 0 0 0 5px rgb(0 0 0 / 0.4);
+
 }
 
 :root {
@@ -158,6 +174,11 @@
   --color-bg-elevated: var(--bg-elevated);
   --color-text-faint: var(--text-faint);
   --color-accent-soft-border: var(--accent-soft-border);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-fill-hover: var(--accent-fill-hover);
+  --color-granted-rail: var(--granted-rail);
+  --color-pending-rail: var(--pending-rail);
+  --color-mint: var(--mint);
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-text: var(--text);
@@ -242,32 +263,6 @@ body {
   letter-spacing: -0.02em;
 }
 
-/*
- * Hero ground: a wash from the brand tint, and a fine grid that fades out downward. Both
- * are drawn from tokens, so the dark theme gets the dark version without a second rule.
- */
-.hero-ground {
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(60rem 32rem at 15% -10%, var(--accent-soft) 0%, transparent 65%),
-    radial-gradient(48rem 28rem at 105% 0%, var(--accent-soft) 0%, transparent 60%),
-    var(--bg-elevated);
-}
-
-.hero-ground::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 4rem 4rem;
-  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.5), transparent 70%);
-  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.5), transparent 70%);
-  opacity: 0.7;
-}
 
 /*
  * Sections lift into place once as they enter the viewport.
@@ -301,4 +296,137 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+/* ---------------------------------------------------------------------------
+ * Motion and depth. Everything below is cancelled wholesale by the
+ * prefers-reduced-motion block at the end of this file — nothing here is load
+ * bearing, and none of it gates content.
+ * ------------------------------------------------------------------------- */
+
+/*
+ * Aurora: three slow-drifting colour fields behind the hero, drawn from the palette. They
+ * sit on a `-1` layer inside an isolated stacking context, so they can never paint over
+ * text or intercept a tap.
+ */
+.aurora {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.aurora::before {
+  width: 40rem;
+  height: 40rem;
+  inset-block-start: -14rem;
+  inset-inline-start: -10rem;
+  background: radial-gradient(circle, var(--mint) 0%, transparent 68%);
+  animation: drift-a 22s ease-in-out infinite alternate;
+}
+
+.aurora::after {
+  width: 34rem;
+  height: 34rem;
+  inset-block-start: -8rem;
+  inset-inline-end: -12rem;
+  background: radial-gradient(circle, var(--indigo) 0%, transparent 66%);
+  animation: drift-b 26s ease-in-out infinite alternate;
+}
+
+@keyframes drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(6rem, 4rem, 0) scale(1.12); }
+}
+
+@keyframes drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.08); }
+  to   { transform: translate3d(-5rem, 5rem, 0) scale(0.95); }
+}
+
+/*
+ * The hover "pop". One utility so every interactive surface lifts identically: a rise, a
+ * slight scale, and a mint glow. `will-change` is deliberately absent — on the cheap
+ * Android hardware this audience uses, promoting a dozen cards to their own layers costs
+ * more than the animation is worth.
+ */
+.pop {
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+@media (hover: hover) {
+  .pop:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: var(--shadow-pop);
+    border-color: var(--accent-soft-border);
+  }
+}
+
+.pop:active {
+  transform: translateY(-2px) scale(0.995);
+}
+
+/* The primary action gets a light sweep across it on hover, once. */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  translate: -120% 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgb(255 255 255 / 0.45) 50%,
+    transparent 80%
+  );
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .sheen:hover::after {
+    animation: sweep 720ms ease-out;
+  }
+}
+
+@keyframes sweep {
+  to { translate: 120% 0; }
+}
+
+/* Scroll reveal, upgraded: rises and settles from slightly small. */
+.js .reveal[data-shown="false"] {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+}
+
+.reveal {
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora::before,
+  .aurora::after { animation: none; }
+  .pop, .pop:hover, .pop:active { transform: none; transition: none; }
+  .sheen::after { display: none; }
+  .js .reveal[data-shown="false"] { opacity: 1; transform: none; }
+  .reveal { transition: none; }
 }
