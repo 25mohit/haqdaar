@@ -1,6 +1,28 @@
 @import "tailwindcss";
 
+/*
+ * ONE high-contrast light theme, deliberately — there is no dark mode.
+ *
+ * `create-next-app` scaffolds a `prefers-color-scheme: dark` block that flips these two
+ * variables to near-black/near-white. None of the hand-written components were ever
+ * reconciled with it: they use fixed Tailwind colours with no `dark:` variants, so in dark
+ * mode the `text-gray-700` section headings sat at roughly 1.6:1 against the near-black
+ * background, the `text-gray-600` example text at roughly 2.2:1, and the selected choice
+ * button painted near-white on near-white. That block is removed rather than completed.
+ *
+ * The audience is on cheap Android phones where dark mode is frequently the system
+ * default, which is exactly why a half-converted dark mode is worse than none: it fails
+ * silently, for the majority, on the one thing this interface has to get right. Every
+ * colour used by the components is now checked against this single white background, and
+ * `color-scheme: light` keeps the browser from auto-darkening form controls (the numeric
+ * input) underneath it.
+ *
+ * Adding dark mode back means a `dark:` variant on every text and surface colour in
+ * `components/` and `app/`, each verified at 4.5:1 or better — not restoring these two
+ * lines.
+ */
 :root {
+  color-scheme: light;
   --background: #ffffff;
   --foreground: #171717;
 
@@ -26,13 +48,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-script-stack);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
