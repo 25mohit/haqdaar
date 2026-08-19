@@ -11,7 +11,7 @@ import type { Scheme } from "@/lib/rules/types";
  * the controller's own direct fetch of https://nsap.dord.gov.in/, quoted
  * verbatim in the Task 5a section of
  * .superpowers/sdd/2026-08-19-haqdaar/progress.md — superseding both
- * state-mirror values for the age range and the Rs.300 benefit figure.
+ * state-mirror values for the age range and the ₹300 benefit figure.
  * The 2009 West Bengal order is not encoded.
  *
  * On `commonRejections`: this scheme's research note recorded the
@@ -33,8 +33,9 @@ const scheme: Scheme = {
   id: "ignwps",
   name: "Indira Gandhi National Widow Pension Scheme (IGNWPS)",
   authority: "central",
+  benefitHeadline: "₹300 a month",
   benefit:
-    "A monthly pension of Rs.300. Many states add a top-up on top of this amount — ask your local office what your state pays.",
+    "A monthly pension of ₹300. Many states add a top-up on top of this amount — ask your local office what your state pays.",
   documents: [
     "Husband's death registration certificate",
     "Bank or post office account passbook",

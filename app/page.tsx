@@ -5,7 +5,7 @@ import CountUp from "@/components/CountUp";
 import LanguageGrid from "@/components/LanguageGrid";
 import { SCHEMES } from "@/lib/rules";
 import { APP_NAME } from "@/lib/config";
-import { IndianRupee, UserX, DatabaseZap, FileText } from "lucide-react";
+import { IndianRupee, UserX, DatabaseZap, FileText, ChevronDown } from "lucide-react";
 import {
   HERO,
   TRUST_BADGES,
@@ -240,29 +240,41 @@ export default function Home() {
         </ol>
       </section>
 
-      {/* The six schemes, named from the registry rather than retyped. */}
+      {/* The six schemes, named and priced from the registry rather than retyped. */}
       <section className="border-y border-border bg-bg-elevated">
-        <div className="mx-auto w-full max-w-3xl px-5 py-16">
-          <h2 className="font-display text-3xl font-extrabold text-text sm:text-4xl">
+        <div className="measure px-5 py-14">
+          <h2 className="font-display text-2xl font-extrabold text-text sm:text-3xl">
             <Pair text={SCHEMES_HEADING} />
           </h2>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-6 flex flex-col gap-3">
             {SCHEMES.map((scheme) => (
-              <li
-                key={scheme.id}
-                className="pop flex gap-4 rounded-2xl border border-border bg-surface p-5"
-              >
-                <span aria-hidden="true" className="mt-1 text-2xl leading-none text-accent">
-                  &#9679;
-                </span>
-                <div className="min-w-0">
-                  <h3 className="font-display text-xl font-semibold leading-snug text-text">
-                    {scheme.name}
-                  </h3>
-                  <p className="mt-1 text-lg leading-relaxed text-text-muted">
+              <li key={scheme.id}>
+                {/*
+                  A native <details> rather than a scripted accordion: it opens with no
+                  JavaScript, is keyboard operable for free, and its open state is exposed
+                  to assistive technology without an aria dance. The summary is the whole
+                  tap target, so the row is comfortably past 44px.
+                */}
+                <details className="card group overflow-hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
+                    <span className="min-w-0">
+                      <span className="font-display block text-lg font-bold leading-snug text-text">
+                        {scheme.name}
+                      </span>
+                      <span className="mt-1 inline-block rounded-[var(--radius-full)] bg-accent-soft px-3 py-1 text-base font-bold tabular-nums text-accent">
+                        {scheme.benefitHeadline}
+                      </span>
+                    </span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="size-6 shrink-0 text-text-faint transition-transform group-open:rotate-180"
+                      strokeWidth={2}
+                    />
+                  </summary>
+                  <p className="border-t border-border px-5 py-4 text-base leading-relaxed text-text-muted">
                     {scheme.benefit}
                   </p>
-                </div>
+                </details>
               </li>
             ))}
           </ul>
