@@ -1,36 +1,278 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Haqdaar
 
-## Getting Started
+Haqdaar ("the one entitled to it") is a mobile web questionnaire that tells a low-income
+older person in India which central government welfare schemes they appear to qualify for,
+in their own language, on a phone with a small screen and a slow connection.
 
-First, run the development server:
+It is built for someone who has likely never filled in a government form online: one
+question per screen, large tap targets, short plain-language text, a "how far are you from
+qualifying" answer instead of a flat no, and thirteen languages including the person's own
+script from the very first screen. There is no login and nothing is stored — see
+[No storage, no accounts](#no-storage-no-accounts) below.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**This is a research/demo build.** Twelve of its non-English languages are
+machine-translated and have not been checked by a native speaker — see
+[Language status](#language-status) before showing this to a real user in any language
+other than English.
+
+## The architectural rule: the rules decide, the model explains
+
+This is the single most important thing to understand about how the codebase is put
+together, and every other design choice follows from it.
+
+**Eligibility is decided by deterministic code, never by the language model.**
+[`lib/engine/evaluate.ts`](lib/engine/evaluate.ts) is a pure, synchronous function — no
+network call, no model, no clock — that runs a person's answers against a set of
+hand-written rule files in [`lib/rules/`](lib/rules/) and returns one of three outcomes per
+scheme:
+
+- **`qualifies`** — every criterion passed.
+- **`near_miss`** — every *failed* criterion is marked `withinReach` for this person (e.g.
+  they're 57 and the cutoff is 60 — plausibly true soon, or a paperwork gap rather than a
+  hard fact). This is deliberately a separate bucket from a flat rejection: it's the
+  difference between "you don't qualify" and "you're close, here's what would change it."
+- **`not_eligible`** — at least one failed criterion is not within reach.
+
+Each rule file (`lib/rules/ignoaps.ts`, `nfsa.ts`, `pmjay.ts`, `pmkisan.ts`, `ignwps.ts`,
+`igndps.ts`) is plain data: a list of `criteria`, each a small `test(answers) => boolean`
+plus an optional `withinReach(answers) => boolean`, together with the scheme's benefit
+amount, required documents, where to apply, common rejection reasons, and its official
+source citations. None of that is generated — it is researched and written by a person and
+reviewed like any other code change.
+
+**The language model only explains a decision that has already been made.** Once
+`evaluate()` has produced a determination, [`lib/explain/client.ts`](lib/explain/client.ts)
+asks Claude to turn the scheme's facts and the determination into a short, sixth-grade-level
+paragraph in the person's language — headline, what you get, documents, where to go, why
+people are rejected, next step. The system prompt is explicit that the model must never
+decide eligibility, never add a scheme, and never state a benefit amount that isn't in the
+input; it may only rephrase what the rules have already produced. A best-effort
+[`verify()`](lib/explain/verify.ts) pass strips any document the model might have invented
+that isn't in the rule file's own list, and both `explain()` and `verify()` are written so a
+model or network failure can never raise — they fall back to a deterministic template built
+straight from the rule file's own words (`stubExplanation` in `lib/explain/client.ts`),
+never to nothing and never to a made-up answer.
+
+This split exists because the two halves have different tolerances for being wrong. Getting
+someone's eligibility wrong can cost them a benefit they were entitled to, or send them to an
+office for nothing — that has to be deterministic and testable. Getting the *phrasing* wrong
+is a clarity problem, not a safety problem — that's exactly the kind of judgment a language
+model is good at, and where rigid template text would read as cold or confusing to someone
+with little schooling.
+
+One practical consequence: with no `ANTHROPIC_API_KEY` set (the default for local dev and
+for the whole test suite), `explain()` always takes the stub path. The app still works
+end-to-end and gives correct eligibility answers — the prose is just the plain rule-file
+sentences instead of Claude's rephrasing. This is what makes local development and CI fully
+offline.
+
+## How to add a scheme
+
+Every scheme goes through the same four-step process. Skipping a step is how a wrong
+eligibility rule ends up shipped to someone who needs it to be right.
+
+1. **Research the scheme from an official source.** Central ministry guidelines PDFs and
+   `*.gov.in` / `*.nic.in` portals only — not aggregator or news sites, which routinely
+   restate rules that were dropped, changed, or never existed at the central level in the
+   first place. `lib/rules/ignoaps.ts` documents a concrete example of this: several
+   aggregator sites list a land/asset ceiling and an "already receives another pension"
+   exclusion for IGNOAPS that do not appear anywhere in the Ministry's own guidelines, so
+   they are explicitly *not* encoded, with a comment explaining why. If a rule can't be
+   traced to an official document, it doesn't go in the rule file — see
+   [No value ships without a source](#no-value-ships-without-a-source).
+
+2. **Write the rule file.** Create `lib/rules/<schemeId>.ts` exporting a default `Scheme`
+   (the shape is in [`lib/rules/types.ts`](lib/rules/types.ts)): `id`, `name`, `authority`
+   (`"central"` or `"state"`), `benefit`, `documents`, `office`, `commonRejections`,
+   `stateTopUpPossible`, `sources` (at least one `{ url, checkedOn }`), and `criteria` (each
+   with a unique `id`, a plain-language `describe` used as source-of-truth English text, a
+   `test`, and usually a `withinReach`). Follow an existing file's structure and comment
+   style — in particular, note in a comment anything you deliberately left out and why, and
+   any state-level variation you found and how you resolved it (see the "Maharashtra"
+   comment in `lib/rules/ignoaps.ts` for the pattern).
+
+3. **Write boundary tests in both directions.** `tests/rules/<schemeId>.test.ts` should
+   assert, for every numeric threshold: a value that clearly qualifies, a value exactly at
+   the boundary, a value one unit below the boundary (should fail), and a value inside the
+   `withinReach` band beyond that (should be `near_miss`, not `not_eligible`). See
+   `tests/rules/ignoaps.test.ts` for the pattern — age 70 (qualifies), 60 (exactly at
+   threshold), 59 (fails), 57 (near miss), 56 (not eligible, just outside the reach band).
+   Also assert the scheme cites at least one `.gov.in`/`.nic.in` source with a `checkedOn`
+   date, and lists at least one document, an office, and one rejection reason.
+
+4. **Register it.** Add the import and add it to the `SCHEMES` array in
+   [`lib/rules/index.ts`](lib/rules/index.ts). `tests/rules/registry.test.ts` will then
+   enforce, for every registered scheme: no duplicate scheme or criterion ids, at least one
+   criterion and one source, every criterion has a real (>10 character) plain-language
+   description, and every source's `checkedOn` date is no earlier than the project start
+   date — a cheap trip-wire against a source citation that was copied from another scheme
+   and never actually checked.
+
+Run `npm test` after each step — the registry and per-scheme tests are fast and will catch
+most mistakes before you touch anything else.
+
+## How to add a language
+
+1. Add a row to `LANGUAGES` in [`lib/languages.ts`](lib/languages.ts): BCP-47 `code`,
+   `englishName`, `nativeLabel` (the label shown on the picker, in the language's own
+   script), and `rtl` (`true` only for Urdu today).
+2. Create `content/i18n/<code>.ts` exporting a `Record<MessageKey, string>` — every key
+   listed in [`content/i18n/keys.ts`](content/i18n/keys.ts) must have a non-empty
+   translation. `tests/i18n.test.ts` enforces both "every language has a table" and "every
+   key in every table" — an incomplete translation file fails the suite, not just a lint
+   warning.
+3. Register the new file in [`content/i18n/index.ts`](content/i18n/index.ts) (import + add
+   to the `MESSAGES` map).
+4. Start the file with a `Native-speaker reviewed: NO — machine-translated. Must be
+   reviewed by a native speaker before this language is offered to a real user.` comment
+   (or `YES` once it genuinely has been) — every existing non-English file in
+   `content/i18n/` carries this today. See [Language status](#language-status).
+5. If the script isn't already covered in `app/layout.tsx`, add its Noto Sans family via
+   `next/font/google`, subsetted to that script only, and add its CSS variable to the
+   `--font-script-stack` list in `app/globals.css` (see
+   [Fonts and right-to-left support](#fonts-and-right-to-left-support)). All thirteen
+   launch scripts are already covered, so this only matters for a fourteenth language.
+6. If the language is right-to-left, set `rtl: true` — every screen already reads `dir`
+   off `getLanguage(langCode).rtl` and mirrors accordingly (see that section for how far
+   that mirroring currently reaches).
+
+`tests/languages.test.ts` and `tests/i18n.test.ts` will fail loudly if any of this is
+incomplete, which is the intended safety net — it is very easy to add eleven of thirteen
+translations for a new key and not notice.
+
+## No value ships without a source
+
+Every number, every document requirement, every office, and every rejection reason in a
+rule file has to trace back to an official source in that scheme's `sources` array, and
+every source carries a `checkedOn` date recording when it was actually verified. This is
+enforced, not just a convention: `tests/rules/registry.test.ts` requires every scheme to
+have at least one source and rejects a stale `checkedOn` date, and each scheme's own test
+file asserts its source URLs actually look like `.gov.in`/`.nic.in` addresses.
+
+The `checkedOn` date is not just an internal bookkeeping field — it is shown to the person
+using the app, next to the source link, on every scheme card in the results screen
+(`components/SchemeCard.tsx`, rendered via the `results.source` / `results.checkedOn` i18n
+keys). Government scheme rules change; showing the date a rule was last checked is what
+lets a person — or the next engineer — judge how current the information in front of them
+actually is.
+
+**A specific trap worth recording so nobody repeats the research time it cost:**
+`nsap.nic.in`, the old NSAP (National Social Assistance Programme) portal domain that shows
+up all over search results and older documentation, is dead. The live portal, as of this
+writing, is **`nsap.dord.gov.in`**. The pension scheme rule files in this repo
+(`ignoaps.ts`, `ignwps.ts`, `igndps.ts`) already cite the `.dord.gov.in` domain — if you're
+researching a new scheme and land on an `nsap.nic.in` link, that's a dead end; go find the
+`dord.gov.in` equivalent instead.
+
+## Language status
+
+The thirteen languages are: English, Hindi, Bengali, Tamil, Telugu, Marathi, Kannada,
+Gujarati, Malayalam, Punjabi, Odia, Urdu, and Assamese
+(see [`lib/languages.ts`](lib/languages.ts)).
+
+**English is the source of truth.** Every `content/i18n/<code>.ts` file other than
+`en-IN.ts` was produced by machine translation and has **not** been reviewed by a native
+speaker. Each of those files says so at the top of the file, in a comment:
+
+```ts
+// Native-speaker reviewed: NO — machine-translated. Must be reviewed by a
+// native speaker before this language is offered to a real user.
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Do not point a real user at any of the twelve non-English languages until that review has
+happened and the comment has been updated to `YES`. This applies to the fixed UI strings in
+`content/i18n/`; it does not apply to the Claude-generated explanation prose, which is
+produced live, in the requested language, by the model described above (and which itself
+degrades to English stub text with no API key set, as it does throughout this repo's test
+suite and local dev by default).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Fonts and right-to-left support
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`app/layout.tsx` loads one `next/font/google` Noto Sans family per script in the roster —
+Devanagari, Bengali, Tamil, Telugu, Kannada, Gujarati, Malayalam, Gurmukhi (Punjabi), Odia,
+and Arabic (Urdu) — each restricted to its own script subset (no `latin`/`latin-ext`) and to
+the two weights the UI actually uses (400 regular, 700 bold). `app/globals.css` combines
+all of them into one `--font-script-stack` CSS variable applied to `body`, Latin/Geist
+first, each Noto family after it, ending in the system sans-serif stack. A CSS
+`font-family` list resolves per *character* — for each glyph the browser needs, it walks
+the list until it finds a font that has that glyph — so this one stack is what makes every
+script render correctly no matter which language is currently on screen, without any
+per-route font switching in markup.
 
-## Learn More
+This also keeps the network cost down without extra code: a script's font file is only
+fetched once a character from that script is actually rendered somewhere on the page.
+Measured against a local dev server, the language picker — which shows all thirteen native
+labels on one screen and is therefore the worst case — loads all eleven script files, about
+1.0 MB total; continuing all the way through a single language's full questionnaire and
+results screen (traced end to end in Urdu) added only about 28 KB more, for that one
+script's bold weight. **That picker cost is a real, and largely irreducible, page-weight
+concern for the slow connections this audience is likely to be on** — it comes directly
+from showing thirteen scripts on one screen, not from any wasted loading, so if that number
+needs to come down further the lever is the picker's design (e.g. progressive reveal of
+scripts, or a lighter first screen), not the font-loading strategy.
 
-To learn more about Next.js, take a look at the following resources:
+Urdu (`ur-IN`) is the only right-to-left language in the roster. Every screen reads
+`dir` off `getLanguage(langCode).rtl` and renders the outer container with that `dir`
+attribute, which mirrors headings, body text, back/primary buttons, and the results screen
+(including flex-row elements like the document checklist, which reverse automatically under
+`dir="rtl"`) without any Urdu-specific code path. One pre-existing, narrower spot does not
+mirror: the questionnaire's choice buttons (ration card, marital status, the yes/no
+questions, and the state list) are styled with a hardcoded `text-left` Tailwind class in
+`app/[lang]/questions/page.tsx`, so their option text stays pinned to the left edge of the
+button in Urdu instead of following the reading direction. It's legible, not broken, but it
+doesn't mirror — worth fixing in a follow-up pass over that file.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## No storage, no accounts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+There is no database, no login, no analytics, and no logging of answers. A person's answers
+live only in the browser's memory for the duration of one session
+(`lib/resultsStore.ts` holds the pending result set in-module, read exactly once by the
+results screen and then discarded) and in the one request body sent to `/api/explain`,
+which is never persisted server-side. Refreshing the results page, or opening it without
+having just completed the questionnaire, intentionally shows an empty-state screen that
+sends the person back to start over, rather than ever rendering a blank "you qualify for
+nothing" page.
 
-## Deploy on Vercel
+## Running it locally
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Requires Node.js (developed against Node 24; anything reasonably current should work) and
+npm.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+git clone <this repo>
+cd haqdaar
+npm install
+npm run dev       # http://localhost:3000
+```
+
+No environment variables or API key are required to run the app locally or to run the test
+suite — see [`.env.example`](.env.example). Without `ANTHROPIC_API_KEY` set, the
+explanation layer (`lib/explain/client.ts`) returns deterministic stub prose built from the
+rule file's own `benefit`/`documents`/`office`/`commonRejections` text instead of calling
+Claude. The app is fully functional in this mode — eligibility decisions are unaffected,
+since those come entirely from `lib/engine/evaluate.ts`, which never touches the network —
+only the phrasing of the explanation is templated instead of model-generated.
+
+```bash
+npm test          # full suite, offline, no API key needed
+npm run lint       # eslint
+npm run build      # production build
+```
+
+The suite is 104 tests across 18 files and runs in a few seconds with no network access at
+all — this is deliberate, so both local development and CI never depend on Claude API
+availability, quota, or cost.
+
+## What's unfinished
+
+- Twelve of the thirteen languages are machine-translated and unreviewed by a native
+  speaker (see [Language status](#language-status)).
+- The choice-button mirroring gap under Urdu described in
+  [Fonts and right-to-left support](#fonts-and-right-to-left-support).
+- `docs/superpowers/specs/2026-08-19-entitlements-navigator-design.md` notes an open
+  product question — whether a "near miss" framing risks giving false hope — that this
+  build resolves by giving it its own separate results heading rather than folding it into
+  either the qualifying or the rejected group; collapsing that distinction is a
+  one-line change (in `app/[lang]/results/page.tsx`'s `GROUPS` array) once there's a real
+  user to ask.
+- This has not been deployed anywhere. There is no live URL yet.

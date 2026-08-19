@@ -3,12 +3,28 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /*
+   * One CSS font stack, listing the Latin UI font first, then one `next/font/google` Noto
+   * family per script in the 13-language roster (see `app/layout.tsx`), ending in the
+   * system sans-serif stack as a real fallback. A `font-family` list resolves per
+   * *character*: for each glyph the browser renders, it walks the list and uses the first
+   * font that actually contains that glyph. So this single stack — not per-language
+   * switching in markup — is what makes every script render correctly regardless of which
+   * language is on screen, while each Noto file is still only fetched when a character from
+   * its script is actually present (see the comment in `app/layout.tsx`).
+   */
+  --font-script-stack: var(--font-geist-sans), var(--font-noto-devanagari),
+    var(--font-noto-bengali), var(--font-noto-tamil), var(--font-noto-telugu),
+    var(--font-noto-kannada), var(--font-noto-gujarati), var(--font-noto-malayalam),
+    var(--font-noto-gurmukhi), var(--font-noto-oriya), var(--font-noto-arabic), ui-sans-serif,
+    system-ui, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-script-stack);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -22,5 +38,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-script-stack);
 }
