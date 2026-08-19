@@ -47,8 +47,13 @@ paragraph in the person's language — headline, what you get, documents, where 
 people are rejected, next step. The system prompt is explicit that the model must never
 decide eligibility, never add a scheme, and never state a benefit amount that isn't in the
 input; it may only rephrase what the rules have already produced. A best-effort
-[`verify()`](lib/explain/verify.ts) pass strips any document the model might have invented
-that isn't in the rule file's own list, and both `explain()` and `verify()` are written so a
+[`verify()`](lib/explain/verify.ts) pass then checks that deterministically: the document
+checklist must come back with exactly the number of entries the rule file listed (a longer
+list means an invented document, a shorter one a dropped document — either way the rule
+file's own list is restored). That is a count/provenance check rather than a
+string-identity check, because the model is asked to write in the person's language and a
+translated line can never string-match the English source. Both `explain()` and `verify()`
+are written so a
 model or network failure can never raise — they fall back to a deterministic template built
 straight from the rule file's own words (`stubExplanation` in `lib/explain/client.ts`),
 never to nothing and never to a made-up answer.
