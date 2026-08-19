@@ -199,28 +199,39 @@ the list until it finds a font that has that glyph — so this one stack is what
 script render correctly no matter which language is currently on screen, without any
 per-route font switching in markup.
 
-This also keeps the network cost down without extra code: a script's font file is only
-fetched once a character from that script is actually rendered somewhere on the page.
-Measured against a local dev server, the language picker — which shows all thirteen native
-labels on one screen and is therefore the worst case — loads all eleven script files, about
-1.0 MB total; continuing all the way through a single language's full questionnaire and
-results screen (traced end to end in Urdu) added only about 28 KB more, for that one
-script's bold weight. **That picker cost is a real, and largely irreducible, page-weight
-concern for the slow connections this audience is likely to be on** — it comes directly
-from showing thirteen scripts on one screen, not from any wasted loading, so if that number
-needs to come down further the lever is the picker's design (e.g. progressive reveal of
-scripts, or a lighter first screen), not the font-loading strategy.
+This also keeps the network cost down, but a script's font file being fetched only once a
+character from that script is rendered is **not**, by itself, enough — `next/font/google`
+defaults every font it loads to `preload: true`, which emits an eager fetch hint for that
+font on *every route*, whether or not that route's page contains any text in that script.
+Left at the default, a Tamil-speaking user on the questionnaire — a page that only ever
+renders Tamil and Latin text — would still eagerly download Odia, Malayalam, Gurmukhi,
+Arabic, and every other script's files too. `app/layout.tsx` sets `preload: false` on every
+script family except Hindi/Devanagari (the default language, `DEFAULT_LANGUAGE_CODE` in
+`lib/languages.ts`) and Geist (the base Latin UI font, needed on every route including the
+picker); those two keep the default preload since they're genuinely on the likely
+first-paint path.
+
+Measured against a local dev server (Chrome, actual response byte counts, not estimates):
+the language picker — which shows all thirteen native labels on one screen and is therefore
+the unavoidable worst case — loads 11 font files, **~860 KB**. A cold, direct visit to a
+single language's questionnaire page with no prior picker visit (e.g. Tamil, reached
+straight from a bookmarked or shared link) dropped from **~1.02 MB before this fix to ~219
+KB after it** — a ~79% reduction — because it now fetches only Tamil's own file plus the two
+always-preloaded Latin/Devanagari files, instead of eagerly fetching all thirteen scripts
+regardless of what the page actually shows. **The picker's ~860 KB is real and largely
+irreducible** without changing what the picker shows (it genuinely renders all thirteen
+scripts at once); every page after it is not — and no longer is, since the `preload: false`
+fix — anywhere near that cost.
 
 Urdu (`ur-IN`) is the only right-to-left language in the roster. Every screen reads
 `dir` off `getLanguage(langCode).rtl` and renders the outer container with that `dir`
 attribute, which mirrors headings, body text, back/primary buttons, and the results screen
 (including flex-row elements like the document checklist, which reverse automatically under
-`dir="rtl"`) without any Urdu-specific code path. One pre-existing, narrower spot does not
-mirror: the questionnaire's choice buttons (ration card, marital status, the yes/no
-questions, and the state list) are styled with a hardcoded `text-left` Tailwind class in
-`app/[lang]/questions/page.tsx`, so their option text stays pinned to the left edge of the
-button in Urdu instead of following the reading direction. It's legible, not broken, but it
-doesn't mirror — worth fixing in a follow-up pass over that file.
+`dir="rtl"`) without any Urdu-specific code path. The questionnaire's choice buttons (ration
+card, marital status, the yes/no questions, and the state list) and the state list's
+scrollable container use Tailwind's logical properties (`text-start`, `pe-1`) rather than
+physical ones (`text-left`, `pr-1`), so they mirror correctly under `dir="rtl"` too, with no
+behavior change for the other twelve left-to-right languages.
 
 ## No storage, no accounts
 
@@ -267,8 +278,6 @@ availability, quota, or cost.
 
 - Twelve of the thirteen languages are machine-translated and unreviewed by a native
   speaker (see [Language status](#language-status)).
-- The choice-button mirroring gap under Urdu described in
-  [Fonts and right-to-left support](#fonts-and-right-to-left-support).
 - `docs/superpowers/specs/2026-08-19-entitlements-navigator-design.md` notes an open
   product question — whether a "near miss" framing risks giving false hope — that this
   build resolves by giving it its own separate results heading rather than folding it into

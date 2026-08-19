@@ -57,7 +57,7 @@ function prevVisibleIndex(from: number, answers: PartialAnswers): number | null 
 }
 
 const CHOICE_BUTTON_CLASS =
-  "min-h-12 w-full rounded-xl border p-4 text-left text-xl transition-colors data-[selected=true]:border-blue-600 data-[selected=true]:bg-blue-50";
+  "min-h-12 w-full rounded-xl border p-4 text-start text-xl transition-colors data-[selected=true]:border-blue-600 data-[selected=true]:bg-blue-50";
 
 /** A radio-style group of large tap targets. Selecting an option advances immediately —
  * for a one-question-per-screen flow, the tapped option is the one big action for that
@@ -300,7 +300,7 @@ export default function Questionnaire() {
             },
           }}
         >
-          <div className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto pr-1">
+          <div className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto pe-1">
             <ChoiceButtons
               options={INDIAN_STATES.map((s) => ({ value: s.code, label: s.name }))}
               selected={answers.stateCode}
