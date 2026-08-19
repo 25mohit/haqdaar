@@ -240,7 +240,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               */}
               <span
                 aria-hidden="true"
-                className="grid size-9 place-items-center rounded-[var(--radius-md)] bg-accent-fill font-display text-xl font-extrabold text-accent-text"
+                className="bubble bubble-square bg-accent-fill font-display text-xl font-extrabold text-accent-text"
               >
                 ह
               </span>

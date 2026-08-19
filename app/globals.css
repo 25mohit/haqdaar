@@ -300,6 +300,48 @@ body {
   border-radius: 0.5rem;
 }
 
+/*
+ * Lucide renders an inline <svg>. An inline element sits on the text baseline, and with a
+ * 1.6 body line-height the line box is taller than the icon — so a grid cell with
+ * place-items-center centres the LINE BOX, not the glyph, and every icon sits visibly low.
+ * `:where()` has zero specificity, so any Tailwind utility (`inline`, `inline-block`) still
+ * overrides it where an icon really does belong in a run of text.
+ */
+:where(svg) {
+  display: block;
+}
+
+/*
+ * One bubble. Every round or rounded tile in the interface — the theme toggle, the step
+ * markers, the trust icons, the wordmark — is this size and centres the same way, so they
+ * read as one family instead of four near-misses. `line-height: 1` removes the inherited
+ * body leading that pushed their contents off-centre.
+ */
+.bubble {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  line-height: 1;
+  border-radius: var(--radius-full);
+}
+
+.bubble-square {
+  border-radius: var(--radius-md);
+}
+
+/* Pills share one height with the bubbles, so a badge row and an icon tile line up. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius-full);
+  line-height: 1.2;
+}
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);

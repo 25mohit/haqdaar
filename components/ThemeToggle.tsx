@@ -71,7 +71,7 @@ export default function ThemeToggle({ langCode }: { langCode: string }) {
        */
       aria-label={label}
       title={label}
-      className="pop grid size-11 shrink-0 place-items-center rounded-full border border-border bg-surface text-text-muted hover:text-accent"
+      className="pop bubble border border-border bg-surface text-text-muted hover:text-accent"
     >
       <Icon aria-hidden="true" className="size-6" strokeWidth={2} suppressHydrationWarning />
     </button>
