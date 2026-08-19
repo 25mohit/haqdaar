@@ -2,7 +2,7 @@
 
 **Date:** 2026-08-19
 **Status:** Approved design, pending implementation plan
-**Working name:** Haqdaar ("the one who is entitled") — placeholder, held in one config value so it can change without code edits
+**Name:** Haqdaar ("the one who is entitled") — held in one config value so it can change without code edits
 
 ## The problem
 
@@ -98,6 +98,47 @@ locally. It does not invent a number.
 Deliberately out of scope for the first build: the other ~4,690 schemes, state-specific
 programmes, application submission, document upload, and any form of account or history.
 
+## Languages
+
+The full launch roster, mirroring Clear Report's proven set and extending it:
+
+| Code | Language | Native label |
+|---|---|---|
+| hi-IN | Hindi | हिन्दी |
+| bn-IN | Bengali | বাংলা |
+| ta-IN | Tamil | தமிழ் |
+| te-IN | Telugu | తెలుగు |
+| mr-IN | Marathi | मराठी |
+| kn-IN | Kannada | ಕನ್ನಡ |
+| gu-IN | Gujarati | ગુજરાતી |
+| ml-IN | Malayalam | മലയാളം |
+| pa-IN | Punjabi | ਪੰਜਾਬੀ |
+| or-IN | Odia | ଓଡ଼ିଆ |
+| ur-IN | Urdu | اردو |
+| as-IN | Assamese | অসমীয়া |
+| en-IN | English | English |
+
+Breadth is affordable here **because the rules are language-neutral.** A scheme's eligibility
+predicate, thresholds and document list are written once; only the prose around them is
+per-language, and that prose is generated rather than hand-translated. Adding a language is a
+row in the roster plus a translation of the UI strings — not a re-verification of any rule.
+
+Three consequences the implementation must respect:
+
+- **Hindi is the default**, as in Clear Report, and language is chosen on the first screen
+  before any question is asked.
+- **UI strings are keyed, with English as the source of truth**, and a test enforces that every
+  key exists in every language. This is the pattern that keeps a 13-language interface from
+  silently rotting — Clear Report's `tests/test_i18n.py` does exactly this and it should be
+  copied.
+- **Verification cost scales with languages, not with schemes.** Native-speaker review is the
+  one thing that does not get cheaper with breadth, and it is what stands between a
+  well-intentioned tool and one that tells a Malayalam speaker something subtly wrong. Ship
+  breadth; review honestly; mark unreviewed languages as unreviewed.
+
+Urdu is right-to-left, and several of these need a font that ships the right script — both are
+real work in the interface, not a config flag.
+
 ## User flow
 
 1. **Choose a language.** Asked first, before anything else, so every subsequent question is
@@ -131,7 +172,7 @@ app/                 questionnaire UI, results page
 lib/rules/           one file per scheme: eligibility predicate + metadata + sources
 lib/engine/          deterministic evaluation over the answer set → determinations
 lib/explain/         Claude API: structured determination → plain-language output per language
-content/i18n/        every UI string, keyed, English as source of truth
+content/i18n/        every UI string, keyed, English as source of truth, all 13 languages
 ```
 
 **The rule file is the core asset.** Each scheme is one versioned file holding: a machine-
@@ -154,15 +195,15 @@ interface degrades to the English rule text rather than showing nothing.
 - The explanation layer gets a verification pass — a second model call checking the prose
   against the determination it came from, so no explanation can promise something the rules
   did not grant. Best-effort: it must never raise, and must fall back to the original text.
-- Reading level target: sixth grade, checked in the two non-English languages by a native
-  speaker before it goes in front of any real person.
+- Reading level target: sixth grade, checked by a native speaker in every language before it
+  goes in front of a real person in that language. Unreviewed languages are labelled as such.
 - The interface never renders a benefit amount that is not present in a rule file.
 
 ## What "finished" means
 
 A deployed page at a real URL where a judge fills in the form on their own phone in ninety
-seconds and receives a real, sourced answer — with 10–15 verified schemes, in English plus two
-Indian languages.
+seconds and receives a real, sourced answer — with 10–15 verified schemes, across the full language
+roster.
 
 **The demo:** fill it in as a 67-year-old widow with no land and a below-poverty-line ration
 card. Four entitlements she has never heard of appear, each with a checklist she could act on
@@ -170,7 +211,6 @@ tomorrow, and each traceable to the rule and government page that granted it.
 
 ## Open questions
 
-- Which two Indian languages ship first (Hindi plus one, chosen by likely pilot region)
 - Whether the near-miss list risks giving false hope, and whether it should be collapsed by
   default
 - Whether the offline case matters for the first build (probably not — but the audience's
