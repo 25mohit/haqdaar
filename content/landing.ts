@@ -94,11 +94,6 @@ export const SCHEMES_HEADING: Bilingual = {
   hi: "यह आपके लिए क्या जाँचता है",
 };
 
-export const PICKER_HEADING: Bilingual = {
-  en: "Choose your language to begin",
-  hi: "शुरू करने के लिए अपनी भाषा चुनिए",
-};
-
 export const FOOTER_NOTE: Bilingual = {
   en: "Twelve of the thirteen languages were translated by a computer and have not yet been checked by a native speaker.",
   hi: "तेरह में से बारह भाषाओं का अनुवाद कंप्यूटर ने किया है और किसी मूल वक्ता ने अभी उसे जाँचा नहीं है।",
@@ -114,4 +109,9 @@ export const TRUST_BADGES: { key: "free" | "noAccount" | "noDatabase"; text: Bil
 export const EXAMPLE_LABEL: Bilingual = {
   en: "Example result",
   hi: "उदाहरण परिणाम",
+};
+
+export const VERIFIED_LABEL: Bilingual = {
+  en: "Checked by a person who speaks this language",
+  hi: "इस भाषा को बोलने वाले व्यक्ति ने जाँचा है",
 };

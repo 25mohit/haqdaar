@@ -27,7 +27,10 @@ describe("home page", () => {
     render(<Home />);
     expect(screen.getByText("हिन्दी")).toBeDefined();
     expect(screen.getByText("اردو")).toBeDefined();
-    expect(screen.getByText("English")).toBeDefined();
+    // Every tile now carries its English name as a second line for a helper, so "English"
+    // appears both as a native label and as en-IN's own English name.
+    expect(screen.getAllByText("English").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("Malayalam")).toBeDefined();
     expect(screen.getAllByRole("link", { name: /./ }).length).toBeGreaterThanOrEqual(13);
   });
 

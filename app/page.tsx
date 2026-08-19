@@ -1,10 +1,10 @@
-import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import Notice from "@/components/Notice";
 import CountUp from "@/components/CountUp";
-import { LANGUAGES } from "@/lib/languages";
+import LanguageGrid from "@/components/LanguageGrid";
 import { SCHEMES } from "@/lib/rules";
 import { APP_NAME } from "@/lib/config";
-import { ArrowRight, IndianRupee, UserX, DatabaseZap } from "lucide-react";
+import { IndianRupee, UserX, DatabaseZap } from "lucide-react";
 import {
   HERO,
   TRUST_BADGES,
@@ -13,7 +13,7 @@ import {
   STEPS,
   TRUST,
   SCHEMES_HEADING,
-  PICKER_HEADING,
+  VERIFIED_LABEL,
   FOOTER_NOTE,
   type Bilingual,
 } from "@/content/landing";
@@ -115,23 +115,37 @@ export default function Home() {
             <Pair text={HERO.body} />
           </p>
 
-          <Link
-            href="#languages"
-            className="sheen pop mt-10 inline-flex min-h-14 items-center justify-center rounded-2xl bg-accent-fill px-8 py-4 text-2xl font-bold text-accent-text no-underline shadow-[var(--shadow-md)] hover:bg-accent-fill-hover"
-          >
-            <Pair text={HERO.cta} className="text-start" />
-            <ArrowRight aria-hidden="true" className="ms-3 size-7 shrink-0" />
-          </Link>
+          <div className="mt-10">
+            <h2 id="pick" className="font-display text-2xl font-bold leading-tight text-text">
+              <Pair text={HERO.cta} />
+            </h2>
+            <LanguageGrid
+              verifiedLabel={`${VERIFIED_LABEL.hi} — ${VERIFIED_LABEL.en}`}
+              className="mt-4"
+            />
 
-          <dl className="mt-12 grid grid-cols-3 gap-4 border-t border-border pt-8">
+            {/* The caveat sits beside the choice it applies to, not at the foot of the page. */}
+            <div className="mt-5" />
+            <Notice>
+              <span lang="hi-IN" className="block">{FOOTER_NOTE.hi}</span>
+              <span lang="en-IN" className="mt-1 block text-[0.9em] opacity-80">
+                {FOOTER_NOTE.en}
+              </span>
+            </Notice>
+          </div>
+
+          <dl className="mt-10 grid grid-cols-3 gap-3">
             {STATS.map((stat) => (
-              <div key={stat.value}>
-                <dt className="font-display text-5xl font-extrabold tabular-nums text-accent sm:text-6xl">
+              <div
+                key={stat.value}
+                className="card flex flex-col items-center px-2 py-4 text-center"
+              >
+                <dt className="font-display text-4xl font-extrabold tabular-nums leading-none text-accent">
                   <CountUp value={Number(stat.value)} />
                 </dt>
-                <dd className="mt-1 flex flex-col text-lg leading-snug text-text-muted">
-                  <span lang="hi-IN">{stat.label.hi}</span>
-                  <span lang="en-IN">{stat.label.en}</span>
+                <dd className="mt-2 text-sm leading-tight text-text-muted">
+                  <span lang="hi-IN" className="block">{stat.label.hi}</span>
+                  <span lang="en-IN" className="block opacity-80">{stat.label.en}</span>
                 </dd>
               </div>
             ))}
@@ -257,40 +271,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The actual entry point */}
-      <section id="languages" className="border-t border-border bg-bg-elevated scroll-mt-20">
-        <div className="mx-auto w-full max-w-3xl px-5 py-16">
-          <h2
-            id="picker-heading"
-            className="font-display text-3xl font-extrabold text-text sm:text-4xl"
-          >
-            <Pair text={PICKER_HEADING} />
-          </h2>
-
-          <ul
-            aria-labelledby="picker-heading"
-            className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3"
-          >
-            {LANGUAGES.map((lang) => (
-              <li key={lang.code}>
-                <Link
-                  href={`/${lang.code}/questions`}
-                  dir={lang.rtl ? "rtl" : "ltr"}
-                  lang={lang.code}
-                  className="card pop flex min-h-20 items-center justify-center px-4 py-5 text-center text-2xl font-medium text-text no-underline"
-                >
-                  {lang.nativeLabel}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-lg leading-relaxed text-text-muted">
-            <span lang="hi-IN">{FOOTER_NOTE.hi}</span>
-            <span lang="en-IN">{FOOTER_NOTE.en}</span>
-          </p>
-        </div>
-      </section>
 
       <footer className="mx-auto w-full max-w-3xl px-5 py-10 text-lg text-text-faint">
         {APP_NAME}
