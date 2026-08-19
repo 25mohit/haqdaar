@@ -227,7 +227,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </a>
 
         <header className="sticky top-0 z-20 border-b border-border bg-bg/90 backdrop-blur-md">
-          <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-3">
+          <div className="measure flex items-center justify-between gap-4 px-5 py-3">
             <Link
               href="/"
               className="group flex items-center gap-2.5 no-underline"

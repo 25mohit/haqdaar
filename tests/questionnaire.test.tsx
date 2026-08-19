@@ -76,3 +76,22 @@ describe("the persistent disclaimer", () => {
     }
   });
 });
+
+/**
+ * The page used to change width four times on the way down — a 1152px header and hero, a
+ * 680px steps section, a 768px trust grid, a 680px footer — so every left and right edge
+ * jumped as you scrolled. One shared container is the fix, and it is worth guarding: a
+ * single `max-w-*` slipped back into any section reintroduces the whole problem.
+ */
+describe("every section shares one container width", () => {
+  it("uses the shared measure and no per-section max-width", () => {
+    const { container } = render(<Home />);
+    const sections = container.querySelectorAll("section > div, section");
+    const offenders: string[] = [];
+    sections.forEach((el) => {
+      const cls = el.className;
+      if (typeof cls === "string" && /\bmax-w-(?!prose)/.test(cls)) offenders.push(cls);
+    });
+    expect(offenders, `sections with their own width: ${offenders.join(" | ")}`).toEqual([]);
+  });
+});

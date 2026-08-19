@@ -102,7 +102,7 @@ export default function Question({
       <div className="card step-enter flex flex-1 flex-col p-6 sm:p-8">
         <h1
           id="question-label"
-          className="font-display text-[1.875rem] font-bold leading-tight text-text"
+          className="font-display text-center text-[1.875rem] font-bold leading-tight text-text"
         >
           {label}
         </h1>
@@ -110,7 +110,7 @@ export default function Question({
         <div className="mt-6 flex-1">{children}</div>
 
         {/* Below the control and tied to it, so it is announced with the field. */}
-        <p id="question-example" className="mt-3 text-lg leading-relaxed text-text-muted">
+        <p id="question-example" className="mt-3 text-center text-lg leading-relaxed text-text-muted">
           {example}
         </p>
 

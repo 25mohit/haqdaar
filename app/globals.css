@@ -89,7 +89,7 @@
   --radius-full: 999px;
 
   /* Reading measure: the spec's ~680px. Everything text-first is capped here. */
-  --measure: 42.5rem;
+  --measure: 46rem;
 
   /* Type scale. Base is 18px on mobile — the floor this audience needs — and the
      question heading lands at 30px, inside the 28-32px the brief asks for. */
@@ -255,7 +255,16 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* The reading measure, applied by name rather than by a per-page max-width guess. */
+/*
+ * ONE container width for the entire site — header, hero, every section, the question
+ * flow, results and the footer.
+ *
+ * Before this, the page changed width four times on the way down: a 1152px header and
+ * hero, a 680px steps section, a 768px trust grid, a 680px footer. Every left and right
+ * edge jumped as you scrolled, which reads as "nothing is lined up" long before anyone can
+ * say why. A single measure is the fix, and it is worth more than any amount of styling
+ * inside those containers.
+ */
 .measure {
   width: 100%;
   max-width: var(--measure);
