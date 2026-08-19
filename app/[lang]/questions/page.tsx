@@ -68,7 +68,7 @@ function prevVisibleIndex(from: number, answers: PartialAnswers): number | null 
 }
 
 const CHOICE_BUTTON_CLASS =
-  "flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-4 text-start text-xl text-text shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-md)] active:translate-y-0 data-[selected=true]:border-accent data-[selected=true]:bg-accent-soft data-[selected=true]:font-semibold data-[selected=true]:text-text";
+  "pop flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-4 text-start text-xl text-text shadow-[var(--shadow-sm)] data-[selected=true]:border-accent data-[selected=true]:bg-accent-soft data-[selected=true]:font-semibold data-[selected=true]:text-text data-[selected=true]:shadow-[var(--shadow-pop)]";
 
 /** A radio-style group of large tap targets. Selecting an option advances immediately —
  * for a one-question-per-screen flow, the tapped option is the one big action for that

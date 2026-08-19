@@ -61,7 +61,7 @@ export default function ThemeToggle({ langCode }: { langCode: string }) {
       type="button"
       onClick={toggle}
       aria-pressed={theme === "dark"}
-      className="flex min-h-12 items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-lg font-medium text-text-muted transition-colors hover:border-border-strong hover:text-text"
+      className="pop flex min-h-12 items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-lg font-medium text-text-muted hover:text-text"
     >
       {/* The icon repeats the word beside it; it never carries the meaning alone. */}
       <span aria-hidden="true" className="text-xl leading-none">

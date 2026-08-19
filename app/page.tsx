@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import CountUp from "@/components/CountUp";
 import { LANGUAGES } from "@/lib/languages";
 import { SCHEMES } from "@/lib/rules";
 import { APP_NAME } from "@/lib/config";
@@ -55,7 +56,7 @@ export default function Home() {
   return (
     <div className="w-full">
       {/* Hero */}
-      <section className="hero-ground border-b border-border">
+      <section className="aurora border-b border-border">
         <div className="mx-auto grid w-full max-w-6xl gap-14 px-5 py-16 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-accent-soft-border bg-accent-soft px-4 py-2 text-lg font-medium text-accent">
@@ -72,7 +73,7 @@ export default function Home() {
 
           <Link
             href="#languages"
-            className="mt-10 inline-flex min-h-14 items-center justify-center rounded-2xl bg-accent px-8 py-4 text-2xl font-semibold text-accent-text no-underline shadow-[var(--shadow-md)] transition-all hover:bg-accent-hover hover:shadow-[var(--shadow-lg)] active:scale-[0.99]"
+            className="sheen pop mt-10 inline-flex min-h-14 items-center justify-center rounded-2xl bg-accent-fill px-8 py-4 text-2xl font-bold text-accent-text no-underline shadow-[var(--shadow-md)] hover:bg-accent-fill-hover"
           >
             {HERO.cta.hi} · {HERO.cta.en}
           </Link>
@@ -80,8 +81,8 @@ export default function Home() {
           <dl className="mt-12 grid grid-cols-3 gap-4 border-t border-border pt-8">
             {STATS.map((stat) => (
               <div key={stat.value}>
-                <dt className="font-display text-4xl font-extrabold tabular-nums text-accent sm:text-5xl">
-                  {stat.value}
+                <dt className="font-display text-5xl font-extrabold tabular-nums text-accent sm:text-6xl">
+                  <CountUp value={Number(stat.value)} />
                 </dt>
                 <dd className="mt-1 flex flex-col text-lg leading-snug text-text-muted">
                   <span lang="hi-IN">{stat.label.hi}</span>
@@ -138,7 +139,7 @@ export default function Home() {
         <ol className="grid gap-5 sm:grid-cols-3">
           {STEPS.map((step, index) => (
             <li key={step.title.en}>
-              <Reveal delay={index * 90} className="card card-interactive h-full p-6">
+              <Reveal delay={index * 90} className="card pop h-full p-6">
               <span className="flex size-11 items-center justify-center rounded-full bg-accent-soft text-2xl font-bold tabular-nums text-accent">
                 {index + 1}
               </span>
@@ -164,7 +165,7 @@ export default function Home() {
             {SCHEMES.map((scheme) => (
               <li
                 key={scheme.id}
-                className="flex gap-4 rounded-2xl border border-border bg-surface p-5"
+                className="pop flex gap-4 rounded-2xl border border-border bg-surface p-5"
               >
                 <span aria-hidden="true" className="mt-1 text-2xl leading-none text-accent">
                   &#9679;
@@ -190,7 +191,7 @@ export default function Home() {
             <Reveal
               key={item.title.en}
               delay={index * 80}
-              className="card card-interactive p-6"
+              className="card pop p-6"
             >
               <h2 className="font-display text-2xl font-bold leading-tight text-text">
                 <Pair text={item.title} />
@@ -223,7 +224,7 @@ export default function Home() {
                   href={`/${lang.code}/questions`}
                   dir={lang.rtl ? "rtl" : "ltr"}
                   lang={lang.code}
-                  className="card card-interactive flex min-h-20 items-center justify-center px-4 py-5 text-center text-2xl font-medium text-text no-underline"
+                  className="card pop flex min-h-20 items-center justify-center px-4 py-5 text-center text-2xl font-medium text-text no-underline"
                 >
                   {lang.nativeLabel}
                 </Link>
