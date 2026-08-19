@@ -93,7 +93,7 @@ const BADGE_ICON = {
 /** The trust claims as a badge row — an icon per claim, and both languages stacked. */
 function TrustBadges() {
   return (
-    <ul className="flex flex-wrap gap-2">
+    <ul className="flex flex-wrap justify-center gap-2">
       {TRUST_BADGES.map((badge) => {
         const Icon = BADGE_ICON[badge.key];
         return (
@@ -120,20 +120,20 @@ export default function Home() {
     <div className="w-full">
       {/* Hero */}
       <section className="aurora border-b border-border">
-        <div className="mx-auto grid w-full max-w-6xl gap-14 px-5 py-16 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div>
+        <div className="measure flex flex-col items-center px-5 py-14 text-center sm:py-20">
+          <div className="flex w-full flex-col items-center">
           <TrustBadges />
 
           <h1 className="font-display mt-8 text-4xl font-extrabold leading-[1.08] text-text sm:text-5xl lg:text-6xl">
             <Pair text={HERO.title} />
           </h1>
 
-          <p className="mt-6 max-w-xl text-xl leading-relaxed sm:text-2xl">
+          <p className="mt-5 text-lg leading-relaxed sm:text-xl">
             <Pair text={HERO.body} />
           </p>
 
-          <div className="mt-10">
-            <h2 id="pick" className="font-display text-2xl font-bold leading-tight text-text">
+          <div className="mt-10 w-full">
+            <h2 id="pick" className="font-display text-xl font-bold leading-tight text-text">
               <Pair text={HERO.cta} />
             </h2>
             <LanguageGrid
@@ -175,13 +175,13 @@ export default function Home() {
             static rendering of a real result card, using a real scheme's own published
             benefit text, not an invented mock.
           */}
-          <div className="hidden lg:block">
+          <div className="mt-12 w-full">
             <p className="mb-3 text-base font-semibold text-text-faint">
               <span lang="hi-IN">{EXAMPLE_LABEL.hi}</span>
               <span aria-hidden="true"> — </span>
               <span lang="en-IN" className="opacity-80">{EXAMPLE_LABEL.en}</span>
             </p>
-            <div aria-hidden="true" className="card rotate-[1.2deg] p-0 shadow-[var(--shadow-lg)]">
+            <div aria-hidden="true" className="card p-0 text-start shadow-[var(--shadow-lg)]">
               <div className="flex gap-4 rounded-t-2xl bg-granted-soft">
                 <div className="w-1.5 shrink-0 rounded-tl-2xl bg-granted" />
                 <div className="py-5 pe-5">
@@ -259,7 +259,7 @@ export default function Home() {
       {/* The six schemes, named and priced from the registry rather than retyped. */}
       <section className="border-y border-border bg-bg-elevated">
         <div className="measure px-5 py-14">
-          <h2 className="font-display text-2xl font-extrabold text-text sm:text-3xl">
+          <h2 className="font-display text-center text-2xl font-extrabold text-text sm:text-3xl">
             <Pair text={SCHEMES_HEADING} />
           </h2>
           <ul className="mt-6 flex flex-col gap-3">
@@ -298,7 +298,7 @@ export default function Home() {
       </section>
 
       {/* Why you can trust it */}
-      <section className="mx-auto w-full max-w-3xl px-5 py-16">
+      <section className="measure px-5 py-14">
         <div className="grid gap-5 sm:grid-cols-2">
           {TRUST.map((item, index) => (
             <Reveal key={item.title.en} delay={index * 80} className="card pop p-6">
