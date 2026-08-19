@@ -64,3 +64,23 @@ describe("languageForPath", () => {
     expect(languageForPath("/fr-FR/questions")).toBe(DEFAULT_LANGUAGE_CODE);
   });
 });
+
+/**
+ * The brief assumed Hindi was the human-verified language. It is not: English is the source
+ * copy, written by hand, and every other language including Hindi is machine-translated and
+ * carries the unreviewed header in its own file. The badge follows the flag, so it tells the
+ * truth rather than the assumption.
+ */
+describe("the verified badge tells the truth", () => {
+  it("marks English as verified and nothing else — Hindi included", () => {
+    const verified = LANGUAGES.filter((l) => l.nativeSpeakerReviewed).map((l) => l.code);
+    expect(verified).toEqual(["en-IN"]);
+  });
+
+  it("gives every language an English name, for a helper who cannot read the script", () => {
+    for (const lang of LANGUAGES) {
+      expect(lang.englishName.trim().length, `${lang.code}`).toBeGreaterThan(0);
+      expect(/^[\x20-\x7E]+$/.test(lang.englishName), `${lang.code} not latin`).toBe(true);
+    }
+  });
+});
