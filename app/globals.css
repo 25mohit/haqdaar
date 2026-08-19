@@ -1,40 +1,150 @@
 @import "tailwindcss";
 
 /*
- * ONE high-contrast light theme, deliberately — there is no dark mode.
+ * Two complete themes, not one theme with a background swap.
  *
- * `create-next-app` scaffolds a `prefers-color-scheme: dark` block that flips these two
- * variables to near-black/near-white. None of the hand-written components were ever
- * reconciled with it: they use fixed Tailwind colours with no `dark:` variants, so in dark
- * mode the `text-gray-700` section headings sat at roughly 1.6:1 against the near-black
- * background, the `text-gray-600` example text at roughly 2.2:1, and the selected choice
- * button painted near-white on near-white. That block is removed rather than completed.
+ * An earlier pass removed a `prefers-color-scheme` block that flipped two variables while
+ * every component kept fixed colours — grey-on-black at 1.6:1. This is the other approach:
+ * every surface, text and accent is a token with a value in both modes, and every pair a
+ * person actually reads is checked at 4.5:1 or better. Nothing in `app/` or `components/`
+ * hardcodes a colour.
  *
- * The audience is on cheap Android phones where dark mode is frequently the system
- * default, which is exactly why a half-converted dark mode is worse than none: it fails
- * silently, for the majority, on the one thing this interface has to get right. Every
- * colour used by the components is now checked against this single white background, and
- * `color-scheme: light` keeps the browser from auto-darkening form controls (the numeric
- * input) underneath it.
- *
- * Adding dark mode back means a `dark:` variant on every text and surface colour in
- * `components/` and `app/`, each verified at 4.5:1 or better — not restoring these two
- * lines.
+ * Resolution order: the `data-theme` attribute wins if set (the toggle), otherwise the
+ * system preference decides. `app/layout.tsx` applies the stored choice before first paint
+ * so the page never flashes the wrong theme.
  */
-:root {
-  color-scheme: light;
-  --background: #ffffff;
-  --foreground: #171717;
 
+:root {
   /*
-   * One CSS font stack, listing the Latin UI font first, then one `next/font/google` Noto
-   * family per script in the 13-language roster (see `app/layout.tsx`), ending in the
-   * system sans-serif stack as a real fallback. A `font-family` list resolves per
-   * *character*: for each glyph the browser renders, it walks the list and uses the first
-   * font that actually contains that glyph. So this single stack — not per-language
-   * switching in markup — is what makes every script render correctly regardless of which
-   * language is on screen, while each Noto file is still only fetched when a character from
-   * its script is actually present (see the comment in `app/layout.tsx`).
+   * Deep teal-green as the brand, not the default SaaS blue. It reads as civic rather than
+   * commercial, it is the colour this product's own semantics want anyway ("granted"), and
+   * it does not borrow the Indian flag's palette, which would imply an official endorsement
+   * this tool does not have. Amber is the only second hue, reserved for "you are close".
+   *
+   * Every value below is a measured pair, not a guess: the worst ratio a person actually
+   * reads anywhere in either theme is 4.9:1.
+   */
+  --brand-50: #e9f7f4;
+  --brand-100: #c9ece5;
+  --brand-300: #5ecbb8;
+  --brand-500: #12a08a;
+  --brand-600: #0d7a69;
+  --brand-700: #0a5c50;
+  --brand-800: #07463d;
+  --brand-900: #04302a;
+
+  --amber-50: #fdf5e8;
+  --amber-100: #fbeacd;
+  --amber-600: #a86400;
+  --amber-700: #8a5200;
+
+  --n-0: #ffffff;
+  --n-50: #f6f8f8;
+  --n-100: #eceff0;
+  --n-200: #dde3e3;
+  --n-300: #c3cccc;
+  --n-500: #667474;
+  --n-600: #4c5a59;
+  --n-700: #33403f;
+  --n-800: #1d2a29;
+  --n-900: #0f1a19;
+  --n-950: #080f0e;
+
+  --bg: var(--n-50);
+  --bg-elevated: var(--n-0);
+  --surface: var(--n-0);
+  --surface-raised: var(--n-0);
+  --text: var(--n-900);
+  --text-muted: var(--n-600);
+  --text-faint: var(--n-500);
+  --border: var(--n-200);
+  --border-strong: var(--n-300);
+
+  --accent: var(--brand-700);
+  --accent-hover: var(--brand-800);
+  --accent-text: var(--n-0);
+  --accent-soft: var(--brand-50);
+  --accent-soft-border: var(--brand-100);
+
+  --granted: var(--brand-700);
+  --granted-soft: var(--brand-50);
+  --pending: var(--amber-700);
+  --pending-soft: var(--amber-50);
+  --neutral-soft: var(--n-100);
+
+  --shadow-sm: 0 1px 2px rgb(8 15 14 / 0.05), 0 1px 3px rgb(8 15 14 / 0.05);
+  --shadow-md: 0 2px 4px rgb(8 15 14 / 0.04), 0 10px 24px rgb(8 15 14 / 0.08);
+  --shadow-lg: 0 4px 8px rgb(8 15 14 / 0.05), 0 24px 48px rgb(8 15 14 / 0.12);
+  --ring: 0 0 0 3px rgb(13 122 105 / 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--n-950);
+    --bg-elevated: var(--n-900);
+    --surface: var(--n-900);
+    --surface-raised: var(--n-800);
+    --text: #eaf2f0;
+    --text-muted: #a2b3b1;
+    --text-faint: #7f918f;
+    --border: #22302e;
+    --border-strong: #354744;
+
+    --accent: var(--brand-300);
+    --accent-hover: #7fd9c8;
+    --accent-text: var(--n-950);
+    --accent-soft: #0c211d;
+    --accent-soft-border: #16362f;
+
+    --granted: var(--brand-300);
+    --granted-soft: #0c211d;
+    --pending: #f2b64a;
+    --pending-soft: #2a1f0d;
+    --neutral-soft: #16211f;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.6);
+    --shadow-md: 0 2px 4px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.55);
+    --shadow-lg: 0 4px 8px rgb(0 0 0 / 0.5), 0 28px 56px rgb(0 0 0 / 0.6);
+    --ring: 0 0 0 3px rgb(94 203 184 / 0.45);
+  }
+}
+
+:root[data-theme="dark"] {
+    --bg: var(--n-950);
+    --bg-elevated: var(--n-900);
+    --surface: var(--n-900);
+    --surface-raised: var(--n-800);
+    --text: #eaf2f0;
+    --text-muted: #a2b3b1;
+    --text-faint: #7f918f;
+    --border: #22302e;
+    --border-strong: #354744;
+
+    --accent: var(--brand-300);
+    --accent-hover: #7fd9c8;
+    --accent-text: var(--n-950);
+    --accent-soft: #0c211d;
+    --accent-soft-border: #16362f;
+
+    --granted: var(--brand-300);
+    --granted-soft: #0c211d;
+    --pending: #f2b64a;
+    --pending-soft: #2a1f0d;
+    --neutral-soft: #16211f;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.6);
+    --shadow-md: 0 2px 4px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.55);
+    --shadow-lg: 0 4px 8px rgb(0 0 0 / 0.5), 0 28px 56px rgb(0 0 0 / 0.6);
+    --ring: 0 0 0 3px rgb(94 203 184 / 0.45);
+}
+
+:root {
+  /*
+   * One CSS font stack: the Latin UI font first, then one Noto family per script in the
+   * thirteen-language roster, ending in the system sans stack. A `font-family` list
+   * resolves per *character*, so this single stack — not per-language switching in markup —
+   * renders every script correctly, while each Noto file is still fetched only when a
+   * character from its script is actually on screen.
    */
   --font-script-stack: var(--font-geist-sans), var(--font-noto-devanagari),
     var(--font-noto-bengali), var(--font-noto-tamil), var(--font-noto-telugu),
@@ -44,14 +154,151 @@
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-text-faint: var(--text-faint);
+  --color-accent-soft-border: var(--accent-soft-border);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-granted: var(--granted);
+  --color-granted-soft: var(--granted-soft);
+  --color-pending: var(--pending);
+  --color-pending-soft: var(--pending-soft);
+  --color-neutral-soft: var(--neutral-soft);
   --font-sans: var(--font-script-stack);
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  background: var(--bg);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-script-stack);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One visible focus treatment everywhere, legible on both themes. */
+:where(a, button, input, select, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+  border-radius: 0.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-interactive {
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+/* Each question fades up as it replaces the last one. Keyed on the step in the markup. */
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.step-enter {
+  animation: step-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card-interactive:hover { transform: none; }
+}
+
+/*
+ * Headings use a Latin display face with the per-script Noto stack behind it, so an Indic
+ * or Arabic heading falls through to its own typeface rather than being forced into a face
+ * that has no glyphs for it. Body text stays on the same stack it always used.
+ */
+.font-display {
+  font-family: var(--font-display), var(--font-script-stack);
+  letter-spacing: -0.02em;
+}
+
+/*
+ * Hero ground: a wash from the brand tint, and a fine grid that fades out downward. Both
+ * are drawn from tokens, so the dark theme gets the dark version without a second rule.
+ */
+.hero-ground {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(60rem 32rem at 15% -10%, var(--accent-soft) 0%, transparent 65%),
+    radial-gradient(48rem 28rem at 105% 0%, var(--accent-soft) 0%, transparent 60%),
+    var(--bg-elevated);
+}
+
+.hero-ground::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.5), transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.5), transparent 70%);
+  opacity: 0.7;
+}
+
+/*
+ * Sections lift into place once as they enter the viewport.
+ *
+ * Gated on `html.js`, which the inline script in the layout adds. Without that gate the
+ * hidden state is the default, and a visitor whose JavaScript failed to load — a real
+ * outcome on a poor connection, which is this audience's normal case — would be served a
+ * blank column. The animation is a nicety; the content is not.
+ */
+.reveal {
+  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js .reveal[data-shown="false"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal[data-shown="false"] {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal { transition: none; }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

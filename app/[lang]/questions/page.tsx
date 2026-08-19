@@ -37,6 +37,17 @@ type StepId = (typeof STEP_IDS)[number];
 // `.innerType()` call exists on this version's type, so using it would not compile.
 const FIELD_SHAPE = AnswersSchema.shape;
 
+/**
+ * The person's position among the steps they will actually see. `disabilityPercent` is
+ * skipped unless they hold a certificate, so the total is nine or ten depending on their
+ * own answers — showing a fixed ten would count a screen they never reach.
+ */
+function visibleProgress(index: number, answers: PartialAnswers) {
+  const visible = STEP_IDS.filter((id) => isStepVisible(id, answers));
+  const position = visible.indexOf(STEP_IDS[index]);
+  return { step: position < 0 ? 1 : position + 1, stepTotal: visible.length };
+}
+
 function isStepVisible(id: StepId, answers: PartialAnswers): boolean {
   if (id === "disabilityPercent") return answers.hasDisability === true;
   return true;
@@ -57,7 +68,7 @@ function prevVisibleIndex(from: number, answers: PartialAnswers): number | null 
 }
 
 const CHOICE_BUTTON_CLASS =
-  "min-h-12 w-full rounded-xl border p-4 text-start text-xl transition-colors data-[selected=true]:border-blue-600 data-[selected=true]:bg-blue-50";
+  "flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-4 text-start text-xl text-text shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-md)] active:translate-y-0 data-[selected=true]:border-accent data-[selected=true]:bg-accent-soft data-[selected=true]:font-semibold data-[selected=true]:text-text";
 
 /** A radio-style group of large tap targets. Selecting an option advances immediately —
  * for a one-question-per-screen flow, the tapped option is the one big action for that
@@ -81,7 +92,13 @@ function ChoiceButtons({
           onClick={() => onSelect(opt.value)}
           className={CHOICE_BUTTON_CLASS}
         >
-          {opt.label}
+          <span>{opt.label}</span>
+          {/* Selection is never signalled by colour alone. */}
+          {opt.value === selected && (
+            <span aria-hidden="true" className="text-2xl leading-none text-accent">
+              &#10003;
+            </span>
+          )}
         </button>
       ))}
     </div>
@@ -94,21 +111,40 @@ function NumberField({
   value,
   onChange,
   dir,
+  unit,
 }: {
   value: string;
   onChange: (value: string) => void;
   dir: "ltr" | "rtl";
+  /**
+   * Shown inside the field, after the number. Land is the reason this exists: "3" is
+   * meaningless when land is counted in bighas, gunthas, kanals or cents depending on
+   * where you live, so the unit has to be visible while the number is being typed, not
+   * only in the question above it.
+   */
+  unit?: string;
 }) {
-  return (
+  const field = (
     <input
       type="number"
       inputMode="decimal"
       dir={dir}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="min-h-12 w-full rounded-xl border p-4 text-xl"
+      className="min-h-16 w-full rounded-2xl border border-border bg-surface px-5 py-4 text-3xl font-semibold tabular-nums text-text shadow-[var(--shadow-sm)] transition-colors hover:border-border-strong focus:border-accent"
       aria-labelledby="question-label"
     />
+  );
+
+  if (!unit) return field;
+
+  return (
+    <div className="flex items-stretch gap-3">
+      <div className="min-w-0 flex-1">{field}</div>
+      <span className="flex min-h-16 shrink-0 items-center rounded-2xl border border-border bg-neutral-soft px-5 text-xl font-medium text-text-muted">
+        {unit}
+      </span>
+    </div>
   );
 }
 
@@ -132,6 +168,7 @@ export default function Questionnaire() {
   const [submitFailed, setSubmitFailed] = useState(false);
 
   const stepId = STEP_IDS[stepIndex];
+  const progress = visibleProgress(stepIndex, answers);
   const backLabel = t(langCode, "nav.back");
   // The spec requires unreviewed languages to be labelled as such. Twelve of the thirteen
   // i18n files are machine-translated and say so in a source comment, which nobody using
@@ -190,6 +227,7 @@ export default function Questionnaire() {
     field: "ageYears" | "monthlyHouseholdIncomeInr" | "landOwnedAcres" | "householdSize" | "disabilityPercent",
     labelKey: MessageKey,
     exampleKey: MessageKey,
+    unitKey?: MessageKey,
   ) {
     const isInt = field === "ageYears" || field === "householdSize";
     const draft = numberDraft ?? String(answers[field] ?? "");
@@ -209,13 +247,16 @@ export default function Questionnaire() {
         backLabel={backLabel}
         onBack={onBack}
         notice={notice}
+        step={progress.step}
+        stepTotal={progress.stepTotal}
+        progressLabel={t(langCode, "nav.progress")}
         primary={{
           label: t(langCode, isLastVisibleStep ? "nav.submit" : "nav.next"),
           disabled: !valid || submitting,
           onClick: () => commitAndAdvance({ [field]: parsedValue } as PartialAnswers),
         }}
       >
-        <NumberField value={draft} onChange={setNumberDraft} dir={dir} />
+        <NumberField value={draft} onChange={setNumberDraft} dir={dir} unit={unitKey ? t(langCode, unitKey) : undefined} />
       </Question>
     );
   }
@@ -234,6 +275,9 @@ export default function Questionnaire() {
         backLabel={backLabel}
         onBack={onBack}
         notice={notice}
+        step={progress.step}
+        stepTotal={progress.stepTotal}
+        progressLabel={t(langCode, "nav.progress")}
       >
         <ChoiceButtons
           options={options.map((o) => ({ value: o.value, label: t(langCode, o.key) }))}
@@ -259,6 +303,9 @@ export default function Questionnaire() {
         backLabel={backLabel}
         onBack={onBack}
         notice={notice}
+        step={progress.step}
+        stepTotal={progress.stepTotal}
+        progressLabel={t(langCode, "nav.progress")}
       >
         <ChoiceButtons
           options={[
@@ -280,7 +327,7 @@ export default function Questionnaire() {
     case "monthlyHouseholdIncomeInr":
       return numberStep("monthlyHouseholdIncomeInr", "q.income.label", "q.income.example");
     case "landOwnedAcres":
-      return numberStep("landOwnedAcres", "q.land.label", "q.land.example");
+      return numberStep("landOwnedAcres", "q.land.label", "q.land.example", "q.land.unit");
     case "householdSize":
       return numberStep("householdSize", "q.household.label", "q.household.example");
     case "rationCard":
@@ -320,6 +367,9 @@ export default function Questionnaire() {
           backLabel={backLabel}
           onBack={onBack}
           notice={notice}
+          step={progress.step}
+          stepTotal={progress.stepTotal}
+          progressLabel={t(langCode, "nav.progress")}
           primary={{
             label: t(langCode, isLastVisibleStep ? "nav.submit" : "nav.next"),
             disabled: !answers.stateCode || submitting,

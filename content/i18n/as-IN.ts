@@ -10,8 +10,9 @@ const messages: Record<MessageKey, string> = {
   "q.age.example": "উদাহৰণস্বৰূপে: ৬৭",
   "q.income.label": "আপোনাৰ ঘৰত মাহে প্ৰায় কিমান টকা আয় হয়?",
   "q.income.example": "আপোনাৰ সৈতে থকা সকলোকে গণনা কৰক। উদাহৰণস্বৰূপে: ২০০০ টকা",
-  "q.land.label": "আপোনাৰ কোনো খেতিৰ মাটি আছে নেকি?",
-  "q.land.example": "মাটি নাথাকিলে, ০ লিখক",
+  "q.land.label": "আপোনাৰ কিমান খেতিৰ মাটি আছে, একৰত?",
+  "q.land.example": "মাটি নাথাকিলে 0 লিখক। যেনে: 2",
+  "q.land.unit": "একৰ",
   "q.household.label": "আপোনাক ধৰি আপোনাৰ ঘৰত কিমান লোক থাকে?",
   "q.household.example": "উদাহৰণস্বৰূপে: ২",
   "q.rationCard.label": "আপোনাৰ ৰেচন কাৰ্ড আছে নেকি?",
@@ -56,6 +57,9 @@ const messages: Record<MessageKey, string> = {
   "results.empty.action": "পুনৰ আৰম্ভ কৰক",
   "language.unreviewed": "এই ভাষাটো কম্পিউটাৰে অনুবাদ কৰিছে। এই ভাষা কোৱা কোনোৱে ইয়াক এতিয়াও পৰীক্ষা কৰা নাই, সেয়েহে কিছুমান শব্দ ভুল হ'ব পাৰে।",
   "error.generic": "কিবা ভুল হ'ল। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক।",
+  "theme.light": "পোহৰ",
+  "theme.dark": "আন্ধাৰ",
+  "nav.progress": "আপুনি কিমান দূৰ আহিছে",
 };
 
 export default messages;

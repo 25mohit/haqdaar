@@ -10,8 +10,9 @@ const messages: Record<MessageKey, string> = {
   "q.age.example": "ಉದಾಹರಣೆಗೆ: 67",
   "q.income.label": "ನಿಮ್ಮ ಮನೆಗೆ ತಿಂಗಳಿಗೆ ಸುಮಾರು ಎಷ್ಟು ಹಣ ಬರುತ್ತದೆ?",
   "q.income.example": "ನಿಮ್ಮೊಂದಿಗೆ ವಾಸಿಸುವ ಎಲ್ಲರನ್ನೂ ಎಣಿಸಿ. ಉದಾಹರಣೆಗೆ: 2000 ರೂಪಾಯಿ",
-  "q.land.label": "ನಿಮ್ಮ ಬಳಿ ಯಾವುದಾದರೂ ಕೃಷಿ ಭೂಮಿ ಇದೆಯೇ?",
-  "q.land.example": "ಭೂಮಿ ಇಲ್ಲದಿದ್ದರೆ, 0 ಎಂದು ಬರೆಯಿರಿ",
+  "q.land.label": "ನಿಮ್ಮ ಬಳಿ ಎಷ್ಟು ಕೃಷಿ ಭೂಮಿ ಇದೆ, ಎಕರೆಗಳಲ್ಲಿ?",
+  "q.land.example": "ಭೂಮಿ ಇಲ್ಲದಿದ್ದರೆ 0 ಬರೆಯಿರಿ. ಉದಾಹರಣೆ: 2",
+  "q.land.unit": "ಎಕರೆ",
   "q.household.label": "ನಿಮ್ಮನ್ನು ಸೇರಿಸಿ ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ಎಷ್ಟು ಜನರು ವಾಸಿಸುತ್ತಾರೆ?",
   "q.household.example": "ಉದಾಹರಣೆಗೆ: 2",
   "q.rationCard.label": "ನಿಮ್ಮ ಬಳಿ ಪಡಿತರ ಚೀಟಿ ಇದೆಯೇ?",
@@ -56,6 +57,9 @@ const messages: Record<MessageKey, string> = {
   "results.empty.action": "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",
   "language.unreviewed": "ಈ ಭಾಷೆಯನ್ನು ಕಂಪ್ಯೂಟರ್ ಮೂಲಕ ಅನುವಾದಿಸಲಾಗಿದೆ. ಈ ಭಾಷೆ ಮಾತನಾಡುವ ಯಾರೂ ಇದನ್ನು ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ, ಆದ್ದರಿಂದ ಕೆಲವು ಪದಗಳು ತಪ್ಪಾಗಿರಬಹುದು.",
   "error.generic": "ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "theme.light": "ಬೆಳಕು",
+  "theme.dark": "ಕತ್ತಲೆ",
+  "nav.progress": "ನೀವು ಎಷ್ಟು ದೂರ ಬಂದಿದ್ದೀರಿ",
 };
 
 export default messages;

@@ -3,7 +3,7 @@ export const KEYS = [
   "picker.heading",
   "q.age.label", "q.age.example",
   "q.income.label", "q.income.example",
-  "q.land.label", "q.land.example",
+  "q.land.label", "q.land.example", "q.land.unit",
   "q.household.label", "q.household.example",
   "q.rationCard.label", "q.rationCard.example",
   "q.rationCard.antyodaya", "q.rationCard.priority", "q.rationCard.other", "q.rationCard.none",
@@ -24,6 +24,8 @@ export const KEYS = [
   "results.empty.message", "results.empty.action",
   "language.unreviewed",
   "error.generic",
+  "theme.light", "theme.dark",
+  "nav.progress",
 ] as const;
 
 export type MessageKey = (typeof KEYS)[number];

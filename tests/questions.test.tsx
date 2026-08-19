@@ -25,7 +25,7 @@ function answerLeadingNumericSteps() {
     target: { value: "1000" },
   });
   fireEvent.click(screen.getByText("Next"));
-  fireEvent.change(screen.getByLabelText(/own any farmland/), { target: { value: "0" } });
+  fireEvent.change(screen.getByLabelText(/farmland do you own, in acres/), { target: { value: "0" } });
   fireEvent.click(screen.getByText("Next"));
   fireEvent.change(screen.getByLabelText(/live in your home/), { target: { value: "2" } });
   fireEvent.click(screen.getByText("Next"));
@@ -154,5 +154,27 @@ describe("unreviewed-language label", () => {
   it("does not show the label in English, the reviewed source-of-truth language", () => {
     render(<Questionnaire />);
     expect(screen.queryByText(/translated by a computer/i)).toBeNull();
+  });
+});
+
+/**
+ * Land is the one quantity on this form whose unit is genuinely ambiguous: rural India
+ * counts land in bighas, gunthas, kanals and cents depending on where you are, and the
+ * schema stores acres. A bare number box invites a person to enter three bighas as "3".
+ * The unit therefore has to be visible while the number is being typed, not only implied
+ * by the field name in the code.
+ */
+describe("the land question states its unit", () => {
+  it("names acres in the question and beside the field", () => {
+    render(<Questionnaire />);
+    fireEvent.change(screen.getByLabelText("How old are you?"), { target: { value: "67" } });
+    fireEvent.click(screen.getByText("Next"));
+    fireEvent.change(screen.getByLabelText(/household earn in a month/), {
+      target: { value: "1000" },
+    });
+    fireEvent.click(screen.getByText("Next"));
+
+    expect(screen.getByLabelText(/farmland do you own, in acres/)).toBeDefined();
+    expect(screen.getByText("acres")).toBeDefined();
   });
 });

@@ -7,6 +7,23 @@ type SchemeCardProps = {
 };
 
 /**
+ * A 6px bar in the outcome's colour along the card's top edge. Colour never carries the
+ * meaning on its own — every card sits directly beneath a heading that states the outcome
+ * in words, in the person's language. The bar is reinforcement for someone scanning, not
+ * the signal itself.
+ */
+/**
+ * The tint on a card's header band. Colour never carries the meaning on its own — every
+ * card sits directly beneath a heading stating the outcome in words, in the person's
+ * language. This is reinforcement for someone scanning, not the signal itself.
+ */
+const OUTCOME_STYLE: Record<string, { band: string; rail: string }> = {
+  qualifies: { band: "bg-granted-soft", rail: "bg-granted" },
+  near_miss: { band: "bg-pending-soft", rail: "bg-pending" },
+  not_eligible: { band: "bg-neutral-soft", rail: "bg-border-strong" },
+};
+
+/**
  * Renders one scheme's explanation, in the fixed order the task requires: headline,
  * benefit, documents checklist, where to go, why people are rejected, the state top-up
  * note, then the source link(s) with their check date.
@@ -26,6 +43,7 @@ type SchemeCardProps = {
 export default function SchemeCard({ result, langCode }: SchemeCardProps) {
   const { explanation, sources, stateTopUpPossible, outcome } = result;
   const failedCriteria = outcome === "qualifies" ? [] : (result.failedCriteria ?? []);
+  const style = OUTCOME_STYLE[outcome] ?? OUTCOME_STYLE.not_eligible;
 
   // With no API key — local dev, the whole test suite, and any offline demo — `nextStep`
   // for a non-qualifying scheme is built out of the very same criterion descriptions, so
@@ -38,41 +56,49 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
     !failedCriteria.includes(nextStep);
 
   return (
-    <article className="rounded-2xl border p-6">
-      <h3 className="mb-2 text-2xl font-bold leading-snug">{explanation.headline}</h3>
-      <p className="mb-4 text-xl">{explanation.whatYouGet}</p>
+    <article className="card overflow-hidden">
+      <div className={`flex gap-4 ${style.band}`}>
+        <div className={`w-1.5 shrink-0 ${style.rail}`} aria-hidden="true" />
+        <div className="min-w-0 flex-1 py-5 pe-5">
+          <h3 className="font-display text-2xl font-bold leading-tight text-text">
+            {explanation.headline}
+          </h3>
+          <p className="mt-2 text-xl leading-relaxed text-text">{explanation.whatYouGet}</p>
+        </div>
+      </div>
 
+      <div className="p-5 sm:p-6">
       {explanation.documents.length > 0 && (
-        <section className="mb-4">
-          <h4 className="mb-2 text-xl font-semibold text-gray-700">
+        <section className="mb-6">
+          <h4 className="mb-3 text-xl font-bold text-text-muted">
             {t(langCode, "results.documents")}
           </h4>
           <ul className="flex flex-col gap-2">
             {explanation.documents.map((doc) => (
-              <li key={doc} className="flex min-h-12 items-center gap-2 text-xl">
-                <span aria-hidden="true">&#9744;</span>
-                {doc}
+              <li key={doc} className="flex min-h-12 items-center gap-3 border-b border-border py-1 text-xl last:border-b-0">
+                <span aria-hidden="true" className="text-2xl leading-none text-accent">&#9744;</span>
+                <span>{doc}</span>
               </li>
             ))}
           </ul>
         </section>
       )}
 
-      <section className="mb-4">
-        <h4 className="mb-2 text-xl font-semibold text-gray-700">
+      <section className="mb-6">
+        <h4 className="mb-3 text-xl font-bold text-text-muted">
           {t(langCode, "results.office")}
         </h4>
-        <p className="text-xl">{explanation.whereToGo}</p>
+        <p className="text-xl leading-relaxed">{explanation.whereToGo}</p>
       </section>
 
       {explanation.whyRejected.length > 0 && (
-        <section className="mb-4">
-          <h4 className="mb-2 text-xl font-semibold text-gray-700">
+        <section className="mb-6">
+          <h4 className="mb-3 text-xl font-bold text-text-muted">
             {t(langCode, "results.rejections")}
           </h4>
           <ul className="flex flex-col gap-2">
             {explanation.whyRejected.map((reason) => (
-              <li key={reason} className="text-xl">
+              <li key={reason} className="text-xl leading-relaxed">
                 {reason}
               </li>
             ))}
@@ -81,13 +107,13 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
       )}
 
       {failedCriteria.length > 0 && (
-        <section className="mb-4">
-          <h4 className="mb-2 text-xl font-semibold text-gray-700">
+        <section className="mb-6">
+          <h4 className="mb-3 text-xl font-bold text-text-muted">
             {t(langCode, "results.rulesNotMet")}
           </h4>
           <ul className="flex flex-col gap-2">
             {failedCriteria.map((rule) => (
-              <li key={rule} className="text-xl">
+              <li key={rule} className="text-xl leading-relaxed">
                 {rule}
               </li>
             ))}
@@ -96,26 +122,28 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
       )}
 
       {nextStepAddsSomething && (
-        <section className="mb-4">
-          <h4 className="mb-2 text-xl font-semibold text-gray-700">
+        <section className="mb-6">
+          <h4 className="mb-3 text-xl font-bold text-text-muted">
             {t(langCode, "results.nextStep")}
           </h4>
-          <p className="text-xl">{nextStep}</p>
+          <p className="text-xl leading-relaxed">{nextStep}</p>
         </section>
       )}
 
       {stateTopUpPossible && (
-        <p className="mb-4 text-xl text-gray-700">{t(langCode, "results.stateTopUp")}</p>
+        <p className="mb-6 rounded-xl bg-neutral-soft p-4 text-xl leading-relaxed text-text-muted">
+          {t(langCode, "results.stateTopUp")}
+        </p>
       )}
 
-      <section className="flex flex-col gap-2 border-t pt-4">
+      <section className="flex flex-col gap-2 border-t border-border pt-4">
         {sources.map((source, index) => (
-          <p key={source.url} className="text-xl">
+          <p key={source.url} className="text-xl text-text-muted">
             <a
               href={source.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-12 text-blue-700 underline"
+              className="text-accent underline underline-offset-4 hover:text-accent-hover"
             >
               {t(langCode, "results.source")}
               {sources.length > 1 ? ` ${index + 1}` : ""}
@@ -125,6 +153,7 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
           </p>
         ))}
       </section>
+      </div>
     </article>
   );
 }
