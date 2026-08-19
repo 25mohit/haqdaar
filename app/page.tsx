@@ -1,10 +1,11 @@
 import Reveal from "@/components/Reveal";
 import Notice from "@/components/Notice";
+import { formatCheckedOn } from "@/lib/formatDate";
 import CountUp from "@/components/CountUp";
 import LanguageGrid from "@/components/LanguageGrid";
 import { SCHEMES } from "@/lib/rules";
 import { APP_NAME } from "@/lib/config";
-import { IndianRupee, UserX, DatabaseZap } from "lucide-react";
+import { IndianRupee, UserX, DatabaseZap, FileText } from "lucide-react";
 import {
   HERO,
   TRUST_BADGES,
@@ -187,13 +188,15 @@ export default function Home() {
                       key={doc}
                       className="flex items-center gap-3 border-b border-border py-3 text-lg last:border-b-0"
                     >
-                      <span className="text-xl leading-none text-accent">&#9744;</span>
+                      <FileText aria-hidden="true" className="size-5 shrink-0 text-accent" />
                       <span className="truncate">{doc}</span>
                     </li>
                   ))}
                 </ul>
                 <p className="mt-4 border-t border-border pt-4 text-base text-text-faint">
-                  {PREVIEW.sources[0]?.checkedOn}
+                  <span lang="hi-IN">
+                    जाँच: {formatCheckedOn(PREVIEW.sources[0]?.checkedOn ?? "", "hi-IN")}
+                  </span>
                 </p>
               </div>
             </div>
