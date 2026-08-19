@@ -46,6 +46,9 @@ const messages: Record<MessageKey, string> = {
   "results.stateTopUp": "Your state may add more money to this. Ask at the office.",
   "results.disclaimer":
     "This is not a decision. The office decides. Carry your papers and ask them.",
+  "results.empty.message":
+    "We could not find your answers. This can happen after a refresh. Please answer the questions again.",
+  "results.empty.action": "Start again",
   "error.generic": "Something went wrong. Please try again.",
 };
 
