@@ -1,0 +1,42 @@
+// Native-speaker reviewed: NO — machine-translated. Must be reviewed by a
+// native speaker before this language is offered to a real user.
+
+import type { MessageKey } from "./keys";
+
+const messages: Record<MessageKey, string> = {
+  "app.tagline": "सरकार से आपको क्या मदद मिल सकती है, यह जानें।",
+  "picker.heading": "अपनी भाषा चुनें",
+  "q.age.label": "आपकी उम्र कितनी है?",
+  "q.age.example": "उदाहरण के लिए: 67",
+  "q.income.label": "आपके घर में महीने में लगभग कितना पैसा आता है?",
+  "q.income.example": "अपने साथ रहने वाले सभी लोगों को गिनें। उदाहरण के लिए: 2000 रुपये",
+  "q.land.label": "क्या आपके पास खेत की ज़मीन है?",
+  "q.land.example": "अगर आपके पास ज़मीन नहीं है, तो 0 लिखें",
+  "q.household.label": "आपके घर में आपको मिलाकर कितने लोग रहते हैं?",
+  "q.household.example": "उदाहरण के लिए: 2",
+  "q.rationCard.label": "क्या आपके पास राशन कार्ड है?",
+  "q.rationCard.example": "अगर हाँ, तो उस पर छपा रंग और शब्द देखें",
+  "q.marital.label": "क्या आप शादीशुदा हैं, विधवा/विधुर हैं, या अकेले हैं?",
+  "q.marital.example": "अपने बारे में बताएं, किसी और के बारे में नहीं",
+  "q.disability.label": "क्या आपके पास विकलांगता प्रमाण पत्र है?",
+  "q.disability.example": "प्रमाण पत्र पर एक प्रतिशत लिखा होता है",
+  "q.existingPension.label": "क्या आपको पहले से कोई सरकारी पेंशन मिलती है?",
+  "q.existingPension.example": "वह पैसा जो हर महीने आपके बैंक खाते में आता है",
+  "nav.next": "आगे",
+  "nav.back": "पीछे",
+  "nav.submit": "मुझे क्या मिल सकता है, दिखाएं",
+  "results.qualifies.heading": "लगता है आप इनके नियम पूरे करते हैं",
+  "results.nearMiss.heading": "आप इनके बहुत करीब हैं",
+  "results.notEligible.heading": "ये अभी आप पर लागू नहीं होते",
+  "results.documents": "साथ ले जाने वाले कागज़",
+  "results.office": "कहाँ जाएं",
+  "results.rejections": "लोगों को वापस क्यों भेजा जाता है",
+  "results.source": "इसके लिए सरकारी पेज",
+  "results.checkedOn": "जांच की तारीख",
+  "results.stateTopUp": "आपके राज्य में इसमें और पैसा जुड़ सकता है। दफ्तर में पूछें।",
+  "results.disclaimer":
+    "यह कोई फैसला नहीं है। फैसला दफ्तर करता है। अपने कागज़ साथ ले जाएं और उनसे पूछें।",
+  "error.generic": "कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।",
+};
+
+export default messages;

@@ -1,0 +1,42 @@
+// Native-speaker reviewed: NO — machine-translated. Must be reviewed by a
+// native speaker before this language is offered to a real user.
+
+import type { MessageKey } from "./keys";
+
+const messages: Record<MessageKey, string> = {
+  "app.tagline": "ਸਰਕਾਰ ਤੋਂ ਤੁਹਾਨੂੰ ਕੀ ਮਦਦ ਮਿਲ ਸਕਦੀ ਹੈ, ਇਹ ਜਾਣੋ।",
+  "picker.heading": "ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ",
+  "q.age.label": "ਤੁਹਾਡੀ ਉਮਰ ਕਿੰਨੀ ਹੈ?",
+  "q.age.example": "ਉਦਾਹਰਨ ਲਈ: 67",
+  "q.income.label": "ਤੁਹਾਡੇ ਘਰ ਵਿੱਚ ਮਹੀਨੇ ਦੀ ਕਰੀਬ ਕਿੰਨੀ ਕਮਾਈ ਹੁੰਦੀ ਹੈ?",
+  "q.income.example": "ਆਪਣੇ ਨਾਲ ਰਹਿੰਦੇ ਸਾਰੇ ਲੋਕਾਂ ਨੂੰ ਗਿਣੋ। ਉਦਾਹਰਨ ਲਈ: 2000 ਰੁਪਏ",
+  "q.land.label": "ਕੀ ਤੁਹਾਡੇ ਕੋਲ ਖੇਤੀ ਦੀ ਜ਼ਮੀਨ ਹੈ?",
+  "q.land.example": "ਜੇ ਜ਼ਮੀਨ ਨਹੀਂ ਹੈ, ਤਾਂ 0 ਲਿਖੋ",
+  "q.household.label": "ਤੁਹਾਨੂੰ ਮਿਲਾ ਕੇ ਤੁਹਾਡੇ ਘਰ ਵਿੱਚ ਕਿੰਨੇ ਲੋਕ ਰਹਿੰਦੇ ਹਨ?",
+  "q.household.example": "ਉਦਾਹਰਨ ਲਈ: 2",
+  "q.rationCard.label": "ਕੀ ਤੁਹਾਡੇ ਕੋਲ ਰਾਸ਼ਨ ਕਾਰਡ ਹੈ?",
+  "q.rationCard.example": "ਜੇ ਹਾਂ, ਤਾਂ ਉਸ ਉੱਤੇ ਛਪਿਆ ਰੰਗ ਅਤੇ ਸ਼ਬਦ ਦੇਖੋ",
+  "q.marital.label": "ਕੀ ਤੁਸੀਂ ਵਿਆਹੇ ਹੋ, ਵਿਧਵਾ/ਵਿਧੁਰ ਹੋ, ਜਾਂ ਇਕੱਲੇ ਹੋ?",
+  "q.marital.example": "ਸਿਰਫ਼ ਆਪਣੇ ਬਾਰੇ ਦੱਸੋ, ਕਿਸੇ ਹੋਰ ਬਾਰੇ ਨਹੀਂ",
+  "q.disability.label": "ਕੀ ਤੁਹਾਡੇ ਕੋਲ ਅਪੰਗਤਾ ਸਰਟੀਫਿਕੇਟ ਹੈ?",
+  "q.disability.example": "ਉਸ ਸਰਟੀਫਿਕੇਟ ਉੱਤੇ ਇੱਕ ਫ਼ੀਸਦੀ ਲਿਖੀ ਹੁੰਦੀ ਹੈ",
+  "q.existingPension.label": "ਕੀ ਤੁਹਾਨੂੰ ਪਹਿਲਾਂ ਹੀ ਕੋਈ ਸਰਕਾਰੀ ਪੈਨਸ਼ਨ ਮਿਲਦੀ ਹੈ?",
+  "q.existingPension.example": "ਉਹ ਪੈਸਾ ਜੋ ਹਰ ਮਹੀਨੇ ਤੁਹਾਡੇ ਬੈਂਕ ਖਾਤੇ ਵਿੱਚ ਆਉਂਦਾ ਹੈ",
+  "nav.next": "ਅੱਗੇ",
+  "nav.back": "ਪਿੱਛੇ",
+  "nav.submit": "ਮੈਨੂੰ ਕੀ ਮਿਲ ਸਕਦਾ ਹੈ, ਦਿਖਾਓ",
+  "results.qualifies.heading": "ਲੱਗਦਾ ਹੈ ਤੁਸੀਂ ਇਨ੍ਹਾਂ ਦੇ ਨਿਯਮ ਪੂਰੇ ਕਰਦੇ ਹੋ",
+  "results.nearMiss.heading": "ਤੁਸੀਂ ਇਨ੍ਹਾਂ ਦੇ ਬਹੁਤ ਨੇੜੇ ਹੋ",
+  "results.notEligible.heading": "ਇਹ ਹੁਣ ਤੁਹਾਡੇ ਉੱਤੇ ਲਾਗੂ ਨਹੀਂ ਹੁੰਦੇ",
+  "results.documents": "ਨਾਲ ਲਿਜਾਣ ਵਾਲੇ ਕਾਗਜ਼",
+  "results.office": "ਕਿੱਥੇ ਜਾਣਾ ਹੈ",
+  "results.rejections": "ਲੋਕਾਂ ਨੂੰ ਵਾਪਸ ਕਿਉਂ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ",
+  "results.source": "ਇਸ ਲਈ ਸਰਕਾਰੀ ਪੰਨਾ",
+  "results.checkedOn": "ਜਾਂਚ ਦੀ ਤਾਰੀਖ਼",
+  "results.stateTopUp": "ਤੁਹਾਡਾ ਰਾਜ ਇਸ ਵਿੱਚ ਹੋਰ ਪੈਸੇ ਜੋੜ ਸਕਦਾ ਹੈ। ਦਫ਼ਤਰ ਵਿੱਚ ਪੁੱਛੋ।",
+  "results.disclaimer":
+    "ਇਹ ਕੋਈ ਫ਼ੈਸਲਾ ਨਹੀਂ ਹੈ। ਫ਼ੈਸਲਾ ਦਫ਼ਤਰ ਕਰਦਾ ਹੈ। ਆਪਣੇ ਕਾਗਜ਼ ਨਾਲ ਲੈ ਜਾਓ ਅਤੇ ਉਨ੍ਹਾਂ ਤੋਂ ਪੁੱਛੋ।",
+  "error.generic": "ਕੁਝ ਗ਼ਲਤ ਹੋ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+};
+
+export default messages;

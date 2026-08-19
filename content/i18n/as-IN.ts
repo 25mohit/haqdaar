@@ -1,0 +1,42 @@
+// Native-speaker reviewed: NO — machine-translated. Must be reviewed by a
+// native speaker before this language is offered to a real user.
+
+import type { MessageKey } from "./keys";
+
+const messages: Record<MessageKey, string> = {
+  "app.tagline": "চৰকাৰৰ পৰা আপুনি কি সহায় পাব পাৰে, সেয়া জানি লওক।",
+  "picker.heading": "আপোনাৰ ভাষা বাছি লওক",
+  "q.age.label": "আপোনাৰ বয়স কিমান?",
+  "q.age.example": "উদাহৰণস্বৰূপে: ৬৭",
+  "q.income.label": "আপোনাৰ ঘৰত মাহে প্ৰায় কিমান টকা আয় হয়?",
+  "q.income.example": "আপোনাৰ সৈতে থকা সকলোকে গণনা কৰক। উদাহৰণস্বৰূপে: ২০০০ টকা",
+  "q.land.label": "আপোনাৰ কোনো খেতিৰ মাটি আছে নেকি?",
+  "q.land.example": "মাটি নাথাকিলে, ০ লিখক",
+  "q.household.label": "আপোনাক ধৰি আপোনাৰ ঘৰত কিমান লোক থাকে?",
+  "q.household.example": "উদাহৰণস্বৰূপে: ২",
+  "q.rationCard.label": "আপোনাৰ ৰেচন কাৰ্ড আছে নেকি?",
+  "q.rationCard.example": "থাকিলে, তাত ছপা ৰং আৰু শব্দ চাওক",
+  "q.marital.label": "আপুনি বিবাহিত, বিধৱা/বিপত্নীক, নে অকলশৰীয়া?",
+  "q.marital.example": "কেৱল নিজৰ বিষয়ে ক'ব, আন কাৰো বিষয়ে নহয়",
+  "q.disability.label": "আপোনাৰ অক্ষমতাৰ প্ৰমাণপত্ৰ আছে নেকি?",
+  "q.disability.example": "সেই প্ৰমাণপত্ৰত এটা শতাংশ লিখা থাকে",
+  "q.existingPension.label": "আপুনি আগৰে পৰা কোনো চৰকাৰী পেঞ্চন পায় নেকি?",
+  "q.existingPension.example": "প্ৰতি মাহে আপোনাৰ বেংক একাউণ্টলৈ অহা টকা",
+  "nav.next": "পৰৱৰ্তী",
+  "nav.back": "পিছলৈ",
+  "nav.submit": "মোক কি পাব পাৰি, দেখুৱাওক",
+  "results.qualifies.heading": "লাগিছে আপুনি এইবোৰৰ নিয়ম পূৰণ কৰে",
+  "results.nearMiss.heading": "আপুনি এইবোৰৰ অতি ওচৰত আছে",
+  "results.notEligible.heading": "এইবোৰ এতিয়া আপোনাৰ বাবে প্ৰযোজ্য নহয়",
+  "results.documents": "লগত নিব লগীয়া কাগজ-পত্ৰ",
+  "results.office": "ক'লৈ যাব লাগে",
+  "results.rejections": "মানুহক কিয় ঘূৰাই পঠোৱা হয়",
+  "results.source": "ইয়াৰ বাবে চৰকাৰী পৃষ্ঠা",
+  "results.checkedOn": "পৰীক্ষা কৰা তাৰিখ",
+  "results.stateTopUp": "আপোনাৰ ৰাজ্যই ইয়াত অধিক টকা যোগ দিব পাৰে। কাৰ্যালয়ত সুধিব।",
+  "results.disclaimer":
+    "এইটো কোনো সিদ্ধান্ত নহয়। সিদ্ধান্ত কাৰ্যালয়ে লয়। আপোনাৰ কাগজ-পত্ৰ লগত লৈ গৈ তেওঁলোকক সুধিব।",
+  "error.generic": "কিবা ভুল হ'ল। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক।",
+};
+
+export default messages;

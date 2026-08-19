@@ -1,0 +1,42 @@
+// Native-speaker reviewed: NO — machine-translated. Must be reviewed by a
+// native speaker before this language is offered to a real user.
+
+import type { MessageKey } from "./keys";
+
+const messages: Record<MessageKey, string> = {
+  "app.tagline": "સરકાર તરફથી તમને શું મદદ મળી શકે છે, તે જાણો.",
+  "picker.heading": "તમારી ભાષા પસંદ કરો",
+  "q.age.label": "તમારી ઉંમર કેટલી છે?",
+  "q.age.example": "ઉદાહરણ તરીકે: 67",
+  "q.income.label": "તમારા ઘરમાં મહિને લગભગ કેટલા પૈસા આવે છે?",
+  "q.income.example": "તમારી સાથે રહેતા બધા લોકોને ગણો. ઉદાહરણ તરીકે: 2000 રૂપિયા",
+  "q.land.label": "શું તમારી પાસે ખેતીની જમીન છે?",
+  "q.land.example": "જમીન ન હોય તો, 0 લખો",
+  "q.household.label": "તમને ગણીને તમારા ઘરમાં કેટલા લોકો રહે છે?",
+  "q.household.example": "ઉદાહરણ તરીકે: 2",
+  "q.rationCard.label": "શું તમારી પાસે રેશન કાર્ડ છે?",
+  "q.rationCard.example": "હોય તો, તેના પર છપાયેલો રંગ અને શબ્દો જુઓ",
+  "q.marital.label": "શું તમે પરિણીત છો, વિધવા/વિધુર છો, કે એકલા છો?",
+  "q.marital.example": "ફક્ત તમારા વિશે જવાબ આપો, બીજા કોઈના વિશે નહીં",
+  "q.disability.label": "શું તમારી પાસે વિકલાંગતાનું પ્રમાણપત્ર છે?",
+  "q.disability.example": "તે પ્રમાણપત્ર પર એક ટકાવારી લખેલી હોય છે",
+  "q.existingPension.label": "શું તમને પહેલેથી કોઈ સરકારી પેન્શન મળે છે?",
+  "q.existingPension.example": "દર મહિને તમારા બેંક ખાતામાં આવતા પૈસા",
+  "nav.next": "આગળ",
+  "nav.back": "પાછળ",
+  "nav.submit": "મને શું મળી શકે તે બતાવો",
+  "results.qualifies.heading": "લાગે છે કે તમે આના નિયમો પૂરા કરો છો",
+  "results.nearMiss.heading": "તમે આની ખૂબ નજીક છો",
+  "results.notEligible.heading": "આ હમણાં તમને લાગુ પડતા નથી",
+  "results.documents": "સાથે લઈ જવાના કાગળો",
+  "results.office": "ક્યાં જવું",
+  "results.rejections": "લોકોને પાછા શા માટે મોકલવામાં આવે છે",
+  "results.source": "આ માટે સરકારી પાનું",
+  "results.checkedOn": "તપાસ કરી તે તારીખ",
+  "results.stateTopUp": "તમારું રાજ્ય આમાં વધુ પૈસા ઉમેરી શકે છે. ઓફિસમાં પૂછો.",
+  "results.disclaimer":
+    "આ કોઈ નિર્ણય નથી. નિર્ણય ઓફિસ લે છે. તમારા કાગળો સાથે લઈ જાઓ અને તેમને પૂછો.",
+  "error.generic": "કંઈક ખોટું થયું. કૃપા કરી ફરી પ્રયત્ન કરો.",
+};
+
+export default messages;

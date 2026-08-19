@@ -1,0 +1,42 @@
+// Native-speaker reviewed: NO — machine-translated. Must be reviewed by a
+// native speaker before this language is offered to a real user.
+
+import type { MessageKey } from "./keys";
+
+const messages: Record<MessageKey, string> = {
+  "app.tagline": "സർക്കാരിൽ നിന്ന് നിങ്ങൾക്ക് എന്ത് സഹായം ലഭിക്കുമെന്ന് അറിയുക.",
+  "picker.heading": "നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക",
+  "q.age.label": "നിങ്ങളുടെ പ്രായം എത്രയാണ്?",
+  "q.age.example": "ഉദാഹരണത്തിന്: 67",
+  "q.income.label": "നിങ്ങളുടെ വീട്ടിൽ മാസത്തിൽ ഏകദേശം എത്ര പണം വരുമാനം ലഭിക്കുന്നു?",
+  "q.income.example": "നിങ്ങളോടൊപ്പം താമസിക്കുന്ന എല്ലാവരെയും എണ്ണുക. ഉദാഹരണത്തിന്: 2000 രൂപ",
+  "q.land.label": "നിങ്ങൾക്ക് കൃഷിഭൂമി വല്ലതും ഉണ്ടോ?",
+  "q.land.example": "ഭൂമി ഇല്ലെങ്കിൽ, 0 എന്ന് എഴുതുക",
+  "q.household.label": "നിങ്ങളെക്കൂടി ഉൾപ്പെടുത്തി നിങ്ങളുടെ വീട്ടിൽ എത്ര പേർ താമസിക്കുന്നു?",
+  "q.household.example": "ഉദാഹരണത്തിന്: 2",
+  "q.rationCard.label": "നിങ്ങൾക്ക് റേഷൻ കാർഡ് ഉണ്ടോ?",
+  "q.rationCard.example": "ഉണ്ടെങ്കിൽ, അതിൽ അച്ചടിച്ച നിറവും വാക്കുകളും നോക്കുക",
+  "q.marital.label": "നിങ്ങൾ വിവാഹിതനാണോ/വിവാഹിതയാണോ, വിധവ/വിധുരനാണോ, അതോ ഒറ്റയ്ക്കാണോ?",
+  "q.marital.example": "നിങ്ങളെക്കുറിച്ച് മാത്രം പറയുക, മറ്റാരെക്കുറിച്ചും അല്ല",
+  "q.disability.label": "നിങ്ങൾക്ക് വൈകല്യ സർട്ടിഫിക്കറ്റ് ഉണ്ടോ?",
+  "q.disability.example": "ആ സർട്ടിഫിക്കറ്റിൽ ഒരു ശതമാനം എഴുതിയിട്ടുണ്ടാകും",
+  "q.existingPension.label": "നിങ്ങൾക്ക് ഇപ്പോൾത്തന്നെ ഏതെങ്കിലും സർക്കാർ പെൻഷൻ ലഭിക്കുന്നുണ്ടോ?",
+  "q.existingPension.example": "എല്ലാ മാസവും നിങ്ങളുടെ ബാങ്ക് അക്കൗണ്ടിലേക്ക് വരുന്ന പണം",
+  "nav.next": "അടുത്തത്",
+  "nav.back": "തിരികെ",
+  "nav.submit": "എനിക്ക് എന്ത് കിട്ടുമെന്ന് കാണിക്കൂ",
+  "results.qualifies.heading": "ഇവയുടെ നിയമങ്ങൾ നിങ്ങൾ പാലിക്കുന്നതായി തോന്നുന്നു",
+  "results.nearMiss.heading": "നിങ്ങൾ ഇവയോട് വളരെ അടുത്താണ്",
+  "results.notEligible.heading": "ഇവ ഇപ്പോൾ നിങ്ങൾക്ക് ബാധകമല്ല",
+  "results.documents": "കൂടെ കൊണ്ടുപോകേണ്ട കടലാസുകൾ",
+  "results.office": "എവിടെ പോകണം",
+  "results.rejections": "ആളുകളെ എന്തുകൊണ്ട് തിരിച്ചയക്കുന്നു",
+  "results.source": "ഇതിനുള്ള സർക്കാർ പേജ്",
+  "results.checkedOn": "പരിശോധിച്ച തീയതി",
+  "results.stateTopUp": "നിങ്ങളുടെ സംസ്ഥാനം ഇതിലേക്ക് കൂടുതൽ പണം ചേർത്തേക്കാം. ഓഫീസിൽ ചോദിക്കുക.",
+  "results.disclaimer":
+    "ഇത് ഒരു തീരുമാനമല്ല. തീരുമാനം ഓഫീസ് എടുക്കും. നിങ്ങളുടെ കടലാസുകൾ കൊണ്ടുപോയി അവരോട് ചോദിക്കുക.",
+  "error.generic": "എന്തോ പിശക് സംഭവിച്ചു. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
+};
+
+export default messages;

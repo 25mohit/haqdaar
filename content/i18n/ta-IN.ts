@@ -1,0 +1,42 @@
+// Native-speaker reviewed: NO — machine-translated. Must be reviewed by a
+// native speaker before this language is offered to a real user.
+
+import type { MessageKey } from "./keys";
+
+const messages: Record<MessageKey, string> = {
+  "app.tagline": "அரசாங்கத்திடம் இருந்து உங்களுக்கு என்ன உதவி கிடைக்கும் என்பதை தெரிந்துகொள்ளுங்கள்.",
+  "picker.heading": "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",
+  "q.age.label": "உங்கள் வயது என்ன?",
+  "q.age.example": "உதாரணமாக: 67",
+  "q.income.label": "உங்கள் வீட்டில் மாதம் ஏறக்குறைய எவ்வளவு பணம் வருமானம் வருகிறது?",
+  "q.income.example": "உங்களுடன் வசிக்கும் அனைவரையும் சேர்த்து எண்ணுங்கள். உதாரணமாக: 2000 ரூபாய்",
+  "q.land.label": "உங்களுக்கு விவசாய நிலம் ஏதேனும் உள்ளதா?",
+  "q.land.example": "நிலம் இல்லையென்றால், 0 என்று போடுங்கள்",
+  "q.household.label": "உங்களை உட்பட உங்கள் வீட்டில் எத்தனை பேர் வசிக்கிறார்கள்?",
+  "q.household.example": "உதாரணமாக: 2",
+  "q.rationCard.label": "உங்களிடம் ரேஷன் கார்டு உள்ளதா?",
+  "q.rationCard.example": "இருந்தால், அதில் அச்சிடப்பட்ட நிறத்தையும் வார்த்தைகளையும் பாருங்கள்",
+  "q.marital.label": "நீங்கள் திருமணமானவரா, விதவை/விதவரா, அல்லது தனியாக இருக்கிறீர்களா?",
+  "q.marital.example": "உங்களைப் பற்றி மட்டும் சொல்லுங்கள், வேறு யாரையும் பற்றி அல்ல",
+  "q.disability.label": "உங்களிடம் மாற்றுத்திறனாளி சான்றிதழ் உள்ளதா?",
+  "q.disability.example": "அந்த சான்றிதழில் ஒரு சதவீதம் இருக்கும்",
+  "q.existingPension.label": "நீங்கள் ஏற்கனவே ஏதேனும் அரசு ஓய்வூதியம் பெறுகிறீர்களா?",
+  "q.existingPension.example": "ஒவ்வொரு மாதமும் உங்கள் வங்கிக் கணக்கிற்கு வரும் பணம்",
+  "nav.next": "அடுத்து",
+  "nav.back": "பின்செல்",
+  "nav.submit": "எனக்கு என்ன கிடைக்கும் என்று காட்டு",
+  "results.qualifies.heading": "இவற்றின் விதிகளை நீங்கள் பூர்த்தி செய்வது போல் தெரிகிறது",
+  "results.nearMiss.heading": "நீங்கள் இவற்றுக்கு மிக நெருக்கமாக இருக்கிறீர்கள்",
+  "results.notEligible.heading": "இவை இப்போது உங்களுக்குப் பொருந்தாது",
+  "results.documents": "உடன் கொண்டு செல்ல வேண்டிய காகிதங்கள்",
+  "results.office": "எங்கே செல்ல வேண்டும்",
+  "results.rejections": "மக்களை ஏன் திருப்பி அனுப்புகிறார்கள்",
+  "results.source": "இதற்கான அரசு பக்கம்",
+  "results.checkedOn": "சரிபார்த்த தேதி",
+  "results.stateTopUp": "உங்கள் மாநிலம் இதற்கு மேலும் பணம் சேர்க்கலாம். அலுவலகத்தில் கேளுங்கள்.",
+  "results.disclaimer":
+    "இது ஒரு முடிவு அல்ல. முடிவை அலுவலகம் எடுக்கும். உங்கள் காகிதங்களை எடுத்துச் சென்று அவர்களிடம் கேளுங்கள்.",
+  "error.generic": "ஏதோ தவறு நடந்தது. மீண்டும் முயற்சி செய்யவும்.",
+};
+
+export default messages;

@@ -1,0 +1,42 @@
+// Native-speaker reviewed: NO — machine-translated. Must be reviewed by a
+// native speaker before this language is offered to a real user.
+
+import type { MessageKey } from "./keys";
+
+const messages: Record<MessageKey, string> = {
+  "app.tagline": "সরকারের কাছ থেকে আপনি কী সাহায্য পেতে পারেন, তা জেনে নিন।",
+  "picker.heading": "আপনার ভাষা বেছে নিন",
+  "q.age.label": "আপনার বয়স কত?",
+  "q.age.example": "উদাহরণ: ৬৭",
+  "q.income.label": "আপনার বাড়িতে মাসে মোটামুটি কত টাকা আয় হয়?",
+  "q.income.example": "আপনার সঙ্গে যারা থাকেন, তাদের সবাইকে গুনুন। উদাহরণ: ২০০০ টাকা",
+  "q.land.label": "আপনার কি কোনো চাষের জমি আছে?",
+  "q.land.example": "জমি না থাকলে ০ লিখুন",
+  "q.household.label": "আপনাকে ধরে আপনার বাড়িতে কতজন থাকেন?",
+  "q.household.example": "উদাহরণ: ২",
+  "q.rationCard.label": "আপনার কি রেশন কার্ড আছে?",
+  "q.rationCard.example": "থাকলে, তাতে ছাপা রং ও লেখা দেখুন",
+  "q.marital.label": "আপনি কি বিবাহিত, বিধবা/বিপত্নীক, নাকি অবিবাহিত?",
+  "q.marital.example": "নিজের কথা বলুন, অন্য কারও কথা নয়",
+  "q.disability.label": "আপনার কি প্রতিবন্ধী শংসাপত্র আছে?",
+  "q.disability.example": "শংসাপত্রে একটি শতাংশ লেখা থাকে",
+  "q.existingPension.label": "আপনি কি ইতিমধ্যে কোনো সরকারি পেনশন পান?",
+  "q.existingPension.example": "যে টাকা প্রতি মাসে আপনার ব্যাংক অ্যাকাউন্টে আসে",
+  "nav.next": "পরবর্তী",
+  "nav.back": "পেছনে",
+  "nav.submit": "আমি কী পেতে পারি, দেখান",
+  "results.qualifies.heading": "মনে হচ্ছে আপনি এগুলোর নিয়ম মেনে চলেন",
+  "results.nearMiss.heading": "আপনি এগুলোর খুব কাছাকাছি আছেন",
+  "results.notEligible.heading": "এগুলো এখন আপনার জন্য প্রযোজ্য নয়",
+  "results.documents": "সঙ্গে নেওয়ার কাগজপত্র",
+  "results.office": "কোথায় যাবেন",
+  "results.rejections": "মানুষকে কেন ফিরিয়ে দেওয়া হয়",
+  "results.source": "এই বিষয়ে সরকারি পাতা",
+  "results.checkedOn": "যাচাইয়ের তারিখ",
+  "results.stateTopUp": "আপনার রাজ্য এতে আরও টাকা যোগ করতে পারে। অফিসে গিয়ে জিজ্ঞাসা করুন।",
+  "results.disclaimer":
+    "এটি কোনো সিদ্ধান্ত নয়। সিদ্ধান্ত অফিস নেয়। আপনার কাগজপত্র সঙ্গে নিয়ে গিয়ে তাদের জিজ্ঞাসা করুন।",
+  "error.generic": "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।",
+};
+
+export default messages;
