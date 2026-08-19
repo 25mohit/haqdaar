@@ -204,21 +204,36 @@ export default function Home() {
         </div>
       </section>
 
-      {/* How it works — a real sequence, so it is numbered. */}
-      <section className="mx-auto w-full max-w-3xl px-5 py-16">
-        <ol className="grid gap-5 sm:grid-cols-3">
+      {/* How it works — a real sequence, so it is numbered and visually connected. */}
+      <section className="measure px-5 py-14">
+        <ol className="relative">
           {STEPS.map((step, index) => (
-            <li key={step.title.en}>
-              <Reveal delay={index * 90} className="card pop h-full p-6">
-              <span className="flex size-11 items-center justify-center rounded-full bg-accent-soft text-2xl font-bold tabular-nums text-accent">
+            <li key={step.title.en} className="relative flex gap-5 pb-8 last:pb-0">
+              {/*
+                The connector runs from each marker to the next. It is drawn on the item
+                rather than behind the list so it cannot outrun the final step, and it is
+                hidden from assistive technology — the ordered list already carries the
+                sequence.
+              */}
+              {index < STEPS.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-2 start-[1.375rem] top-12 w-0.5 rounded-full bg-accent-soft-border"
+                />
+              )}
+              <span
+                aria-hidden="true"
+                className="relative z-10 grid size-11 shrink-0 place-items-center rounded-full bg-accent-fill font-display text-xl font-extrabold tabular-nums text-accent-text shadow-[var(--shadow-sm)]"
+              >
                 {index + 1}
               </span>
-              <h2 className="font-display mt-5 text-2xl font-bold leading-tight text-text">
-                <Pair text={step.title} />
-              </h2>
-              <p className="mt-3 text-lg leading-relaxed">
-                <Pair text={step.body} />
-              </p>
+              <Reveal delay={index * 90} className="min-w-0 flex-1 pt-1">
+                <h2 className="font-display text-xl font-bold leading-tight text-text">
+                  <Pair text={step.title} />
+                </h2>
+                <p className="mt-2 text-base leading-relaxed text-text-muted">
+                  <Pair text={step.body} />
+                </p>
               </Reveal>
             </li>
           ))}
