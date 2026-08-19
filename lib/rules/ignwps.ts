@@ -68,7 +68,12 @@ const scheme: Scheme = {
       id: "age40to59",
       describe: "You are between 40 and 59 years old",
       test: (a) => a.ageYears >= 40 && a.ageYears <= 59,
-      withinReach: (a) => a.ageYears >= 37,
+      // The reach band must guard BOTH sides, because the criterion is bounded on both
+      // sides. A 67-year-old widow is eight years past the upper bound and can never
+      // return to it — telling her she is "close to" this pension, with a checklist that
+      // includes her husband's death certificate and an office to visit, is a pure
+      // over-claim. She is covered by IGNOAPS instead (see `commonRejections`).
+      withinReach: (a) => a.ageYears >= 37 && a.ageYears <= 59,
     },
   ],
 };

@@ -1,5 +1,22 @@
 import { describe, it, expect } from "vitest";
 import { SCHEMES } from "@/lib/rules";
+import type { Answers } from "@/lib/answers";
+
+/** Every answer set to the most permissive value, so an age sweep isolates the age test. */
+const AGE_SWEEP_BASE: Answers = {
+  ageYears: 0,
+  monthlyHouseholdIncomeInr: 0,
+  landOwnedAcres: 1,
+  householdSize: 2,
+  rationCard: "antyodaya",
+  maritalStatus: "widowed",
+  hasDisability: true,
+  disabilityPercent: 80,
+  alreadyReceivesGovernmentPension: false,
+  stateCode: "KA",
+};
+
+const AGES = Array.from({ length: 121 }, (_, i) => i);
 
 describe("scheme registry", () => {
   it("has no duplicate scheme ids", () => {
@@ -25,6 +42,32 @@ describe("scheme registry", () => {
     for (const s of SCHEMES) {
       for (const c of s.criteria) {
         expect(c.describe.trim().length, `${s.id}/${c.id}`).toBeGreaterThan(10);
+      }
+    }
+  });
+
+  it("never leaves an age band open above its own upper bound in a within-reach guard", () => {
+    // The class of bug this locks: a criterion bounded on BOTH sides (e.g. "40 to 59")
+    // paired with a one-sided reach band (`ageYears >= 37`), which quietly tells everyone
+    // past the upper bound that they are "close to" something they can never return to.
+    // If a criterion's `test` is bounded above on age, its `withinReach` must be too.
+    for (const s of SCHEMES) {
+      for (const c of s.criteria) {
+        const passes = AGES.filter((age) => c.test({ ...AGE_SWEEP_BASE, ageYears: age }));
+        if (passes.length === 0) continue;
+        const highestPass = passes[passes.length - 1];
+        const boundedAbove = highestPass < AGES[AGES.length - 1];
+        const withinReach = c.withinReach;
+        if (!boundedAbove || !withinReach) continue;
+
+        const reachAbove = AGES.filter(
+          (age) => age > highestPass && withinReach({ ...AGE_SWEEP_BASE, ageYears: age }),
+        );
+        expect(
+          reachAbove.length,
+          `${s.id}/${c.id} passes up to age ${highestPass} but its reach band still ` +
+            `admits ages ${reachAbove[0]}..${reachAbove[reachAbove.length - 1]}`,
+        ).toBe(0);
       }
     }
   });

@@ -54,6 +54,18 @@ describe("ignwps", () => {
   it("fails at the upper age boundary (60 is above 59 — she moves to IGNOAPS)", () => {
     const [d] = evaluate({ ...base, ageYears: 60 }, [scheme]);
     expect(d.failed).toContain("age40to59");
+    // Failing the test is not enough: the reach band must not re-admit her as a
+    // near miss. 60 is past the upper bound and she can never return to it.
+    expect(d.outcome).toBe("not_eligible");
+  });
+
+  it("is not a near miss for the spec's own demo persona, a 67-year-old widow", () => {
+    // The exact over-claim this guards: telling a 67-year-old widow she is "close to" a
+    // pension she is eight years past, with her husband's death certificate on the
+    // checklist and an office to visit for nothing.
+    const [d] = evaluate({ ...base, ageYears: 67 }, [scheme]);
+    expect(d.failed).toContain("age40to59");
+    expect(d.outcome).toBe("not_eligible");
   });
 
   it("is a near miss at the bottom of the within-reach band (37)", () => {
