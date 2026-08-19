@@ -169,3 +169,17 @@ describe("ResultsPage unreviewed-language label", () => {
     expect(screen.queryByText(/translated by a computer/i)).toBeNull();
   });
 });
+
+describe("§13 accessibility of the results page", () => {
+  it("has exactly one h1, so the heading outline does not start at h2", () => {
+    setPendingResults({ results: [result], langCode: "en-IN" });
+    render(<ResultsPage />);
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+  });
+
+  it("gives the source link a 44px target rather than a bare inline link", () => {
+    render(<SchemeCard result={result} langCode="en-IN" />);
+    const link = screen.getByRole("link", { name: /government page/i });
+    expect(link.className).toMatch(/min-h-11/);
+  });
+});

@@ -62,6 +62,7 @@ const messages: Record<MessageKey, string> = {
   "validation.needAnswer": "Please answer this to go on.",
   "nav.exit": "Start again",
   "results.print": "Print this list",
+  "results.title": "What you may be able to get",
 };
 
 export default messages;

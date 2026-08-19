@@ -29,7 +29,7 @@ export const KEYS = [
   "footer.notGovernment",
   "validation.number", "validation.needAnswer",
   "nav.exit",
-  "results.print",
+  "results.print", "results.title",
 ] as const;
 
 export type MessageKey = (typeof KEYS)[number];

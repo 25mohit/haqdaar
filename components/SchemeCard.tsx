@@ -154,7 +154,7 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
               href={source.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent underline underline-offset-4 hover:text-accent-hover"
+              className="inline-flex min-h-11 items-center text-accent underline underline-offset-4 hover:text-accent-hover"
             >
               <ExternalLink aria-hidden="true" className="me-1 inline size-5 align-[-3px]" />
               {t(langCode, "results.source")}

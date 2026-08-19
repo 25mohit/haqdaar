@@ -62,7 +62,12 @@ export default function ResultsPage() {
         dir={dir}
         className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center gap-6 px-5 py-16 text-center"
       >
-        <p className="max-w-prose text-2xl leading-snug text-text">{t(langCode, "results.empty.message")}</p>
+        <h1 className="font-display text-2xl font-extrabold leading-tight text-text">
+          {t(langCode, "results.title")}
+        </h1>
+        <p className="max-w-prose text-xl leading-relaxed text-text-muted">
+          {t(langCode, "results.empty.message")}
+        </p>
         <button
           type="button"
           onClick={() => router.push(`/${langCode}/questions`)}
@@ -76,7 +81,15 @@ export default function ResultsPage() {
 
   return (
     <div dir={dir} className="mx-auto w-full max-w-2xl px-5 py-8">
-      <div className="mb-8 flex flex-wrap items-center gap-3 print:hidden">
+      {/*
+        The page's one h1. Without it the outline started at h2 and a screen-reader user
+        landing here had no statement of what the page is before its first group.
+      */}
+      <h1 className="font-display text-3xl font-extrabold leading-tight text-text">
+        {t(langCode, "results.title")}
+      </h1>
+
+      <div className="mb-8 mt-5 flex flex-wrap items-center gap-3 print:hidden">
         <PrintButton label={t(langCode, "results.print")} />
       </div>
 

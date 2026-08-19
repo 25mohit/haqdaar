@@ -65,6 +65,7 @@ const messages: Record<MessageKey, string> = {
   "validation.needAnswer": "కొనసాగడానికి దీనికి సమాధానం ఇవ్వండి.",
   "nav.exit": "మళ్లీ ప్రారంభించు",
   "results.print": "ఈ జాబితాను ముద్రించండి",
+  "results.title": "మీకు ఏమి లభించవచ్చు",
 };
 
 export default messages;
