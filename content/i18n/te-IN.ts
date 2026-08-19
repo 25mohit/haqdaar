@@ -61,6 +61,9 @@ const messages: Record<MessageKey, string> = {
   "theme.dark": "చీకటి",
   "nav.progress": "మీరు ఎంత దూరం వచ్చారు",
   "footer.notGovernment": "ఇది ప్రభుత్వ వెబ్‌సైట్ కాదు. మీకు ఏమి లభిస్తుందో కార్యాలయం నిర్ణయిస్తుంది.",
+  "validation.number": "ఇక్కడ ఒక సంఖ్య రాయండి, ఉదాహరణకు 67.",
+  "validation.needAnswer": "కొనసాగడానికి దీనికి సమాధానం ఇవ్వండి.",
+  "nav.exit": "మళ్లీ ప్రారంభించు",
 };
 
 export default messages;

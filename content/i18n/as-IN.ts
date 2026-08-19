@@ -61,6 +61,9 @@ const messages: Record<MessageKey, string> = {
   "theme.dark": "আন্ধাৰ",
   "nav.progress": "আপুনি কিমান দূৰ আহিছে",
   "footer.notGovernment": "এইটো চৰকাৰী ৱেবছাইট নহয়। আপুনি কি পাব সেয়া কাৰ্যালয়ে ঠিক কৰে।",
+  "validation.number": "ইয়াত এটা সংখ্যা লিখক, যেনে 67।",
+  "validation.needAnswer": "আগবাঢ়িবলৈ ইয়াৰ উত্তৰ দিয়ক।",
+  "nav.exit": "পুনৰ আৰম্ভ কৰক",
 };
 
 export default messages;

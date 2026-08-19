@@ -112,6 +112,7 @@ function NumberField({
   onChange,
   dir,
   unit,
+  onSubmit,
 }: {
   value: string;
   onChange: (value: string) => void;
@@ -123,11 +124,22 @@ function NumberField({
    * only in the question above it.
    */
   unit?: string;
+  /** Fired on Enter, so the keypad's Go key advances the step. */
+  onSubmit?: () => void;
 }) {
   const field = (
     <input
       type="number"
       inputMode="decimal"
+      autoFocus
+      aria-describedby="question-example"
+      onKeyDown={(e) => {
+        // Enter/Go on the phone keypad submits, so a person never hunts for the button.
+        if (e.key === "Enter") {
+          e.preventDefault();
+          onSubmit?.();
+        }
+      }}
       dir={dir}
       value={value}
       onChange={(e) => onChange(e.target.value)}
@@ -250,13 +262,28 @@ export default function Questionnaire() {
         step={progress.step}
         stepTotal={progress.stepTotal}
         progressLabel={t(langCode, "nav.progress")}
+        langCode={langCode}
+        exitLabel={t(langCode, "nav.exit")}
+        validationMessage={
+          draft.trim() !== "" && !valid ? t(langCode, "validation.number") : undefined
+        }
         primary={{
           label: t(langCode, isLastVisibleStep ? "nav.submit" : "nav.next"),
           disabled: !valid || submitting,
           onClick: () => commitAndAdvance({ [field]: parsedValue } as PartialAnswers),
         }}
       >
-        <NumberField value={draft} onChange={setNumberDraft} dir={dir} unit={unitKey ? t(langCode, unitKey) : undefined} />
+        <NumberField
+          value={draft}
+          onChange={setNumberDraft}
+          dir={dir}
+          unit={unitKey ? t(langCode, unitKey) : undefined}
+          onSubmit={() => {
+            if (valid && !submitting) {
+              commitAndAdvance({ [field]: parsedValue } as PartialAnswers);
+            }
+          }}
+        />
       </Question>
     );
   }
@@ -278,6 +305,8 @@ export default function Questionnaire() {
         step={progress.step}
         stepTotal={progress.stepTotal}
         progressLabel={t(langCode, "nav.progress")}
+        langCode={langCode}
+        exitLabel={t(langCode, "nav.exit")}
       >
         <ChoiceButtons
           options={options.map((o) => ({ value: o.value, label: t(langCode, o.key) }))}
@@ -306,6 +335,8 @@ export default function Questionnaire() {
         step={progress.step}
         stepTotal={progress.stepTotal}
         progressLabel={t(langCode, "nav.progress")}
+        langCode={langCode}
+        exitLabel={t(langCode, "nav.exit")}
       >
         <ChoiceButtons
           options={[
@@ -370,6 +401,11 @@ export default function Questionnaire() {
           step={progress.step}
           stepTotal={progress.stepTotal}
           progressLabel={t(langCode, "nav.progress")}
+          langCode={langCode}
+          exitLabel={t(langCode, "nav.exit")}
+          validationMessage={
+            submitFailed ? t(langCode, "error.generic") : undefined
+          }
           primary={{
             label: t(langCode, isLastVisibleStep ? "nav.submit" : "nav.next"),
             disabled: !answers.stateCode || submitting,

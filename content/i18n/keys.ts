@@ -27,6 +27,8 @@ export const KEYS = [
   "theme.light", "theme.dark",
   "nav.progress",
   "footer.notGovernment",
+  "validation.number", "validation.needAnswer",
+  "nav.exit",
 ] as const;
 
 export type MessageKey = (typeof KEYS)[number];

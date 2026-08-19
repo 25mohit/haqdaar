@@ -58,6 +58,9 @@ const messages: Record<MessageKey, string> = {
   "theme.dark": "Dark",
   "nav.progress": "How far you have come",
   "footer.notGovernment": "This is not a government website. The office decides what you receive.",
+  "validation.number": "Write a number here, like 67.",
+  "validation.needAnswer": "Please answer this to go on.",
+  "nav.exit": "Start again",
 };
 
 export default messages;
