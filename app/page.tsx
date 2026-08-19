@@ -4,8 +4,11 @@ import CountUp from "@/components/CountUp";
 import { LANGUAGES } from "@/lib/languages";
 import { SCHEMES } from "@/lib/rules";
 import { APP_NAME } from "@/lib/config";
+import { ArrowRight, IndianRupee, UserX, DatabaseZap } from "lucide-react";
 import {
   HERO,
+  TRUST_BADGES,
+  EXAMPLE_LABEL,
   STATS,
   STEPS,
   TRUST,
@@ -24,6 +27,18 @@ import {
  * `Pair` is the whole bilingual mechanism: Hindi at full strength, English beneath it at
  * muted weight, so a Hindi reader is not made to hunt past English to find their own line.
  */
+/**
+ * Every bilingual element on this page renders as a stack, never a concatenation.
+ *
+ * The previous treatment joined the two languages inline with a middot — "जानिए सरकार
+ * से…Find out what help…" — which reads as one run-on string in an unfamiliar script
+ * rather than as the same sentence twice. Hindi takes the full size and contrast;
+ * English sits directly beneath at 0.8em and muted, so a Hindi reader is never made to
+ * parse past English to reach their own line, and an English reader can still find theirs.
+ *
+ * `lang` is set on each node individually so a screen reader switches voice at the right
+ * point and the per-script font stack resolves correctly.
+ */
 function Pair({ text, className = "" }: { text: Bilingual; className?: string }) {
   return (
     <span className={className}>
@@ -32,7 +47,7 @@ function Pair({ text, className = "" }: { text: Bilingual; className?: string })
       </span>
       <span
         lang="en-IN"
-        className="mt-1 block text-[0.78em] font-normal leading-snug text-text-muted"
+        className="mt-1 block text-[0.8em] font-normal leading-snug text-text-muted opacity-80"
       >
         {text.en}
       </span>
@@ -52,6 +67,37 @@ const PREVIEW_LABELS = {
   documents: { en: "Papers to carry", hi: "ले जाने वाले कागज़" },
 };
 
+const BADGE_ICON = {
+  free: IndianRupee,
+  noAccount: UserX,
+  noDatabase: DatabaseZap,
+} as const;
+
+/** The trust claims as a badge row — an icon per claim, and both languages stacked. */
+function TrustBadges() {
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {TRUST_BADGES.map((badge) => {
+        const Icon = BADGE_ICON[badge.key];
+        return (
+          <li
+            key={badge.key}
+            className="flex items-center gap-2 rounded-full border border-accent-soft-border bg-accent-soft px-4 py-2 text-accent"
+          >
+            <Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={2} />
+            <span className="text-base font-semibold leading-tight">
+              <span lang="hi-IN" className="block">{badge.text.hi}</span>
+              <span lang="en-IN" className="block text-[0.85em] opacity-80">
+                {badge.text.en}
+              </span>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export default function Home() {
   return (
     <div className="w-full">
@@ -59,9 +105,7 @@ export default function Home() {
       <section className="aurora border-b border-border">
         <div className="mx-auto grid w-full max-w-6xl gap-14 px-5 py-16 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-accent-soft-border bg-accent-soft px-4 py-2 text-lg font-medium text-accent">
-            {HERO.eyebrow.hi} · {HERO.eyebrow.en}
-          </p>
+          <TrustBadges />
 
           <h1 className="font-display mt-8 text-4xl font-extrabold leading-[1.08] text-text sm:text-5xl lg:text-6xl">
             <Pair text={HERO.title} />
@@ -75,7 +119,8 @@ export default function Home() {
             href="#languages"
             className="sheen pop mt-10 inline-flex min-h-14 items-center justify-center rounded-2xl bg-accent-fill px-8 py-4 text-2xl font-bold text-accent-text no-underline shadow-[var(--shadow-md)] hover:bg-accent-fill-hover"
           >
-            {HERO.cta.hi} · {HERO.cta.en}
+            <Pair text={HERO.cta} className="text-start" />
+            <ArrowRight aria-hidden="true" className="ms-3 size-7 shrink-0" />
           </Link>
 
           <dl className="mt-12 grid grid-cols-3 gap-4 border-t border-border pt-8">
@@ -99,8 +144,13 @@ export default function Home() {
             static rendering of a real result card, using a real scheme's own published
             benefit text, not an invented mock.
           */}
-          <div aria-hidden="true" className="hidden lg:block">
-            <div className="card rotate-[1.2deg] p-0 shadow-[var(--shadow-lg)]">
+          <div className="hidden lg:block">
+            <p className="mb-3 text-base font-semibold text-text-faint">
+              <span lang="hi-IN">{EXAMPLE_LABEL.hi}</span>
+              <span aria-hidden="true"> — </span>
+              <span lang="en-IN" className="opacity-80">{EXAMPLE_LABEL.en}</span>
+            </p>
+            <div aria-hidden="true" className="card rotate-[1.2deg] p-0 shadow-[var(--shadow-lg)]">
               <div className="flex gap-4 rounded-t-2xl bg-granted-soft">
                 <div className="w-1.5 shrink-0 rounded-tl-2xl bg-granted" />
                 <div className="py-5 pe-5">
@@ -111,8 +161,11 @@ export default function Home() {
                 </div>
               </div>
               <div className="p-6">
-                <p className="text-lg font-bold text-text-muted">
-                  {PREVIEW_LABELS.documents.hi} · {PREVIEW_LABELS.documents.en}
+                <p className="text-base font-bold text-text-muted">
+                  <span lang="hi-IN" className="block">{PREVIEW_LABELS.documents.hi}</span>
+                  <span lang="en-IN" className="block text-[0.85em] opacity-80">
+                    {PREVIEW_LABELS.documents.en}
+                  </span>
                 </p>
                 <ul className="mt-3">
                   {PREVIEW.documents.slice(0, 3).map((doc) => (

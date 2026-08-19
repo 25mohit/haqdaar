@@ -103,3 +103,15 @@ export const FOOTER_NOTE: Bilingual = {
   en: "Twelve of the thirteen languages were translated by a computer and have not yet been checked by a native speaker.",
   hi: "तेरह में से बारह भाषाओं का अनुवाद कंप्यूटर ने किया है और किसी मूल वक्ता ने अभी उसे जाँचा नहीं है।",
 };
+
+/** The three claims in the hero badge row, each shown with its own icon. */
+export const TRUST_BADGES: { key: "free" | "noAccount" | "noDatabase"; text: Bilingual }[] = [
+  { key: "free", text: { en: "Free", hi: "मुफ़्त" } },
+  { key: "noAccount", text: { en: "No account", hi: "कोई खाता नहीं" } },
+  { key: "noDatabase", text: { en: "Nothing saved", hi: "कुछ सेव नहीं होता" } },
+];
+
+export const EXAMPLE_LABEL: Bilingual = {
+  en: "Example result",
+  hi: "उदाहरण परिणाम",
+};
