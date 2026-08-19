@@ -1,0 +1,49 @@
+import { describe, it, expect } from "vitest";
+import scheme from "@/lib/rules/nfsa";
+import { evaluate } from "@/lib/engine/evaluate";
+import type { Answers } from "@/lib/answers";
+
+const base: Answers = {
+  ageYears: 70,
+  monthlyHouseholdIncomeInr: 1000,
+  landOwnedAcres: 0,
+  householdSize: 2,
+  rationCard: "antyodaya",
+  maritalStatus: "widowed",
+  hasDisability: false,
+  disabilityPercent: null,
+  alreadyReceivesGovernmentPension: false,
+  stateCode: "KA",
+};
+
+describe("nfsa", () => {
+  it("cites at least one official source with a check date", () => {
+    expect(scheme.sources.length).toBeGreaterThan(0);
+    for (const s of scheme.sources) {
+      expect(s.url).toMatch(/^https:\/\/[^ ]+\.(gov|nic)\.in/);
+      expect(s.checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+
+  it("lists documents, an office, and at least one known rejection reason", () => {
+    expect(scheme.documents.length).toBeGreaterThan(0);
+    expect(scheme.office.length).toBeGreaterThan(0);
+    expect(scheme.commonRejections.length).toBeGreaterThan(0);
+  });
+
+  it("qualifies someone who holds an Antyodaya card", () => {
+    const [d] = evaluate(base, [scheme]);
+    expect(d.outcome).toBe("qualifies");
+  });
+
+  it("also qualifies someone who holds a Priority Household card", () => {
+    const [d] = evaluate({ ...base, rationCard: "priority" }, [scheme]);
+    expect(d.outcome).toBe("qualifies");
+  });
+
+  it("is a near miss, never not-eligible, for someone with no ration card", () => {
+    const [d] = evaluate({ ...base, rationCard: "none" }, [scheme]);
+    expect(d.failed).toContain("hasNfsaCard");
+    expect(d.outcome).toBe("near_miss");
+  });
+});

@@ -1,0 +1,69 @@
+import type { Scheme } from "@/lib/rules/types";
+
+/**
+ * Source of every value in this file: see `sources` below.
+ *
+ * Criteria omitted for lack of an official source:
+ * - No criterion for under-70 base eligibility. That rests on SECC 2011
+ *   deprivation criteria (rural) or occupational categories (urban), which
+ *   this form does not collect. Inferring it from ration-card category
+ *   would be inventing a rule the government does not state — this is
+ *   deliberately NOT done. The single criterion here is the income-
+ *   independent 70+ expansion (Ayushman Vay Vandana), which is fully
+ *   verified. Under-70 users always land in "near miss" with guidance to
+ *   check their name at a Common Service Centre or empanelled hospital.
+ */
+const scheme: Scheme = {
+  id: "pmjay",
+  name: "Ayushman Bharat PM-JAY — Ayushman Vay Vandana Card (age 70+)",
+  authority: "central",
+  benefit:
+    "Free health cover of Rs.5 lakh a year for hospital treatment, for every person aged 70 or " +
+    "above, regardless of income. If your family already has PM-JAY cover, this is a separate, " +
+    "additional cover just for you — it does not share your family's existing amount. Cashless " +
+    "treatment is available at any empanelled hospital across the country.",
+  documents: [
+    "Aadhaar card",
+    "Ration card",
+    "Ayushman Bharat / Ayushman Vay Vandana card (obtained via Aadhaar-based e-KYC)",
+  ],
+  office:
+    "Register at your nearest empanelled hospital, self-register on the Ayushman App or beneficiary.nha.gov.in, or get help at a Common Service Centre (CSC) or a Pradhan Mantri Arogya Mitra (PMAM) kiosk at a public hospital. Helpline: 14555.",
+  commonRejections: [
+    "If you are under 70, PM-JAY eligibility depends on a national deprivation list (SECC 2011), not your income — check your name at a Common Service Centre or an empanelled hospital.",
+    "If your family already has CGHS, ECHS, or Ayushman CAPF cover, you may need to choose between that scheme and PM-JAY for your senior-citizen top-up.",
+  ],
+  stateTopUpPossible: true,
+  sources: [
+    {
+      url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2082288&reg=3&lang=2",
+      checkedOn: "2026-08-19",
+    },
+    {
+      url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203007&reg=3&lang=2",
+      checkedOn: "2026-08-19",
+    },
+    {
+      url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2149693&reg=3&lang=2",
+      checkedOn: "2026-08-19",
+    },
+    {
+      url: "https://aiimsbhubaneswar.nic.in/schemes/ayushman-bharat-pm-jay/",
+      checkedOn: "2026-08-19",
+    },
+    {
+      url: "https://cdnbbsr.s3waas.gov.in/s3169779d3852b32ce8b1a1724dbf5217d/uploads/2024/06/202406191771462369.pdf",
+      checkedOn: "2026-08-19",
+    },
+  ],
+  criteria: [
+    {
+      id: "age70",
+      describe: "You are 70 years old or above",
+      test: (a) => a.ageYears >= 70,
+      withinReach: () => true,
+    },
+  ],
+};
+
+export default scheme;
