@@ -6,8 +6,8 @@ import type { Scheme } from "@/lib/rules/types";
  * On the age range and benefit: this scheme's own research note
  * (research/igndps.md) could not reach nsap.nic.in (DNS dead) and recorded
  * conflicting figures from state mirrors (age 18-79 nearly everywhere; a
- * central benefit of Rs.300 in most states but Rs.200 in two Madhya
- * Pradesh districts). The encoding brief's ruling of 18-59 and Rs.300
+ * central benefit of ₹300 in most states but ₹200 in two Madhya
+ * Pradesh districts). The encoding brief's ruling of 18-59 and ₹300
  * instead follows the live nsap.dord.gov.in portal's own eligibility text —
  * the controller's own direct fetch of https://nsap.dord.gov.in/, quoted
  * verbatim in the Task 5a section of
@@ -37,8 +37,9 @@ const scheme: Scheme = {
   id: "igndps",
   name: "Indira Gandhi National Disability Pension Scheme (IGNDPS)",
   authority: "central",
+  benefitHeadline: "₹300 a month",
   benefit:
-    "A monthly pension of Rs.300. Many states add a top-up on top of this amount — ask your local office what your state pays.",
+    "A monthly pension of ₹300. Many states add a top-up on top of this amount — ask your local office what your state pays.",
   documents: [
     "Application form",
     "Passport-size photograph",

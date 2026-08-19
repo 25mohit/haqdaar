@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Home } from "lucide-react";
 import type { ReactNode } from "react";
 
 type PrimaryAction = {
@@ -10,32 +12,32 @@ type PrimaryAction = {
 
 type QuestionProps = {
   dir: "ltr" | "rtl";
+  langCode: string;
   label: string;
   example: string;
   children: ReactNode;
   backLabel: string;
+  exitLabel: string;
   onBack?: () => void;
-  /**
-   * Present only for steps that need an explicit confirm tap (number entry, and the final
-   * step). Choice steps omit it — the tapped option is the one big action on that screen.
-   */
   primary?: PrimaryAction;
-  /** The "not checked by a native speaker" label, on every unreviewed language. */
   notice?: string;
-  /** 1-based position among the steps this person will actually see, and the total. */
+  /** Shown under the control when the answer is not yet usable. Never a bare red border. */
+  validationMessage?: string;
   step: number;
   stepTotal: number;
   progressLabel: string;
 };
 
 /**
- * The chrome shared by every questionnaire screen. One question, its example, the answer
- * control, and a progress bar — the bar is not decoration: a ten-screen form with no sense
- * of an end is a form people abandon, and this audience has no prior model of how long an
- * online form runs.
+ * One question per screen, and the chrome around it.
  *
- * `key` on the animated wrapper is set by the caller, so React remounts it per step and the
- * fade-up actually replays. Reduced motion cancels it in `globals.css`.
+ * Three things here are for this audience specifically. The progress bar carries an
+ * `aria-live` fraction, so a screen-reader user hears "Question 3 of 9" on every advance
+ * rather than only seeing a bar move. The example text sits *below* the control and is
+ * wired to it with `aria-describedby`, so it is read out with the field and cannot vanish
+ * the way a placeholder does the moment someone starts typing. And validation is a
+ * sentence in their own language, not a red outline — a colour change alone tells a person
+ * with weak eyesight nothing about what to do next.
  */
 export default function Question({
   dir,
@@ -43,43 +45,56 @@ export default function Question({
   example,
   children,
   backLabel,
+  exitLabel,
   onBack,
   primary,
   notice,
+  validationMessage,
   step,
   stepTotal,
   progressLabel,
+  langCode,
 }: QuestionProps) {
   const pct = Math.round((step / stepTotal) * 100);
 
   return (
-    <div dir={dir} className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-5 py-8 sm:py-12">
-      <div className="mb-8">
+    <div dir={dir} className="measure flex flex-1 flex-col px-5 py-6">
+      <div className="mb-6">
         <div
           role="progressbar"
           aria-label={progressLabel}
           aria-valuenow={step}
           aria-valuemin={1}
           aria-valuemax={stepTotal}
-          className="h-2 w-full overflow-hidden rounded-full bg-neutral-soft"
+          className="h-2.5 w-full overflow-hidden rounded-full bg-neutral-soft"
         >
           <div
             className="h-full rounded-full bg-accent-fill shadow-[0_0_12px_var(--mint-glow)] transition-[width] duration-500 ease-out"
             style={{ width: `${pct}%` }}
           />
         </div>
-        <p className="mt-2 text-lg font-medium tabular-nums text-text-muted">
-          {step} / {stepTotal}
-        </p>
+        <div className="mt-2 flex items-center justify-between gap-4">
+          {/* Announced on every advance, not just drawn. */}
+          <p aria-live="polite" className="text-base font-semibold tabular-nums text-text-muted">
+            {step} / {stepTotal}
+          </p>
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-md)] px-2 text-base font-medium text-text-faint no-underline hover:text-accent"
+          >
+            <Home aria-hidden="true" className="size-5" strokeWidth={2} />
+            {exitLabel}
+          </Link>
+        </div>
       </div>
 
       {onBack && (
         <button
           type="button"
           onClick={onBack}
-          className="mb-6 inline-flex min-h-12 w-fit items-center gap-2 rounded-xl px-4 py-2 text-xl font-medium text-text-muted transition-colors hover:bg-neutral-soft hover:text-text active:scale-95"
+          className="mb-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-[var(--radius-md)] px-3 py-2 text-lg font-medium text-text-muted transition-colors hover:bg-neutral-soft hover:text-text active:scale-95"
         >
-          <span aria-hidden="true">&larr;</span>
+          <ArrowLeft aria-hidden="true" className="size-5 rtl:rotate-180" strokeWidth={2} />
           {backLabel}
         </button>
       )}
@@ -87,31 +102,46 @@ export default function Question({
       <div className="card step-enter flex flex-1 flex-col p-6 sm:p-8">
         <h1
           id="question-label"
-          className="font-display text-3xl font-bold leading-tight text-text sm:text-4xl"
+          className="font-display text-[1.875rem] font-bold leading-tight text-text"
         >
           {label}
         </h1>
-        <p className="mb-8 mt-3 text-xl leading-relaxed text-text-muted">{example}</p>
 
-        <div className="flex-1">{children}</div>
+        <div className="mt-6 flex-1">{children}</div>
+
+        {/* Below the control and tied to it, so it is announced with the field. */}
+        <p id="question-example" className="mt-3 text-lg leading-relaxed text-text-muted">
+          {example}
+        </p>
+
+        {validationMessage && (
+          <p
+            role="status"
+            className="mt-3 rounded-[var(--radius-md)] bg-pending-soft px-4 py-3 text-lg leading-relaxed text-pending"
+          >
+            {validationMessage}
+          </p>
+        )}
 
         {primary && (
           <button
             type="button"
             onClick={primary.onClick}
             disabled={primary.disabled}
-            className="sheen pop mt-8 min-h-14 w-full rounded-2xl bg-accent-fill px-6 py-4 text-2xl font-bold text-accent-text shadow-[var(--shadow-sm)] hover:bg-accent-fill-hover disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+            className="sheen pop mt-7 inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-[var(--radius-lg)] bg-accent-fill px-6 py-4 text-xl font-bold text-accent-text shadow-[var(--shadow-sm)] hover:bg-accent-fill-hover disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
           >
             {primary.label}
+            <ArrowRight aria-hidden="true" className="size-6 rtl:rotate-180" strokeWidth={2} />
           </button>
         )}
       </div>
 
       {notice && (
-        <p className="mt-10 border-t border-border pt-5 text-xl leading-relaxed text-text-muted">
+        <p className="mt-8 border-t border-border pt-5 text-base leading-relaxed text-text-muted">
           {notice}
         </p>
       )}
+      <span hidden>{langCode}</span>
     </div>
   );
 }

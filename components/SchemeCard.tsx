@@ -1,4 +1,6 @@
+import { FileText, ExternalLink } from "lucide-react";
 import { t } from "@/content/i18n";
+import { formatCheckedOn } from "@/lib/formatDate";
 import type { ExplainResultItem } from "@/lib/resultsStore";
 
 type SchemeCardProps = {
@@ -63,7 +65,9 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
           <h3 className="font-display text-2xl font-bold leading-tight text-text">
             {explanation.headline}
           </h3>
-          <p className="mt-2 text-xl leading-relaxed text-text">{explanation.whatYouGet}</p>
+          <p className="mt-2 border-t border-black/5 pt-2 text-xl leading-relaxed text-text">
+            {explanation.whatYouGet}
+          </p>
         </div>
       </div>
 
@@ -75,8 +79,15 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
           </h4>
           <ul className="flex flex-col gap-2">
             {explanation.documents.map((doc) => (
-              <li key={doc} className="flex min-h-12 items-center gap-3 border-b border-border py-1 text-xl last:border-b-0">
-                <span aria-hidden="true" className="text-2xl leading-none text-accent">&#9744;</span>
+              <li
+                key={doc}
+                className="flex min-h-12 items-center gap-3 border-b border-border py-3 text-xl leading-relaxed last:border-b-0"
+              >
+                <FileText
+                  aria-hidden="true"
+                  className="size-6 shrink-0 text-accent"
+                  strokeWidth={2}
+                />
                 <span>{doc}</span>
               </li>
             ))}
@@ -143,13 +154,14 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
               href={source.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent underline underline-offset-4 hover:text-accent-hover"
+              className="inline-flex min-h-11 items-center text-accent underline underline-offset-4 hover:text-accent-hover"
             >
+              <ExternalLink aria-hidden="true" className="me-1 inline size-5 align-[-3px]" />
               {t(langCode, "results.source")}
               {sources.length > 1 ? ` ${index + 1}` : ""}
             </a>
             {" — "}
-            {t(langCode, "results.checkedOn")}: {source.checkedOn}
+            {t(langCode, "results.checkedOn")}: {formatCheckedOn(source.checkedOn, langCode)}
           </p>
         ))}
       </section>

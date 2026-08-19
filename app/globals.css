@@ -72,6 +72,38 @@
   --pending-rail: #e0a53c;
   --neutral-soft: #e7e5f8;
 
+  /* 8px grid. Every margin, gap and pad in the app comes from this ramp. */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 2.5rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-10: 5rem;
+
+  /* One radius ramp; cards all use --radius-lg so nothing is a one-off. */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-full: 999px;
+
+  /* Reading measure: the spec's ~680px. Everything text-first is capped here. */
+  --measure: 42.5rem;
+
+  /* Type scale. Base is 18px on mobile — the floor this audience needs — and the
+     question heading lands at 30px, inside the 28-32px the brief asks for. */
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  --leading-body: 1.6;
+  --leading-tight: 1.15;
+
   --shadow-sm: 0 1px 2px rgb(35 36 61 / 0.06), 0 1px 3px rgb(35 36 61 / 0.05);
   --shadow-md: 0 2px 4px rgb(35 36 61 / 0.05), 0 10px 24px rgb(35 36 61 / 0.10);
   --shadow-lg: 0 4px 8px rgb(35 36 61 / 0.06), 0 24px 56px rgb(35 36 61 / 0.16);
@@ -179,6 +211,18 @@
   --color-granted-rail: var(--granted-rail);
   --color-pending-rail: var(--pending-rail);
   --color-mint: var(--mint);
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-8: var(--space-8);
+  --spacing-10: var(--space-10);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-full: var(--radius-full);
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-text: var(--text);
@@ -206,7 +250,38 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-script-stack);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
+}
+
+/* The reading measure, applied by name rather than by a per-page max-width guess. */
+.measure {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/*
+ * Skip link: first thing in the tab order on every page, invisible until focused.
+ * For a keyboard or switch user this is the difference between reaching the questions
+ * in one key press and tabbing through thirteen language tiles first.
+ */
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-2);
+  inset-block-start: -4rem;
+  z-index: 50;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--accent-fill);
+  color: var(--accent-text);
+  font-weight: 700;
+  transition: inset-block-start 160ms ease;
+}
+
+.skip-link:focus {
+  inset-block-start: var(--space-1);
 }
 
 /* One visible focus treatment everywhere, legible on both themes. */
@@ -219,7 +294,7 @@ body {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 1rem;
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
 }
 
@@ -429,4 +504,63 @@ html {
   .sheen::after { display: none; }
   .js .reveal[data-shown="false"] { opacity: 1; transform: none; }
   .reveal { transition: none; }
+}
+
+/* ---------------------------------------------------------------------------
+ * Print. Many people will carry a printout to the office, so the results page
+ * is a document first and a web page second: no chrome, no colour flooding a
+ * cheap inkjet, sources spelled out because a printed link is unclickable, and
+ * one scheme per page so a clerk can be handed a single sheet.
+ * ------------------------------------------------------------------------- */
+@media print {
+  :root {
+    --bg: #ffffff;
+    --bg-elevated: #ffffff;
+    --surface: #ffffff;
+    --text: #000000;
+    --text-muted: #333333;
+    --text-faint: #555555;
+    --border: #999999;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+  }
+
+  header,
+  .print\:hidden,
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    font-size: 12pt;
+  }
+
+  .card {
+    border: 1px solid #999999;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  /* One scheme per sheet, so a single card can be handed over on its own. */
+  article.card {
+    break-after: page;
+  }
+
+  article.card:last-of-type {
+    break-after: auto;
+  }
+
+  /* A printed link cannot be tapped: print the address next to it. */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 10pt;
+    word-break: break-all;
+  }
+
+  .aurora::before,
+  .aurora::after {
+    display: none;
+  }
 }

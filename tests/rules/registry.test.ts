@@ -80,3 +80,25 @@ describe("scheme registry", () => {
     }
   });
 });
+
+describe("benefit headline", () => {
+  it("exists for every scheme", () => {
+    for (const s of SCHEMES) {
+      expect(s.benefitHeadline.trim().length, `${s.id} has no headline`).toBeGreaterThan(0);
+    }
+  });
+
+  it("never states a figure the benefit sentence does not contain", () => {
+    // The badge is a compression of `benefit`, never a separate claim. Any number in it
+    // must already appear in the sentence it summarises, so the two cannot drift.
+    const numbers = (text: string) => text.match(/\d[\d,]*/g) ?? [];
+    for (const s of SCHEMES) {
+      for (const figure of numbers(s.benefitHeadline)) {
+        expect(
+          numbers(s.benefit),
+          `${s.id}: headline says ${figure}, benefit text does not`,
+        ).toContain(figure);
+      }
+    }
+  });
+});

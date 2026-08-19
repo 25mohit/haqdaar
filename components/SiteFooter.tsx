@@ -1,0 +1,25 @@
+import { Landmark } from "lucide-react";
+import { t } from "@/content/i18n";
+import { APP_NAME } from "@/lib/config";
+
+/**
+ * The one line that must never be missable, on every page including results: this is not a
+ * government service, and the office decides.
+ *
+ * It was previously a trust card on the home page only — which is precisely the page a
+ * person leaves after ten seconds. Someone who lands straight on a results URL, or who
+ * reaches the questions from a shared link, never saw it at all.
+ */
+export default function SiteFooter({ langCode }: { langCode: string }) {
+  return (
+    <footer className="mt-auto border-t border-border bg-bg-elevated print:hidden">
+      <div className="measure flex items-start gap-3 px-5 py-5">
+        <Landmark aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-text-faint" />
+        <p className="text-base leading-relaxed text-text-muted">
+          {t(langCode, "footer.notGovernment")}
+          <span className="ms-2 text-text-faint">{APP_NAME}</span>
+        </p>
+      </div>
+    </footer>
+  );
+}

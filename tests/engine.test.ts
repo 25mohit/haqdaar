@@ -22,6 +22,7 @@ const fixture: Scheme = {
   id: "fixture",
   name: "Fixture Scheme",
   authority: "central",
+  benefitHeadline: "₹1,000 a month",
   benefit: "A monthly payment",
   documents: ["Aadhaar"],
   office: "Block office",

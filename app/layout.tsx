@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Plus_Jakarta_Sans, Geist, Geist_Mono } from "next/font/google";
 import {
@@ -17,6 +17,8 @@ import type { ReactNode } from "react";
 import { headers } from "next/headers";
 import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
+import SiteFooter from "@/components/SiteFooter";
+import { t } from "@/content/i18n";
 import { APP_NAME } from "@/lib/config";
 import { LANG_HEADER, getLanguage } from "@/lib/languages";
 import "./globals.css";
@@ -31,11 +33,13 @@ const displaySans = Plus_Jakarta_Sans({
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 /**
@@ -156,10 +160,33 @@ const SCRIPT_FONT_VARIABLES = [
   notoArabic.variable,
 ].join(" ");
 
-export const metadata: Metadata = {
-  title: APP_NAME,
-  description: "Find out what government support you may be entitled to.",
+/**
+ * Title and description are generated per request from the locale the middleware
+ * resolved, so a Tamil visitor's browser tab, bookmark and shared link are all in Tamil
+ * rather than in English. `app.tagline` already exists in all thirteen languages.
+ */
+/**
+ * Theme colour matches --bg in each theme, so the browser chrome does not fight the page.
+ * It lives in `viewport` rather than `metadata` — Next moved it there, and leaving it in
+ * metadata emits a build warning and is ignored.
+ */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eeedff" },
+    { media: "(prefers-color-scheme: dark)", color: "#14152a" },
+  ],
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const requestHeaders = await headers();
+  const langCode = requestHeaders.get(LANG_HEADER) ?? "en-IN";
+  return {
+    title: APP_NAME,
+    description: t(langCode, "app.tagline"),
+    applicationName: APP_NAME,
+    icons: { icon: "/favicon.ico" },
+  };
+}
 
 /**
  * `children` is typed explicitly rather than via Next's generated `LayoutProps<"/">`: that
@@ -195,18 +222,39 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         />
       </head>
       <body className="flex min-h-full flex-col bg-bg text-text">
-        <header className="sticky top-0 z-10 border-b border-border bg-bg/85 backdrop-blur">
-          <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-4 px-5 py-3">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+
+        <header className="sticky top-0 z-20 border-b border-border bg-bg/90 backdrop-blur-md">
+          <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-3">
             <Link
               href="/"
-              className="text-2xl font-bold tracking-tight text-text no-underline"
+              className="group flex items-center gap-2.5 no-underline"
+              aria-label={APP_NAME}
             >
-              {APP_NAME}
+              {/*
+                A small mark rather than an icon from the set: the wordmark's own first
+                letter, set in the accent fill. It reads as a logo at 32px on a cheap
+                screen, where a line icon would disappear.
+              */}
+              <span
+                aria-hidden="true"
+                className="grid size-9 place-items-center rounded-[var(--radius-md)] bg-accent-fill font-display text-xl font-extrabold text-accent-text"
+              >
+                ह
+              </span>
+              <span className="font-display text-2xl font-extrabold tracking-[-0.02em] text-text">
+                {APP_NAME}
+              </span>
             </Link>
             <ThemeToggle langCode={langCode} />
           </div>
         </header>
-        <main className="flex flex-1 flex-col">{children}</main>
+        <main id="main" className="flex flex-1 flex-col">
+          {children}
+        </main>
+        <SiteFooter langCode={langCode} />
       </body>
     </html>
   );

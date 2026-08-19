@@ -178,3 +178,42 @@ describe("the land question states its unit", () => {
     expect(screen.getByText("acres")).toBeDefined();
   });
 });
+
+describe("§11 question flow affordances", () => {
+  it("announces progress to a screen reader, not only as a bar", () => {
+    render(<Questionnaire />);
+    const bar = screen.getByRole("progressbar");
+    expect(bar.getAttribute("aria-valuenow")).toBe("1");
+    expect(bar.getAttribute("aria-valuemax")).toBe("9");
+    // The fraction is live, so each advance is spoken.
+    const live = document.querySelector('[aria-live="polite"]');
+    expect(live?.textContent).toMatch(/1\s*\/\s*9/);
+  });
+
+  it("offers a way out to the home page from the first step", () => {
+    render(<Questionnaire />);
+    expect(screen.getByRole("link", { name: /Start again/i })).toBeDefined();
+  });
+
+  it("ties the example text to the input instead of using a placeholder", () => {
+    render(<Questionnaire />);
+    const input = screen.getByLabelText("How old are you?");
+    expect(input.getAttribute("placeholder")).toBeNull();
+    expect(input.getAttribute("aria-describedby")).toBe("question-example");
+    expect(document.getElementById("question-example")?.textContent).toMatch(/For example/);
+  });
+
+  it("explains an unusable answer in words, not only by disabling the button", () => {
+    render(<Questionnaire />);
+    fireEvent.change(screen.getByLabelText("How old are you?"), { target: { value: "999" } });
+    expect(screen.getByRole("status").textContent).toMatch(/Write a number/i);
+  });
+
+  it("advances on Enter, so the keypad's Go key works", () => {
+    render(<Questionnaire />);
+    const input = screen.getByLabelText("How old are you?");
+    fireEvent.change(input, { target: { value: "67" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(screen.getByLabelText(/household earn in a month/)).toBeDefined();
+  });
+});

@@ -60,6 +60,14 @@ const messages: Record<MessageKey, string> = {
   "theme.light": "আলো",
   "theme.dark": "অন্ধকার",
   "nav.progress": "আপনি কতদূর এগিয়েছেন",
+  "footer.notGovernment": "এটি সরকারি ওয়েবসাইট নয়। আপনি কী পাবেন তা অফিস ঠিক করে।",
+  "validation.number": "এখানে একটি সংখ্যা লিখুন, যেমন 67।",
+  "validation.needAnswer": "এগিয়ে যেতে এর উত্তর দিন।",
+  "nav.exit": "আবার শুরু করুন",
+  "results.print": "এই তালিকা ছাপুন",
+  "results.title": "আপনি কী পেতে পারেন",
+  "status.loading": "লোড হচ্ছে…",
+  "status.sending": "পাঠানো হচ্ছে…",
 };
 
 export default messages;

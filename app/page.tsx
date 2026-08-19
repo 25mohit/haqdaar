@@ -1,16 +1,29 @@
-import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import Notice from "@/components/Notice";
+import { formatCheckedOn } from "@/lib/formatDate";
 import CountUp from "@/components/CountUp";
-import { LANGUAGES } from "@/lib/languages";
+import LanguageGrid from "@/components/LanguageGrid";
 import { SCHEMES } from "@/lib/rules";
-import { APP_NAME } from "@/lib/config";
+import {
+  IndianRupee,
+  UserX,
+  DatabaseZap,
+  FileText,
+  ChevronDown,
+  Link2,
+  ShieldCheck,
+  Lock,
+  Landmark,
+} from "lucide-react";
 import {
   HERO,
+  TRUST_BADGES,
+  EXAMPLE_LABEL,
   STATS,
   STEPS,
   TRUST,
   SCHEMES_HEADING,
-  PICKER_HEADING,
+  VERIFIED_LABEL,
   FOOTER_NOTE,
   type Bilingual,
 } from "@/content/landing";
@@ -24,6 +37,18 @@ import {
  * `Pair` is the whole bilingual mechanism: Hindi at full strength, English beneath it at
  * muted weight, so a Hindi reader is not made to hunt past English to find their own line.
  */
+/**
+ * Every bilingual element on this page renders as a stack, never a concatenation.
+ *
+ * The previous treatment joined the two languages inline with a middot — "जानिए सरकार
+ * से…Find out what help…" — which reads as one run-on string in an unfamiliar script
+ * rather than as the same sentence twice. Hindi takes the full size and contrast;
+ * English sits directly beneath at 0.8em and muted, so a Hindi reader is never made to
+ * parse past English to reach their own line, and an English reader can still find theirs.
+ *
+ * `lang` is set on each node individually so a screen reader switches voice at the right
+ * point and the per-script font stack resolves correctly.
+ */
 function Pair({ text, className = "" }: { text: Bilingual; className?: string }) {
   return (
     <span className={className}>
@@ -32,7 +57,7 @@ function Pair({ text, className = "" }: { text: Bilingual; className?: string })
       </span>
       <span
         lang="en-IN"
-        className="mt-1 block text-[0.78em] font-normal leading-snug text-text-muted"
+        className="mt-1 block text-[0.8em] font-normal leading-snug text-text-muted opacity-80"
       >
         {text.en}
       </span>
@@ -52,6 +77,44 @@ const PREVIEW_LABELS = {
   documents: { en: "Papers to carry", hi: "ले जाने वाले कागज़" },
 };
 
+const TRUST_ICON = {
+  sourced: Link2,
+  rules: ShieldCheck,
+  private: Lock,
+  notGov: Landmark,
+} as const;
+
+const BADGE_ICON = {
+  free: IndianRupee,
+  noAccount: UserX,
+  noDatabase: DatabaseZap,
+} as const;
+
+/** The trust claims as a badge row — an icon per claim, and both languages stacked. */
+function TrustBadges() {
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {TRUST_BADGES.map((badge) => {
+        const Icon = BADGE_ICON[badge.key];
+        return (
+          <li
+            key={badge.key}
+            className="flex items-center gap-2 rounded-full border border-accent-soft-border bg-accent-soft px-4 py-2 text-accent"
+          >
+            <Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={2} />
+            <span className="text-base font-semibold leading-tight">
+              <span lang="hi-IN" className="block">{badge.text.hi}</span>
+              <span lang="en-IN" className="block text-[0.85em] opacity-80">
+                {badge.text.en}
+              </span>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export default function Home() {
   return (
     <div className="w-full">
@@ -59,9 +122,7 @@ export default function Home() {
       <section className="aurora border-b border-border">
         <div className="mx-auto grid w-full max-w-6xl gap-14 px-5 py-16 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-accent-soft-border bg-accent-soft px-4 py-2 text-lg font-medium text-accent">
-            {HERO.eyebrow.hi} · {HERO.eyebrow.en}
-          </p>
+          <TrustBadges />
 
           <h1 className="font-display mt-8 text-4xl font-extrabold leading-[1.08] text-text sm:text-5xl lg:text-6xl">
             <Pair text={HERO.title} />
@@ -71,22 +132,37 @@ export default function Home() {
             <Pair text={HERO.body} />
           </p>
 
-          <Link
-            href="#languages"
-            className="sheen pop mt-10 inline-flex min-h-14 items-center justify-center rounded-2xl bg-accent-fill px-8 py-4 text-2xl font-bold text-accent-text no-underline shadow-[var(--shadow-md)] hover:bg-accent-fill-hover"
-          >
-            {HERO.cta.hi} · {HERO.cta.en}
-          </Link>
+          <div className="mt-10">
+            <h2 id="pick" className="font-display text-2xl font-bold leading-tight text-text">
+              <Pair text={HERO.cta} />
+            </h2>
+            <LanguageGrid
+              verifiedLabel={`${VERIFIED_LABEL.hi} — ${VERIFIED_LABEL.en}`}
+              className="mt-4"
+            />
 
-          <dl className="mt-12 grid grid-cols-3 gap-4 border-t border-border pt-8">
+            {/* The caveat sits beside the choice it applies to, not at the foot of the page. */}
+            <div className="mt-5" />
+            <Notice>
+              <span lang="hi-IN" className="block">{FOOTER_NOTE.hi}</span>
+              <span lang="en-IN" className="mt-1 block text-[0.9em] opacity-80">
+                {FOOTER_NOTE.en}
+              </span>
+            </Notice>
+          </div>
+
+          <dl className="mt-10 grid grid-cols-3 gap-3">
             {STATS.map((stat) => (
-              <div key={stat.value}>
-                <dt className="font-display text-5xl font-extrabold tabular-nums text-accent sm:text-6xl">
+              <div
+                key={stat.value}
+                className="card flex flex-col items-center px-2 py-4 text-center"
+              >
+                <dt className="font-display text-4xl font-extrabold tabular-nums leading-none text-accent">
                   <CountUp value={Number(stat.value)} />
                 </dt>
-                <dd className="mt-1 flex flex-col text-lg leading-snug text-text-muted">
-                  <span lang="hi-IN">{stat.label.hi}</span>
-                  <span lang="en-IN">{stat.label.en}</span>
+                <dd className="mt-2 text-sm leading-tight text-text-muted">
+                  <span lang="hi-IN" className="block">{stat.label.hi}</span>
+                  <span lang="en-IN" className="block opacity-80">{stat.label.en}</span>
                 </dd>
               </div>
             ))}
@@ -99,8 +175,13 @@ export default function Home() {
             static rendering of a real result card, using a real scheme's own published
             benefit text, not an invented mock.
           */}
-          <div aria-hidden="true" className="hidden lg:block">
-            <div className="card rotate-[1.2deg] p-0 shadow-[var(--shadow-lg)]">
+          <div className="hidden lg:block">
+            <p className="mb-3 text-base font-semibold text-text-faint">
+              <span lang="hi-IN">{EXAMPLE_LABEL.hi}</span>
+              <span aria-hidden="true"> — </span>
+              <span lang="en-IN" className="opacity-80">{EXAMPLE_LABEL.en}</span>
+            </p>
+            <div aria-hidden="true" className="card rotate-[1.2deg] p-0 shadow-[var(--shadow-lg)]">
               <div className="flex gap-4 rounded-t-2xl bg-granted-soft">
                 <div className="w-1.5 shrink-0 rounded-tl-2xl bg-granted" />
                 <div className="py-5 pe-5">
@@ -111,8 +192,11 @@ export default function Home() {
                 </div>
               </div>
               <div className="p-6">
-                <p className="text-lg font-bold text-text-muted">
-                  {PREVIEW_LABELS.documents.hi} · {PREVIEW_LABELS.documents.en}
+                <p className="text-base font-bold text-text-muted">
+                  <span lang="hi-IN" className="block">{PREVIEW_LABELS.documents.hi}</span>
+                  <span lang="en-IN" className="block text-[0.85em] opacity-80">
+                    {PREVIEW_LABELS.documents.en}
+                  </span>
                 </p>
                 <ul className="mt-3">
                   {PREVIEW.documents.slice(0, 3).map((doc) => (
@@ -120,13 +204,15 @@ export default function Home() {
                       key={doc}
                       className="flex items-center gap-3 border-b border-border py-3 text-lg last:border-b-0"
                     >
-                      <span className="text-xl leading-none text-accent">&#9744;</span>
+                      <FileText aria-hidden="true" className="size-5 shrink-0 text-accent" />
                       <span className="truncate">{doc}</span>
                     </li>
                   ))}
                 </ul>
                 <p className="mt-4 border-t border-border pt-4 text-base text-text-faint">
-                  {PREVIEW.sources[0]?.checkedOn}
+                  <span lang="hi-IN">
+                    जाँच: {formatCheckedOn(PREVIEW.sources[0]?.checkedOn ?? "", "hi-IN")}
+                  </span>
                 </p>
               </div>
             </div>
@@ -134,50 +220,77 @@ export default function Home() {
         </div>
       </section>
 
-      {/* How it works — a real sequence, so it is numbered. */}
-      <section className="mx-auto w-full max-w-3xl px-5 py-16">
-        <ol className="grid gap-5 sm:grid-cols-3">
+      {/* How it works — a real sequence, so it is numbered and visually connected. */}
+      <section className="measure px-5 py-14">
+        <ol className="relative">
           {STEPS.map((step, index) => (
-            <li key={step.title.en}>
-              <Reveal delay={index * 90} className="card pop h-full p-6">
-              <span className="flex size-11 items-center justify-center rounded-full bg-accent-soft text-2xl font-bold tabular-nums text-accent">
+            <li key={step.title.en} className="relative flex gap-5 pb-8 last:pb-0">
+              {/*
+                The connector runs from each marker to the next. It is drawn on the item
+                rather than behind the list so it cannot outrun the final step, and it is
+                hidden from assistive technology — the ordered list already carries the
+                sequence.
+              */}
+              {index < STEPS.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-2 start-[1.375rem] top-12 w-0.5 rounded-full bg-accent-soft-border"
+                />
+              )}
+              <span
+                aria-hidden="true"
+                className="relative z-10 grid size-11 shrink-0 place-items-center rounded-full bg-accent-fill font-display text-xl font-extrabold tabular-nums text-accent-text shadow-[var(--shadow-sm)]"
+              >
                 {index + 1}
               </span>
-              <h2 className="font-display mt-5 text-2xl font-bold leading-tight text-text">
-                <Pair text={step.title} />
-              </h2>
-              <p className="mt-3 text-lg leading-relaxed">
-                <Pair text={step.body} />
-              </p>
+              <Reveal delay={index * 90} className="min-w-0 flex-1 pt-1">
+                <h2 className="font-display text-xl font-bold leading-tight text-text">
+                  <Pair text={step.title} />
+                </h2>
+                <p className="mt-2 text-base leading-relaxed text-text-muted">
+                  <Pair text={step.body} />
+                </p>
               </Reveal>
             </li>
           ))}
         </ol>
       </section>
 
-      {/* The six schemes, named from the registry rather than retyped. */}
+      {/* The six schemes, named and priced from the registry rather than retyped. */}
       <section className="border-y border-border bg-bg-elevated">
-        <div className="mx-auto w-full max-w-3xl px-5 py-16">
-          <h2 className="font-display text-3xl font-extrabold text-text sm:text-4xl">
+        <div className="measure px-5 py-14">
+          <h2 className="font-display text-2xl font-extrabold text-text sm:text-3xl">
             <Pair text={SCHEMES_HEADING} />
           </h2>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-6 flex flex-col gap-3">
             {SCHEMES.map((scheme) => (
-              <li
-                key={scheme.id}
-                className="pop flex gap-4 rounded-2xl border border-border bg-surface p-5"
-              >
-                <span aria-hidden="true" className="mt-1 text-2xl leading-none text-accent">
-                  &#9679;
-                </span>
-                <div className="min-w-0">
-                  <h3 className="font-display text-xl font-semibold leading-snug text-text">
-                    {scheme.name}
-                  </h3>
-                  <p className="mt-1 text-lg leading-relaxed text-text-muted">
+              <li key={scheme.id}>
+                {/*
+                  A native <details> rather than a scripted accordion: it opens with no
+                  JavaScript, is keyboard operable for free, and its open state is exposed
+                  to assistive technology without an aria dance. The summary is the whole
+                  tap target, so the row is comfortably past 44px.
+                */}
+                <details className="card group overflow-hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
+                    <span className="min-w-0">
+                      <span className="font-display block text-lg font-bold leading-snug text-text">
+                        {scheme.name}
+                      </span>
+                      <span className="mt-1 inline-block rounded-[var(--radius-full)] bg-accent-soft px-3 py-1 text-base font-bold tabular-nums text-accent">
+                        {scheme.benefitHeadline}
+                      </span>
+                    </span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="size-6 shrink-0 text-text-faint transition-transform group-open:rotate-180"
+                      strokeWidth={2}
+                    />
+                  </summary>
+                  <p className="border-t border-border px-5 py-4 text-base leading-relaxed text-text-muted">
                     {scheme.benefit}
                   </p>
-                </div>
+                </details>
               </li>
             ))}
           </ul>
@@ -188,15 +301,19 @@ export default function Home() {
       <section className="mx-auto w-full max-w-3xl px-5 py-16">
         <div className="grid gap-5 sm:grid-cols-2">
           {TRUST.map((item, index) => (
-            <Reveal
-              key={item.title.en}
-              delay={index * 80}
-              className="card pop p-6"
-            >
-              <h2 className="font-display text-2xl font-bold leading-tight text-text">
+            <Reveal key={item.title.en} delay={index * 80} className="card pop p-6">
+              {(() => {
+                const Icon = TRUST_ICON[item.key];
+                return (
+                  <span className="grid size-11 place-items-center rounded-[var(--radius-md)] bg-accent-soft text-accent">
+                    <Icon aria-hidden="true" className="size-6" strokeWidth={2} />
+                  </span>
+                );
+              })()}
+              <h2 className="font-display mt-4 text-xl font-bold leading-tight text-text">
                 <Pair text={item.title} />
               </h2>
-              <p className="mt-3 text-lg leading-relaxed">
+              <p className="mt-2 text-base leading-relaxed text-text-muted">
                 <Pair text={item.body} />
               </p>
             </Reveal>
@@ -204,44 +321,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The actual entry point */}
-      <section id="languages" className="border-t border-border bg-bg-elevated scroll-mt-20">
-        <div className="mx-auto w-full max-w-3xl px-5 py-16">
-          <h2
-            id="picker-heading"
-            className="font-display text-3xl font-extrabold text-text sm:text-4xl"
-          >
-            <Pair text={PICKER_HEADING} />
-          </h2>
 
-          <ul
-            aria-labelledby="picker-heading"
-            className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3"
-          >
-            {LANGUAGES.map((lang) => (
-              <li key={lang.code}>
-                <Link
-                  href={`/${lang.code}/questions`}
-                  dir={lang.rtl ? "rtl" : "ltr"}
-                  lang={lang.code}
-                  className="card pop flex min-h-20 items-center justify-center px-4 py-5 text-center text-2xl font-medium text-text no-underline"
-                >
-                  {lang.nativeLabel}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-lg leading-relaxed text-text-muted">
-            <span lang="hi-IN">{FOOTER_NOTE.hi}</span>
-            <span lang="en-IN">{FOOTER_NOTE.en}</span>
-          </p>
-        </div>
-      </section>
-
-      <footer className="mx-auto w-full max-w-3xl px-5 py-10 text-lg text-text-faint">
-        {APP_NAME}
-      </footer>
     </div>
   );
 }

@@ -9,6 +9,7 @@ const scheme: Scheme = {
   id: "fixture",
   name: "Fixture Pension",
   authority: "central",
+  benefitHeadline: "₹1,000 a month",
   benefit: "₹1,000 a month",
   documents: ["Aadhaar card", "Bank passbook"],
   office: "Block Development Office",

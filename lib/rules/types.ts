@@ -18,6 +18,13 @@ export type Scheme = {
   name: string;
   authority: "central" | "state";
   benefit: string;
+  /**
+   * A short figure for a badge — "₹300 a month", "₹5 lakh a year". Display only: it is a
+   * compression of `benefit`, never a separate claim, and every value in it must already
+   * appear in `benefit`. A test enforces that, so the badge cannot drift from the sentence
+   * it summarises.
+   */
+  benefitHeadline: string;
   documents: string[];
   office: string;
   commonRejections: string[];

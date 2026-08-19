@@ -26,8 +26,9 @@ const scheme: Scheme = {
   id: "pmjay",
   name: "Ayushman Bharat PM-JAY — Ayushman Vay Vandana Card (age 70+)",
   authority: "central",
+  benefitHeadline: "₹5 lakh a year",
   benefit:
-    "Free health cover of Rs.5 lakh a year for hospital treatment, for every person aged 70 or " +
+    "Free health cover of ₹5 lakh a year for hospital treatment, for every person aged 70 or " +
     "above, regardless of income. If your family already has PM-JAY cover, this is a separate, " +
     "additional cover just for you — it does not share your family's existing amount. Cashless " +
     "treatment is available at any empanelled hospital across the country.",

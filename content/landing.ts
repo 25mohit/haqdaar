@@ -58,8 +58,13 @@ export const STEPS: { title: Bilingual; body: Bilingual }[] = [
   },
 ];
 
-export const TRUST: { title: Bilingual; body: Bilingual }[] = [
+export const TRUST: {
+  key: "sourced" | "rules" | "private" | "notGov";
+  title: Bilingual;
+  body: Bilingual;
+}[] = [
   {
+    key: "sourced",
     title: { en: "Every rule has a source", hi: "हर नियम का एक स्रोत है" },
     body: {
       en: "No eligibility rule is written from memory. Each links to the ministry page it was read from, with the date it was last checked.",
@@ -67,6 +72,7 @@ export const TRUST: { title: Bilingual; body: Bilingual }[] = [
     },
   },
   {
+    key: "rules",
     title: { en: "The rules decide, not a chatbot", hi: "फ़ैसला नियम करते हैं, चैटबॉट नहीं" },
     body: {
       en: "Eligibility is worked out by code from those published rules. The AI only puts the answer into plain words — it can never change what you qualify for.",
@@ -74,6 +80,7 @@ export const TRUST: { title: Bilingual; body: Bilingual }[] = [
     },
   },
   {
+    key: "private",
     title: { en: "Your answers are not kept", hi: "आपके जवाब रखे नहीं जाते" },
     body: {
       en: "No account, no cookies, no database. Your answers live in this browser tab and are gone when you close it.",
@@ -81,6 +88,7 @@ export const TRUST: { title: Bilingual; body: Bilingual }[] = [
     },
   },
   {
+    key: "notGov",
     title: { en: "This is not a government site", hi: "यह सरकारी वेबसाइट नहीं है" },
     body: {
       en: "It explains public schemes and points you at the right office. The office alone decides what you receive.",
@@ -94,12 +102,24 @@ export const SCHEMES_HEADING: Bilingual = {
   hi: "यह आपके लिए क्या जाँचता है",
 };
 
-export const PICKER_HEADING: Bilingual = {
-  en: "Choose your language to begin",
-  hi: "शुरू करने के लिए अपनी भाषा चुनिए",
-};
-
 export const FOOTER_NOTE: Bilingual = {
   en: "Twelve of the thirteen languages were translated by a computer and have not yet been checked by a native speaker.",
   hi: "तेरह में से बारह भाषाओं का अनुवाद कंप्यूटर ने किया है और किसी मूल वक्ता ने अभी उसे जाँचा नहीं है।",
+};
+
+/** The three claims in the hero badge row, each shown with its own icon. */
+export const TRUST_BADGES: { key: "free" | "noAccount" | "noDatabase"; text: Bilingual }[] = [
+  { key: "free", text: { en: "Free", hi: "मुफ़्त" } },
+  { key: "noAccount", text: { en: "No account", hi: "कोई खाता नहीं" } },
+  { key: "noDatabase", text: { en: "Nothing saved", hi: "कुछ सेव नहीं होता" } },
+];
+
+export const EXAMPLE_LABEL: Bilingual = {
+  en: "Example result",
+  hi: "उदाहरण परिणाम",
+};
+
+export const VERIFIED_LABEL: Bilingual = {
+  en: "Checked by a person who speaks this language",
+  hi: "इस भाषा को बोलने वाले व्यक्ति ने जाँचा है",
 };

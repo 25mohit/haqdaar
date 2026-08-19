@@ -22,8 +22,9 @@ const scheme: Scheme = {
   id: "ignoaps",
   name: "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)",
   authority: "central",
+  benefitHeadline: "₹200–₹500 a month",
   benefit:
-    "A monthly pension of Rs.200 from age 60 up to 79, rising to Rs.500 a month from age 80. " +
+    "A monthly pension of ₹200 from age 60 up to 79, rising to ₹500 a month from age 80. " +
     "Many states add a top-up on top of this amount — ask your local office what your state pays.",
   documents: [
     "Proof of age (Aadhaar, voter ID, or birth certificate — or an age certificate from a government hospital if none of these exist)",

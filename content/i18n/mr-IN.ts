@@ -60,6 +60,14 @@ const messages: Record<MessageKey, string> = {
   "theme.light": "उजेड",
   "theme.dark": "अंधार",
   "nav.progress": "तुम्ही किती पुढे आला आहात",
+  "footer.notGovernment": "ही सरकारी वेबसाइट नाही. तुम्हाला काय मिळेल हे कार्यालय ठरवते.",
+  "validation.number": "इथे एक संख्या लिहा, उदाहरणार्थ 67.",
+  "validation.needAnswer": "पुढे जाण्यासाठी याचे उत्तर द्या.",
+  "nav.exit": "पुन्हा सुरू करा",
+  "results.print": "ही यादी छापा",
+  "results.title": "तुम्हाला काय मिळू शकते",
+  "status.loading": "लोड होत आहे…",
+  "status.sending": "पाठवत आहे…",
 };
 
 export default messages;
