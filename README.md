@@ -348,3 +348,19 @@ availability, quota, or cost.
   one-line change (in `app/[lang]/results/page.tsx`'s `GROUPS` array) once there's a real
   user to ask.
 - This has not been deployed anywhere. There is no live URL yet.
+
+## Rate limiting
+
+`/api/explain` makes six Claude calls per submission, so it is capped per caller: eight
+requests a minute, keyed on the forwarded client address, refusing with `429` and a
+`Retry-After` header.
+
+Be clear about what that buys. The counter lives in one serverless instance's memory;
+Vercel runs many and recycles them, so spreading requests across instances defeats it. It
+reliably stops the common cases — a runaway script, an accidental retry loop, one client
+hammering a warm instance — and costs nothing to run. Exact limits need a shared store
+(Vercel KV, Upstash) or the platform's own edge rate limiting, which is the right place
+for it if this ever carries real traffic.
+
+The address is a bucket key only. It is never logged and never stored beyond the counter,
+which drops it when the window expires.

@@ -1,9 +1,12 @@
 // @vitest-environment node
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { SCHEMES } from "@/lib/rules";
 import { evaluate } from "@/lib/engine/evaluate";
 import { AnswersSchema } from "@/lib/answers";
 import { POST } from "@/app/api/explain/route";
+import { RATE_LIMIT, __resetRateLimitForTests } from "@/lib/rateLimit";
+
+beforeEach(() => __resetRateLimitForTests());
 
 // Delegates to the real (stub, offline) `explain` by default. The one degradation test below
 // overrides this for a single call with `mockImplementationOnce` so it can force a rejection
@@ -164,5 +167,47 @@ describe("POST /api/explain", () => {
 
     expect(body).toEqual({ error: "invalid_request" });
     expect(Object.keys(body)).toEqual(["error"]);
+  });
+});
+
+describe("POST /api/explain rate limiting", () => {
+  it("returns 429 with a Retry-After header once a caller exceeds the window", async () => {
+    __resetRateLimitForTests();
+    const headers = { "content-type": "application/json", "x-forwarded-for": "203.0.113.9" };
+    const send = () =>
+      POST(
+        new Request("http://localhost/api/explain", {
+          method: "POST",
+          body: JSON.stringify({ answers, langCode: "en-IN" }),
+          headers,
+        }),
+      );
+
+    for (let i = 0; i < RATE_LIMIT.MAX_REQUESTS_PER_WINDOW; i++) {
+      expect((await send()).status, `request ${i + 1}`).toBe(200);
+    }
+
+    const blocked = await send();
+    expect(blocked.status).toBe(429);
+    expect(Number(blocked.headers.get("Retry-After"))).toBeGreaterThan(0);
+    // The refusal says nothing about the caller and echoes nothing they sent.
+    expect(await blocked.json()).toEqual({ error: "rate_limited" });
+  });
+
+  it("does not let one caller's limit block a different caller", async () => {
+    __resetRateLimitForTests();
+    const body = JSON.stringify({ answers, langCode: "en-IN" });
+    const send = (ip: string) =>
+      POST(
+        new Request("http://localhost/api/explain", {
+          method: "POST",
+          body,
+          headers: { "content-type": "application/json", "x-forwarded-for": ip },
+        }),
+      );
+
+    for (let i = 0; i < RATE_LIMIT.MAX_REQUESTS_PER_WINDOW; i++) await send("198.51.100.1");
+    expect((await send("198.51.100.1")).status).toBe(429);
+    expect((await send("198.51.100.2")).status).toBe(200);
   });
 });
