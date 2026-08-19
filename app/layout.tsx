@@ -195,18 +195,38 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         />
       </head>
       <body className="flex min-h-full flex-col bg-bg text-text">
-        <header className="sticky top-0 z-10 border-b border-border bg-bg/85 backdrop-blur">
-          <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-4 px-5 py-3">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+
+        <header className="sticky top-0 z-20 border-b border-border bg-bg/90 backdrop-blur-md">
+          <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-3">
             <Link
               href="/"
-              className="text-2xl font-bold tracking-tight text-text no-underline"
+              className="group flex items-center gap-2.5 no-underline"
+              aria-label={APP_NAME}
             >
-              {APP_NAME}
+              {/*
+                A small mark rather than an icon from the set: the wordmark's own first
+                letter, set in the accent fill. It reads as a logo at 32px on a cheap
+                screen, where a line icon would disappear.
+              */}
+              <span
+                aria-hidden="true"
+                className="grid size-9 place-items-center rounded-[var(--radius-md)] bg-accent-fill font-display text-xl font-extrabold text-accent-text"
+              >
+                ह
+              </span>
+              <span className="font-display text-2xl font-extrabold tracking-[-0.02em] text-text">
+                {APP_NAME}
+              </span>
             </Link>
             <ThemeToggle langCode={langCode} />
           </div>
         </header>
-        <main className="flex flex-1 flex-col">{children}</main>
+        <main id="main" className="flex flex-1 flex-col">
+          {children}
+        </main>
       </body>
     </html>
   );

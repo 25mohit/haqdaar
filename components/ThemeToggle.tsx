@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { Sun, Moon } from "lucide-react";
 import { t } from "@/content/i18n";
 
 type Theme = "light" | "dark";
@@ -56,18 +57,23 @@ export default function ThemeToggle({ langCode }: { langCode: string }) {
     window.dispatchEvent(new Event(CHANGE_EVENT));
   }
 
+  const Icon = next === "dark" ? Moon : Sun;
+
   return (
     <button
       type="button"
       onClick={toggle}
       aria-pressed={theme === "dark"}
-      className="pop flex min-h-12 items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-lg font-medium text-text-muted hover:text-text"
+      /*
+       * The icon carries no meaning on its own: the button's accessible name is the
+       * translated word for the mode it switches to, so a screen reader announces
+       * "Dark, toggle button, not pressed" rather than an unlabelled glyph.
+       */
+      aria-label={label}
+      title={label}
+      className="pop grid size-11 shrink-0 place-items-center rounded-full border border-border bg-surface text-text-muted hover:text-accent"
     >
-      {/* The icon repeats the word beside it; it never carries the meaning alone. */}
-      <span aria-hidden="true" className="text-xl leading-none">
-        {next === "dark" ? "◒" : "◓"}
-      </span>
-      <span suppressHydrationWarning>{label}</span>
+      <Icon aria-hidden="true" className="size-6" strokeWidth={2} suppressHydrationWarning />
     </button>
   );
 }
