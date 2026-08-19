@@ -122,6 +122,28 @@ describe("questionnaire branching", () => {
   });
 });
 
+describe("numeric entry", () => {
+  it("lets a person clear the box without the previous answer springing back", () => {
+    render(<Questionnaire />);
+    const age = () => screen.getByLabelText("How old are you?") as HTMLInputElement;
+
+    fireEvent.change(age(), { target: { value: "67" } });
+    fireEvent.click(screen.getByText("Next"));
+    fireEvent.click(screen.getByText("Back"));
+    expect(age().value).toBe("67");
+
+    // Backspacing to empty must leave the field empty and the step un-confirmable, not
+    // silently re-display the committed answer under the person's cursor.
+    fireEvent.change(age(), { target: { value: "" } });
+    expect(age().value).toBe("");
+    expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(true);
+
+    fireEvent.change(age(), { target: { value: "72" } });
+    expect(age().value).toBe("72");
+    expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(false);
+  });
+});
+
 describe("unreviewed-language label", () => {
   it("tells a Hindi speaker the translation has not been checked by a person", () => {
     langRef.current = "hi-IN";

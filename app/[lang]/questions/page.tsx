@@ -121,7 +121,13 @@ export default function Questionnaire() {
 
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<PartialAnswers>({});
-  const [numberDraft, setNumberDraft] = useState("");
+  /**
+   * The text currently typed into a numeric step, or `null` for "nothing typed on this
+   * step yet". The null is load-bearing: with a plain `""` and a falsy check, backspacing
+   * the field to empty was indistinguishable from not having touched it, so the previously
+   * committed answer sprang back into the box under the person's cursor.
+   */
+  const [numberDraft, setNumberDraft] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitFailed, setSubmitFailed] = useState(false);
 
@@ -140,7 +146,7 @@ export default function Questionnaire() {
           const prev = prevVisibleIndex(stepIndex, answers);
           if (prev !== null) {
             setStepIndex(prev);
-            setNumberDraft("");
+            setNumberDraft(null);
           }
         };
 
@@ -171,7 +177,7 @@ export default function Questionnaire() {
   function commitAndAdvance(patch: PartialAnswers) {
     const updated = { ...answers, ...patch };
     setAnswers(updated);
-    setNumberDraft("");
+    setNumberDraft(null);
     const next = nextVisibleIndex(stepIndex, updated);
     if (next !== null) {
       setStepIndex(next);
@@ -186,7 +192,7 @@ export default function Questionnaire() {
     exampleKey: MessageKey,
   ) {
     const isInt = field === "ageYears" || field === "householdSize";
-    const draft = numberDraft || String(answers[field] ?? "");
+    const draft = numberDraft ?? String(answers[field] ?? "");
     const parsedValue = draft.trim() === "" ? NaN : Number(draft);
     const valid =
       draft.trim() !== "" &&
