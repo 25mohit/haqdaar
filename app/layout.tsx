@@ -17,6 +17,7 @@ import type { ReactNode } from "react";
 import { headers } from "next/headers";
 import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
+import SiteFooter from "@/components/SiteFooter";
 import { APP_NAME } from "@/lib/config";
 import { LANG_HEADER, getLanguage } from "@/lib/languages";
 import "./globals.css";
@@ -227,6 +228,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <main id="main" className="flex flex-1 flex-col">
           {children}
         </main>
+        <SiteFooter langCode={langCode} />
       </body>
     </html>
   );

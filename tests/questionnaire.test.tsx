@@ -2,6 +2,9 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import Home from "@/app/page";
 import { SCHEMES } from "@/lib/rules";
+import SiteFooter from "@/components/SiteFooter";
+import { LANGUAGES } from "@/lib/languages";
+import { MESSAGES } from "@/content/i18n";
 
 /**
  * The home page runs before a language has been chosen, so its job is narrow and testable:
@@ -50,5 +53,26 @@ describe("home page", () => {
     render(<Home />);
     expect(screen.getByText(/This is not a government site/)).toBeDefined();
     expect(screen.getByText(/Your answers are not kept/)).toBeDefined();
+  });
+});
+
+/**
+ * The disclaimer is the product's soul and the easiest thing to lose in a redesign. It
+ * lives in the layout so it reaches every route — including a results URL someone opens
+ * directly, which is exactly the visitor who never saw the home page.
+ */
+describe("the persistent disclaimer", () => {
+  it("is rendered by the site footer in the reader's own language", () => {
+    render(<SiteFooter langCode="hi-IN" />);
+    expect(screen.getByText(/यह सरकारी वेबसाइट नहीं है/)).toBeDefined();
+  });
+
+  it("is present in every one of the thirteen languages", () => {
+    for (const lang of LANGUAGES) {
+      expect(
+        MESSAGES[lang.code]["footer.notGovernment"].trim().length,
+        `${lang.code} missing the disclaimer`,
+      ).toBeGreaterThan(0);
+    }
   });
 });

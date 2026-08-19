@@ -60,6 +60,7 @@ const messages: Record<MessageKey, string> = {
   "theme.light": "வெளிச்சம்",
   "theme.dark": "இருள்",
   "nav.progress": "நீங்கள் எவ்வளவு தூரம் வந்துவிட்டீர்கள்",
+  "footer.notGovernment": "இது அரசு இணையதளம் அல்ல. உங்களுக்கு என்ன கிடைக்கும் என்பதை அலுவலகம் தீர்மானிக்கிறது.",
 };
 
 export default messages;

@@ -4,8 +4,17 @@ import { formatCheckedOn } from "@/lib/formatDate";
 import CountUp from "@/components/CountUp";
 import LanguageGrid from "@/components/LanguageGrid";
 import { SCHEMES } from "@/lib/rules";
-import { APP_NAME } from "@/lib/config";
-import { IndianRupee, UserX, DatabaseZap, FileText, ChevronDown } from "lucide-react";
+import {
+  IndianRupee,
+  UserX,
+  DatabaseZap,
+  FileText,
+  ChevronDown,
+  Link2,
+  ShieldCheck,
+  Lock,
+  Landmark,
+} from "lucide-react";
 import {
   HERO,
   TRUST_BADGES,
@@ -67,6 +76,13 @@ const PREVIEW = SCHEMES.find((s) => s.id === "ignoaps") ?? SCHEMES[0];
 const PREVIEW_LABELS = {
   documents: { en: "Papers to carry", hi: "ले जाने वाले कागज़" },
 };
+
+const TRUST_ICON = {
+  sourced: Link2,
+  rules: ShieldCheck,
+  private: Lock,
+  notGov: Landmark,
+} as const;
 
 const BADGE_ICON = {
   free: IndianRupee,
@@ -285,15 +301,19 @@ export default function Home() {
       <section className="mx-auto w-full max-w-3xl px-5 py-16">
         <div className="grid gap-5 sm:grid-cols-2">
           {TRUST.map((item, index) => (
-            <Reveal
-              key={item.title.en}
-              delay={index * 80}
-              className="card pop p-6"
-            >
-              <h2 className="font-display text-2xl font-bold leading-tight text-text">
+            <Reveal key={item.title.en} delay={index * 80} className="card pop p-6">
+              {(() => {
+                const Icon = TRUST_ICON[item.key];
+                return (
+                  <span className="grid size-11 place-items-center rounded-[var(--radius-md)] bg-accent-soft text-accent">
+                    <Icon aria-hidden="true" className="size-6" strokeWidth={2} />
+                  </span>
+                );
+              })()}
+              <h2 className="font-display mt-4 text-xl font-bold leading-tight text-text">
                 <Pair text={item.title} />
               </h2>
-              <p className="mt-3 text-lg leading-relaxed">
+              <p className="mt-2 text-base leading-relaxed text-text-muted">
                 <Pair text={item.body} />
               </p>
             </Reveal>
@@ -302,9 +322,6 @@ export default function Home() {
       </section>
 
 
-      <footer className="mx-auto w-full max-w-3xl px-5 py-10 text-lg text-text-faint">
-        {APP_NAME}
-      </footer>
     </div>
   );
 }

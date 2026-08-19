@@ -57,6 +57,7 @@ const messages: Record<MessageKey, string> = {
   "theme.light": "Light",
   "theme.dark": "Dark",
   "nav.progress": "How far you have come",
+  "footer.notGovernment": "This is not a government website. The office decides what you receive.",
 };
 
 export default messages;
