@@ -3,6 +3,15 @@ import type { Scheme } from "@/lib/rules/types";
 /**
  * Source of every value in this file: see `sources` below.
  *
+ * On `commonRejections`: this scheme's research note recorded the
+ * rejection-reasons row as NOT FOUND — no government page publishes a list
+ * of why PM-JAY applications are turned away. The reasons below are
+ * therefore DERIVED from rows that WERE verified — the SECC-2011 basis of
+ * under-70 eligibility, and the CGHS/ECHS/CAPF overlap — rather than
+ * quoted from a published rejection list. They are written as things to
+ * check and ask about, and must not be read, or presented, as an official
+ * enumeration.
+ *
  * Criteria omitted for lack of an official source:
  * - No criterion for under-70 base eligibility. That rests on SECC 2011
  *   deprivation criteria (rural) or occupational categories (urban), which

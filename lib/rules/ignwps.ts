@@ -14,6 +14,15 @@ import type { Scheme } from "@/lib/rules/types";
  * state-mirror values for the age range and the Rs.300 benefit figure.
  * The 2009 West Bengal order is not encoded.
  *
+ * On `commonRejections`: this scheme's research note recorded the
+ * rejection-reasons row as NOT FOUND — no government page publishes a list
+ * of why IGNWPS applications are turned away. The reasons below are
+ * therefore DERIVED from rows that WERE verified — the required documents,
+ * the BPL condition, the remarriage clause and the age band — rather than
+ * quoted from a published rejection list. They are written as things to
+ * check and ask about, and must not be read, or presented, as an official
+ * enumeration.
+ *
  * Criteria omitted for lack of an official source:
  * - No "already receives another pension" exclusion — claimed on aggregator
  *   sites only, not traceable to a government page.

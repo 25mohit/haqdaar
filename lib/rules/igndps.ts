@@ -14,6 +14,15 @@ import type { Scheme } from "@/lib/rules/types";
  * .superpowers/sdd/2026-08-19-haqdaar/progress.md — superseding the
  * state-mirror figures.
  *
+ * On `commonRejections`: this scheme's research note recorded the
+ * rejection-reasons row as NOT FOUND — no government page publishes a list
+ * of why IGNDPS applications are turned away. The reasons below are
+ * therefore DERIVED from rows that WERE verified — the required documents,
+ * the BPL condition, and the state divergence on the disability percentage
+ * — rather than quoted from a published rejection list. They are written
+ * as things to check and ask about, and must not be read, or presented, as
+ * an official enumeration.
+ *
  * Criteria omitted for lack of an official source:
  * - No disability-percentage test. The ministry's own wording is "severe
  *   and multiple disabilities" and names no percentage. State practice
