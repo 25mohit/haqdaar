@@ -6,6 +6,7 @@ import { evaluate } from "@/lib/engine/evaluate";
 import { explain, stubExplanation, type Explanation } from "@/lib/explain/client";
 import { verify } from "@/lib/explain/verify";
 import { isSupported } from "@/lib/languages";
+import { checkRateLimit, clientIdFrom } from "@/lib/rateLimit";
 
 const BodySchema = z.object({
   answers: AnswersSchema,
@@ -15,6 +16,17 @@ const BodySchema = z.object({
 const ORDER = { qualifies: 0, near_miss: 1, not_eligible: 2 } as const;
 
 export async function POST(request: Request) {
+  // Before anything else: this endpoint makes six model calls per submission, so the cheap
+  // guard runs before the body is even read. The response carries no detail about the
+  // caller and nothing is logged.
+  const limit = checkRateLimit(clientIdFrom(request.headers));
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: "rate_limited" },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } },
+    );
+  }
+
   let body: z.infer<typeof BodySchema>;
   try {
     body = BodySchema.parse(await request.json());
