@@ -111,12 +111,20 @@ function NumberField({
   value,
   onChange,
   dir,
+  unit,
 }: {
   value: string;
   onChange: (value: string) => void;
   dir: "ltr" | "rtl";
+  /**
+   * Shown inside the field, after the number. Land is the reason this exists: "3" is
+   * meaningless when land is counted in bighas, gunthas, kanals or cents depending on
+   * where you live, so the unit has to be visible while the number is being typed, not
+   * only in the question above it.
+   */
+  unit?: string;
 }) {
-  return (
+  const field = (
     <input
       type="number"
       inputMode="decimal"
@@ -126,6 +134,17 @@ function NumberField({
       className="min-h-16 w-full rounded-2xl border border-border bg-surface px-5 py-4 text-3xl font-semibold tabular-nums text-text shadow-[var(--shadow-sm)] transition-colors hover:border-border-strong focus:border-accent"
       aria-labelledby="question-label"
     />
+  );
+
+  if (!unit) return field;
+
+  return (
+    <div className="flex items-stretch gap-3">
+      <div className="min-w-0 flex-1">{field}</div>
+      <span className="flex min-h-16 shrink-0 items-center rounded-2xl border border-border bg-neutral-soft px-5 text-xl font-medium text-text-muted">
+        {unit}
+      </span>
+    </div>
   );
 }
 
@@ -208,6 +227,7 @@ export default function Questionnaire() {
     field: "ageYears" | "monthlyHouseholdIncomeInr" | "landOwnedAcres" | "householdSize" | "disabilityPercent",
     labelKey: MessageKey,
     exampleKey: MessageKey,
+    unitKey?: MessageKey,
   ) {
     const isInt = field === "ageYears" || field === "householdSize";
     const draft = numberDraft ?? String(answers[field] ?? "");
@@ -236,7 +256,7 @@ export default function Questionnaire() {
           onClick: () => commitAndAdvance({ [field]: parsedValue } as PartialAnswers),
         }}
       >
-        <NumberField value={draft} onChange={setNumberDraft} dir={dir} />
+        <NumberField value={draft} onChange={setNumberDraft} dir={dir} unit={unitKey ? t(langCode, unitKey) : undefined} />
       </Question>
     );
   }
@@ -307,7 +327,7 @@ export default function Questionnaire() {
     case "monthlyHouseholdIncomeInr":
       return numberStep("monthlyHouseholdIncomeInr", "q.income.label", "q.income.example");
     case "landOwnedAcres":
-      return numberStep("landOwnedAcres", "q.land.label", "q.land.example");
+      return numberStep("landOwnedAcres", "q.land.label", "q.land.example", "q.land.unit");
     case "householdSize":
       return numberStep("householdSize", "q.household.label", "q.household.example");
     case "rationCard":

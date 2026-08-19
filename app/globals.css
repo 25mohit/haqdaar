@@ -231,3 +231,74 @@ body {
   }
   .card-interactive:hover { transform: none; }
 }
+
+/*
+ * Headings use a Latin display face with the per-script Noto stack behind it, so an Indic
+ * or Arabic heading falls through to its own typeface rather than being forced into a face
+ * that has no glyphs for it. Body text stays on the same stack it always used.
+ */
+.font-display {
+  font-family: var(--font-display), var(--font-script-stack);
+  letter-spacing: -0.02em;
+}
+
+/*
+ * Hero ground: a wash from the brand tint, and a fine grid that fades out downward. Both
+ * are drawn from tokens, so the dark theme gets the dark version without a second rule.
+ */
+.hero-ground {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(60rem 32rem at 15% -10%, var(--accent-soft) 0%, transparent 65%),
+    radial-gradient(48rem 28rem at 105% 0%, var(--accent-soft) 0%, transparent 60%),
+    var(--bg-elevated);
+}
+
+.hero-ground::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.5), transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.5), transparent 70%);
+  opacity: 0.7;
+}
+
+/*
+ * Sections lift into place once as they enter the viewport.
+ *
+ * Gated on `html.js`, which the inline script in the layout adds. Without that gate the
+ * hidden state is the default, and a visitor whose JavaScript failed to load — a real
+ * outcome on a poor connection, which is this audience's normal case — would be served a
+ * blank column. The animation is a nicety; the content is not.
+ */
+.reveal {
+  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js .reveal[data-shown="false"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal[data-shown="false"] {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal { transition: none; }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

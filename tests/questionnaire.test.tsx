@@ -34,7 +34,12 @@ describe("home page", () => {
   it("names the schemes it checks, from the registry rather than retyped copy", () => {
     render(<Home />);
     for (const scheme of SCHEMES) {
-      expect(screen.getByText(scheme.name), `${scheme.id} missing`).toBeDefined();
+      // getAllByText, not getByText: one scheme also appears in the hero preview card, so
+      // its name is legitimately on the page twice.
+      expect(
+        screen.getAllByText(scheme.name).length,
+        `${scheme.id} missing`,
+      ).toBeGreaterThanOrEqual(1);
     }
   });
 

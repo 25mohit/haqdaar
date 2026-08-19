@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 import { LANGUAGES } from "@/lib/languages";
 import { SCHEMES } from "@/lib/rules";
 import { APP_NAME } from "@/lib/config";
@@ -24,32 +25,48 @@ import {
  */
 function Pair({ text, className = "" }: { text: Bilingual; className?: string }) {
   return (
-    <>
-      <span lang="hi-IN" className={className}>
+    <span className={className}>
+      <span lang="hi-IN" className="block">
         {text.hi}
       </span>
-      <span lang="en-IN" className={`${className} text-text-muted`}>
+      <span
+        lang="en-IN"
+        className="mt-1 block text-[0.78em] font-normal leading-snug text-text-muted"
+      >
         {text.en}
       </span>
-    </>
+    </span>
   );
 }
+
+/**
+ * The card shown beside the hero copy is a real scheme from the registry, rendered with its
+ * own published benefit text and document list — not an invented mock. If the rule file
+ * changes, the preview changes with it, so the page cannot advertise something the product
+ * does not say.
+ */
+const PREVIEW = SCHEMES.find((s) => s.id === "ignoaps") ?? SCHEMES[0];
+
+const PREVIEW_LABELS = {
+  documents: { en: "Papers to carry", hi: "ले जाने वाले कागज़" },
+};
 
 export default function Home() {
   return (
     <div className="w-full">
       {/* Hero */}
-      <section className="border-b border-border bg-bg-elevated">
-        <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:py-24">
+      <section className="hero-ground border-b border-border">
+        <div className="mx-auto grid w-full max-w-6xl gap-14 px-5 py-16 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-accent-soft-border bg-accent-soft px-4 py-2 text-lg font-medium text-accent">
             {HERO.eyebrow.hi} · {HERO.eyebrow.en}
           </p>
 
-          <h1 className="mt-8 flex flex-col gap-3 text-4xl font-extrabold leading-[1.1] tracking-tight text-text sm:text-6xl">
+          <h1 className="font-display mt-8 text-4xl font-extrabold leading-[1.08] text-text sm:text-5xl lg:text-6xl">
             <Pair text={HERO.title} />
           </h1>
 
-          <p className="mt-6 flex max-w-2xl flex-col gap-2 text-xl leading-relaxed sm:text-2xl">
+          <p className="mt-6 max-w-xl text-xl leading-relaxed sm:text-2xl">
             <Pair text={HERO.body} />
           </p>
 
@@ -60,10 +77,10 @@ export default function Home() {
             {HERO.cta.hi} · {HERO.cta.en}
           </Link>
 
-          <dl className="mt-14 grid grid-cols-3 gap-4 border-t border-border pt-8">
+          <dl className="mt-12 grid grid-cols-3 gap-4 border-t border-border pt-8">
             {STATS.map((stat) => (
               <div key={stat.value}>
-                <dt className="text-4xl font-extrabold tabular-nums text-accent sm:text-5xl">
+                <dt className="font-display text-4xl font-extrabold tabular-nums text-accent sm:text-5xl">
                   {stat.value}
                 </dt>
                 <dd className="mt-1 flex flex-col text-lg leading-snug text-text-muted">
@@ -73,6 +90,46 @@ export default function Home() {
               </div>
             ))}
           </dl>
+          </div>
+
+          {/*
+            The product preview. The single most useful thing a landing page for this can
+            show is the artefact itself — what a person walks away with — so this is a
+            static rendering of a real result card, using a real scheme's own published
+            benefit text, not an invented mock.
+          */}
+          <div aria-hidden="true" className="hidden lg:block">
+            <div className="card rotate-[1.2deg] p-0 shadow-[var(--shadow-lg)]">
+              <div className="flex gap-4 rounded-t-2xl bg-granted-soft">
+                <div className="w-1.5 shrink-0 rounded-tl-2xl bg-granted" />
+                <div className="py-5 pe-5">
+                  <p className="font-display text-2xl font-bold leading-tight text-text">
+                    {PREVIEW.name}
+                  </p>
+                  <p className="mt-2 text-lg leading-relaxed text-text">{PREVIEW.benefit}</p>
+                </div>
+              </div>
+              <div className="p-6">
+                <p className="text-lg font-bold text-text-muted">
+                  {PREVIEW_LABELS.documents.hi} · {PREVIEW_LABELS.documents.en}
+                </p>
+                <ul className="mt-3">
+                  {PREVIEW.documents.slice(0, 3).map((doc) => (
+                    <li
+                      key={doc}
+                      className="flex items-center gap-3 border-b border-border py-3 text-lg last:border-b-0"
+                    >
+                      <span className="text-xl leading-none text-accent">&#9744;</span>
+                      <span className="truncate">{doc}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 border-t border-border pt-4 text-base text-text-faint">
+                  {PREVIEW.sources[0]?.checkedOn}
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -80,16 +137,18 @@ export default function Home() {
       <section className="mx-auto w-full max-w-3xl px-5 py-16">
         <ol className="grid gap-5 sm:grid-cols-3">
           {STEPS.map((step, index) => (
-            <li key={step.title.en} className="card p-6">
+            <li key={step.title.en}>
+              <Reveal delay={index * 90} className="card card-interactive h-full p-6">
               <span className="flex size-11 items-center justify-center rounded-full bg-accent-soft text-2xl font-bold tabular-nums text-accent">
                 {index + 1}
               </span>
-              <h2 className="mt-5 flex flex-col gap-1 text-2xl font-bold leading-tight text-text">
+              <h2 className="font-display mt-5 text-2xl font-bold leading-tight text-text">
                 <Pair text={step.title} />
               </h2>
-              <p className="mt-3 flex flex-col gap-2 text-lg leading-relaxed">
+              <p className="mt-3 text-lg leading-relaxed">
                 <Pair text={step.body} />
               </p>
+              </Reveal>
             </li>
           ))}
         </ol>
@@ -98,7 +157,7 @@ export default function Home() {
       {/* The six schemes, named from the registry rather than retyped. */}
       <section className="border-y border-border bg-bg-elevated">
         <div className="mx-auto w-full max-w-3xl px-5 py-16">
-          <h2 className="flex flex-col gap-1 text-3xl font-extrabold tracking-tight text-text sm:text-4xl">
+          <h2 className="font-display text-3xl font-extrabold text-text sm:text-4xl">
             <Pair text={SCHEMES_HEADING} />
           </h2>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -111,7 +170,7 @@ export default function Home() {
                   &#9679;
                 </span>
                 <div className="min-w-0">
-                  <h3 className="text-xl font-semibold leading-snug text-text">
+                  <h3 className="font-display text-xl font-semibold leading-snug text-text">
                     {scheme.name}
                   </h3>
                   <p className="mt-1 text-lg leading-relaxed text-text-muted">
@@ -127,15 +186,19 @@ export default function Home() {
       {/* Why you can trust it */}
       <section className="mx-auto w-full max-w-3xl px-5 py-16">
         <div className="grid gap-5 sm:grid-cols-2">
-          {TRUST.map((item) => (
-            <div key={item.title.en} className="card p-6">
-              <h2 className="flex flex-col gap-1 text-2xl font-bold leading-tight text-text">
+          {TRUST.map((item, index) => (
+            <Reveal
+              key={item.title.en}
+              delay={index * 80}
+              className="card card-interactive p-6"
+            >
+              <h2 className="font-display text-2xl font-bold leading-tight text-text">
                 <Pair text={item.title} />
               </h2>
-              <p className="mt-3 flex flex-col gap-2 text-lg leading-relaxed">
+              <p className="mt-3 text-lg leading-relaxed">
                 <Pair text={item.body} />
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -145,7 +208,7 @@ export default function Home() {
         <div className="mx-auto w-full max-w-3xl px-5 py-16">
           <h2
             id="picker-heading"
-            className="flex flex-col gap-1 text-3xl font-extrabold tracking-tight text-text sm:text-4xl"
+            className="font-display text-3xl font-extrabold text-text sm:text-4xl"
           >
             <Pair text={PICKER_HEADING} />
           </h2>

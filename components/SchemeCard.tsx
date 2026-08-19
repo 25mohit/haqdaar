@@ -60,7 +60,7 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
       <div className={`flex gap-4 ${style.band}`}>
         <div className={`w-1.5 shrink-0 ${style.rail}`} aria-hidden="true" />
         <div className="min-w-0 flex-1 py-5 pe-5">
-          <h3 className="text-2xl font-bold leading-tight tracking-tight text-text">
+          <h3 className="font-display text-2xl font-bold leading-tight text-text">
             {explanation.headline}
           </h3>
           <p className="mt-2 text-xl leading-relaxed text-text">{explanation.whatYouGet}</p>

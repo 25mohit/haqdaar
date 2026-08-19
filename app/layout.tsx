@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Plus_Jakarta_Sans, Geist, Geist_Mono } from "next/font/google";
 import {
   Noto_Sans_Devanagari,
   Noto_Sans_Bengali,
@@ -19,6 +20,13 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { APP_NAME } from "@/lib/config";
 import { LANG_HEADER, getLanguage } from "@/lib/languages";
 import "./globals.css";
+
+const displaySans = Plus_Jakarta_Sans({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -133,6 +141,7 @@ const notoArabic = Noto_Sans_Arabic({
 });
 
 const SCRIPT_FONT_VARIABLES = [
+  displaySans.variable,
   geistSans.variable,
   geistMono.variable,
   notoDevanagari.variable,
@@ -179,6 +188,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
+              "document.documentElement.classList.add('js');" +
               "try{var t=localStorage.getItem('haqdaar-theme');" +
               "if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}",
           }}

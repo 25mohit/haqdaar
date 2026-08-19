@@ -69,7 +69,7 @@ export default function ResultsPage() {
         if (items.length === 0) return null;
         return (
           <section key={group.outcome}>
-            <h2 className="mb-5 text-3xl font-extrabold leading-tight tracking-tight text-text">
+            <h2 className="font-display mb-5 text-3xl font-extrabold leading-tight text-text">
               {t(langCode, group.headingKey)}
             </h2>
             <div className="flex flex-col gap-5">

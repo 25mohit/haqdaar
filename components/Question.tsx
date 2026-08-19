@@ -53,7 +53,7 @@ export default function Question({
   const pct = Math.round((step / stepTotal) * 100);
 
   return (
-    <div dir={dir} className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-5 py-6">
+    <div dir={dir} className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-5 py-8 sm:py-12">
       <div className="mb-8">
         <div
           role="progressbar"
@@ -84,10 +84,10 @@ export default function Question({
         </button>
       )}
 
-      <div className="step-enter flex flex-1 flex-col">
+      <div className="card step-enter flex flex-1 flex-col p-6 sm:p-8">
         <h1
           id="question-label"
-          className="text-3xl font-bold leading-tight tracking-tight text-text sm:text-4xl"
+          className="font-display text-3xl font-bold leading-tight text-text sm:text-4xl"
         >
           {label}
         </h1>
