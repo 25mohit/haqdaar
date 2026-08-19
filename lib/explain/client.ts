@@ -40,18 +40,37 @@ Rules for your writing:
 - Keep every document from the input list. Do not add documents.
 - Write entirely in the requested language, including numbers of rupees.`;
 
-function stubExplanation(input: ExplainInput): Explanation {
+function stubNextStep(input: ExplainInput): string {
   const { scheme, determination } = input;
+
+  if (determination.outcome === "qualifies") {
+    return `Take your papers to the ${scheme.office} and ask about ${scheme.name}.`;
+  }
+
+  if (determination.outcome === "near_miss") {
+    return determination.blocking?.describe ?? "This does not apply to you right now.";
+  }
+
+  // not_eligible: the engine never sets `blocking` for this outcome, so fall back to the
+  // failed criteria's own plain-language descriptions instead of a content-free message.
+  const failedDescriptions = scheme.criteria
+    .filter((c) => determination.failed.includes(c.id))
+    .map((c) => c.describe);
+  if (failedDescriptions.length > 0) {
+    return failedDescriptions.join(" ");
+  }
+  return "This does not apply to you right now.";
+}
+
+function stubExplanation(input: ExplainInput): Explanation {
+  const { scheme } = input;
   return {
     headline: scheme.name,
     whatYouGet: scheme.benefit,
     documents: [...scheme.documents],
     whereToGo: scheme.office,
     whyRejected: [...scheme.commonRejections],
-    nextStep:
-      determination.outcome === "qualifies"
-        ? `Take your papers to the ${scheme.office} and ask about ${scheme.name}.`
-        : determination.blocking?.describe ?? "This does not apply to you right now.",
+    nextStep: stubNextStep(input),
   };
 }
 
@@ -59,29 +78,30 @@ export async function explain(input: ExplainInput): Promise<Explanation> {
   if (isStub()) return stubExplanation(input);
 
   const { scheme, determination, langCode } = input;
-  const language = getLanguage(langCode);
-  const client = new Anthropic();
-
-  const payload = {
-    language: language.englishName,
-    outcome: determination.outcome,
-    scheme: {
-      name: scheme.name,
-      benefit: scheme.benefit,
-      documents: scheme.documents,
-      office: scheme.office,
-      commonRejections: scheme.commonRejections,
-      stateTopUpPossible: scheme.stateTopUpPossible,
-    },
-    criteriaPassed: scheme.criteria
-      .filter((c) => !determination.failed.includes(c.id))
-      .map((c) => c.describe),
-    criteriaFailed: scheme.criteria
-      .filter((c) => determination.failed.includes(c.id))
-      .map((c) => c.describe),
-  };
 
   try {
+    const language = getLanguage(langCode);
+    const client = new Anthropic();
+
+    const payload = {
+      language: language.englishName,
+      outcome: determination.outcome,
+      scheme: {
+        name: scheme.name,
+        benefit: scheme.benefit,
+        documents: scheme.documents,
+        office: scheme.office,
+        commonRejections: scheme.commonRejections,
+        stateTopUpPossible: scheme.stateTopUpPossible,
+      },
+      criteriaPassed: scheme.criteria
+        .filter((c) => !determination.failed.includes(c.id))
+        .map((c) => c.describe),
+      criteriaFailed: scheme.criteria
+        .filter((c) => determination.failed.includes(c.id))
+        .map((c) => c.describe),
+    };
+
     const response = await client.messages.parse({
       model: MODEL_ID,
       max_tokens: MAX_TOKENS,
