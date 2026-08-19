@@ -27,6 +27,16 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
   const { explanation, sources, stateTopUpPossible, outcome } = result;
   const failedCriteria = outcome === "qualifies" ? [] : (result.failedCriteria ?? []);
 
+  // With no API key — local dev, the whole test suite, and any offline demo — `nextStep`
+  // for a non-qualifying scheme is built out of the very same criterion descriptions, so
+  // rendering both sections verbatim prints one sentence twice under two headings. Show
+  // `nextStep` only where it actually adds something the rule restatement did not.
+  const nextStep = explanation.nextStep?.trim() ?? "";
+  const nextStepAddsSomething =
+    nextStep.length > 0 &&
+    nextStep !== failedCriteria.join(" ").trim() &&
+    !failedCriteria.includes(nextStep);
+
   return (
     <article className="rounded-2xl border p-6">
       <h3 className="mb-2 text-2xl font-bold leading-snug">{explanation.headline}</h3>
@@ -85,12 +95,12 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
         </section>
       )}
 
-      {explanation.nextStep && (
+      {nextStepAddsSomething && (
         <section className="mb-4">
           <h4 className="mb-2 text-xl font-semibold text-gray-700">
             {t(langCode, "results.nextStep")}
           </h4>
-          <p className="text-xl">{explanation.nextStep}</p>
+          <p className="text-xl">{nextStep}</p>
         </section>
       )}
 

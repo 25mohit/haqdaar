@@ -104,6 +104,18 @@ describe("SchemeCard", () => {
     ).toBeDefined();
   });
 
+  it("does not print the same sentence twice when nextStep only repeats the rule", () => {
+    // The offline stub builds nextStep out of the failed criteria themselves, so without
+    // this the card shows one sentence under two different headings.
+    const echoed = {
+      ...nearMissResult,
+      explanation: { ...nearMissResult.explanation, nextStep: "You are 70 years old or above" },
+    };
+    render(<SchemeCard result={echoed} langCode="en-IN" />);
+    expect(screen.queryByText("What to do next")).toBeNull();
+    expect(screen.getAllByText("You are 70 years old or above")).toHaveLength(1);
+  });
+
   it("does not tell a qualifying person about rules they do not meet", () => {
     render(<SchemeCard result={result} langCode="en-IN" />);
     expect(screen.queryByText("Rules you do not meet")).toBeNull();
