@@ -64,6 +64,7 @@ const messages: Record<MessageKey, string> = {
   "validation.number": "ಇಲ್ಲಿ ಒಂದು ಸಂಖ್ಯೆ ಬರೆಯಿರಿ, ಉದಾಹರಣೆಗೆ 67.",
   "validation.needAnswer": "ಮುಂದುವರಿಯಲು ಇದಕ್ಕೆ ಉತ್ತರಿಸಿ.",
   "nav.exit": "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",
+  "results.print": "ಈ ಪಟ್ಟಿಯನ್ನು ಮುದ್ರಿಸಿ",
 };
 
 export default messages;

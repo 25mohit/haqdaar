@@ -505,3 +505,62 @@ html {
   .js .reveal[data-shown="false"] { opacity: 1; transform: none; }
   .reveal { transition: none; }
 }
+
+/* ---------------------------------------------------------------------------
+ * Print. Many people will carry a printout to the office, so the results page
+ * is a document first and a web page second: no chrome, no colour flooding a
+ * cheap inkjet, sources spelled out because a printed link is unclickable, and
+ * one scheme per page so a clerk can be handed a single sheet.
+ * ------------------------------------------------------------------------- */
+@media print {
+  :root {
+    --bg: #ffffff;
+    --bg-elevated: #ffffff;
+    --surface: #ffffff;
+    --text: #000000;
+    --text-muted: #333333;
+    --text-faint: #555555;
+    --border: #999999;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+  }
+
+  header,
+  .print\:hidden,
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    font-size: 12pt;
+  }
+
+  .card {
+    border: 1px solid #999999;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  /* One scheme per sheet, so a single card can be handed over on its own. */
+  article.card {
+    break-after: page;
+  }
+
+  article.card:last-of-type {
+    break-after: auto;
+  }
+
+  /* A printed link cannot be tapped: print the address next to it. */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 10pt;
+    word-break: break-all;
+  }
+
+  .aurora::before,
+  .aurora::after {
+    display: none;
+  }
+}

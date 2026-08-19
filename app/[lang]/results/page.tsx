@@ -3,11 +3,24 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import SchemeCard from "@/components/SchemeCard";
+import PrintButton from "@/components/PrintButton";
 import { t } from "@/content/i18n";
 import { getLanguage } from "@/lib/languages";
 import { takePendingResults, type PendingResults } from "@/lib/resultsStore";
 import type { Outcome } from "@/lib/rules/types";
 import type { MessageKey } from "@/content/i18n";
+
+/**
+ * The rail colour beside each group heading. Colour is never the only signal — the heading
+ * states the outcome in words directly beside it, and each card repeats it — but a rail
+ * lets someone scanning find the group that matters to them without reading three headings.
+ * Negative results are never buried: they get a heading and a rail like the others.
+ */
+const GROUP_RAIL: Record<Outcome, string> = {
+  qualifies: "border-granted-rail",
+  near_miss: "border-pending-rail",
+  not_eligible: "border-border-strong",
+};
 
 const GROUPS: { outcome: Outcome; headingKey: MessageKey }[] = [
   { outcome: "qualifies", headingKey: "results.qualifies.heading" },
@@ -63,13 +76,19 @@ export default function ResultsPage() {
 
   return (
     <div dir={dir} className="mx-auto w-full max-w-2xl px-5 py-8">
+      <div className="mb-8 flex flex-wrap items-center gap-3 print:hidden">
+        <PrintButton label={t(langCode, "results.print")} />
+      </div>
+
       <div className="flex flex-col gap-12">
       {GROUPS.map((group) => {
         const items = pending.results.filter((r) => r.outcome === group.outcome);
         if (items.length === 0) return null;
         return (
           <section key={group.outcome}>
-            <h2 className="font-display mb-5 text-3xl font-extrabold leading-tight text-text">
+            <h2
+              className={`font-display mb-5 border-s-4 ps-4 text-2xl font-extrabold leading-tight text-text ${GROUP_RAIL[group.outcome]}`}
+            >
               {t(langCode, group.headingKey)}
             </h2>
             <div className="flex flex-col gap-5">

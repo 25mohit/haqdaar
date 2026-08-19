@@ -61,6 +61,7 @@ const messages: Record<MessageKey, string> = {
   "validation.number": "Write a number here, like 67.",
   "validation.needAnswer": "Please answer this to go on.",
   "nav.exit": "Start again",
+  "results.print": "Print this list",
 };
 
 export default messages;
