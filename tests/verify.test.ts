@@ -2,6 +2,8 @@ import { describe, it, expect } from "vitest";
 import { verify } from "@/lib/explain/verify";
 import type { Explanation, ExplainInput } from "@/lib/explain/client";
 import type { Scheme } from "@/lib/rules/types";
+import { SCHEMES } from "@/lib/rules";
+import { stubExplanation } from "@/lib/explain/client";
 
 const scheme: Scheme = {
   id: "fixture",
@@ -91,5 +93,83 @@ describe("verify", () => {
       documents: ["आधार कार्ड", 7 as unknown as string],
     };
     expect((await verify(nonString, input)).documents).toEqual(scheme.documents);
+  });
+});
+
+describe("verify - benefit amount", () => {
+  it("keeps a translated benefit whose rupee figure matches the rule file", async () => {
+    delete process.env.ANTHROPIC_API_KEY;
+    const translated = { ...explanation, whatYouGet: "हर महीने ₹1,000 मिलेंगे।" };
+    const out = await verify(translated, input);
+    expect(out.whatYouGet).toBe("हर महीने ₹1,000 मिलेंगे।");
+  });
+
+  it("tolerates digit grouping and non-Latin digits for the same amount", async () => {
+    delete process.env.ANTHROPIC_API_KEY;
+    expect((await verify({ ...explanation, whatYouGet: "Rs. 1000 a month" }, input)).whatYouGet).toBe(
+      "Rs. 1000 a month",
+    );
+    expect((await verify({ ...explanation, whatYouGet: "₹१,००० हर महीने" }, input)).whatYouGet).toBe(
+      "₹१,००० हर महीने",
+    );
+    expect((await verify({ ...explanation, whatYouGet: "1,000 rupees a month" }, input)).whatYouGet).toBe(
+      "1,000 rupees a month",
+    );
+  });
+
+  it("falls back to the rule file's benefit when the model invents an amount", async () => {
+    delete process.env.ANTHROPIC_API_KEY;
+    const inflated = { ...explanation, whatYouGet: "हर महीने ₹5,000 मिलेंगे।" };
+    expect((await verify(inflated, input)).whatYouGet).toBe(scheme.benefit);
+
+    // an extra invented figure alongside the real one is caught too
+    const padded = { ...explanation, whatYouGet: "₹1,000 a month, plus a bonus of Rs.2,000" };
+    expect((await verify(padded, input)).whatYouGet).toBe(scheme.benefit);
+  });
+
+  it("falls back when the rule file names no rupee amount at all but the model does", async () => {
+    // NFSA's benefit is foodgrain, not money — any rupee figure there is invented.
+    delete process.env.ANTHROPIC_API_KEY;
+    const foodScheme = { ...scheme, benefit: "35 kg of foodgrain a month, free of cost." };
+    const foodInput = { ...input, scheme: foodScheme };
+    const moneyClaim = { ...explanation, whatYouGet: "You get Rs.1,000 a month." };
+    expect((await verify(moneyClaim, foodInput)).whatYouGet).toBe(foodScheme.benefit);
+  });
+
+  it("leaves prose carrying no rupee figure alone", async () => {
+    delete process.env.ANTHROPIC_API_KEY;
+    const wordy = { ...explanation, whatYouGet: "A small pension every month." };
+    expect((await verify(wordy, input)).whatYouGet).toBe("A small pension every month.");
+  });
+
+  it("does not read a rupee figure out of a word that merely ends in 'rs'", async () => {
+    // "years 60" must not be extracted as a Rs.60 claim and trigger a spurious fallback.
+    delete process.env.ANTHROPIC_API_KEY;
+    const aged = { ...explanation, whatYouGet: "₹1,000 a month once you are 60 years old." };
+    expect((await verify(aged, input)).whatYouGet).toBe("₹1,000 a month once you are 60 years old.");
+  });
+});
+
+describe("verify - against the real rule files", () => {
+  it("never falls back on a scheme's own stub prose", async () => {
+    // A check that rejects the rule file's own words would replace a translated card with
+    // English on every single result. Every registered scheme's stub output must survive
+    // both the document check and the benefit check untouched.
+    delete process.env.ANTHROPIC_API_KEY;
+    for (const s of SCHEMES) {
+      const stubInput = {
+        scheme: s,
+        determination: {
+          schemeId: s.id,
+          outcome: "qualifies" as const,
+          failed: [],
+          blocking: null,
+        },
+        langCode: "en-IN",
+      };
+      const stub = stubExplanation(stubInput);
+      const out = await verify(stub, stubInput);
+      expect(out, `${s.id} was altered by verify()`).toEqual(stub);
+    }
   });
 });

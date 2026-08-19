@@ -14,6 +14,7 @@ export async function verify(
   try {
     return {
       ...explanation,
+      whatYouGet: verifiedBenefit(explanation, input),
       documents: verifiedDocuments(explanation, input),
     };
   } catch {
@@ -60,4 +61,90 @@ function verifiedDocuments(explanation: Explanation, input: ExplainInput): strin
   }
 
   return explanation.documents;
+}
+
+/**
+ * The spec states it as an absolute: *"The interface never renders a benefit amount that is
+ * not present in a rule file."* Until now nothing enforced that — `verify()` inspected the
+ * document list and nothing else, so a hallucinated rupee figure in `whatYouGet` passed
+ * straight through to the person, guarded only by the system prompt, which is not a
+ * deterministic layer.
+ *
+ * Every rupee figure the model wrote must appear as a rupee figure in the rule file's own
+ * `benefit` string. Anything else, and the rule file's text is rendered verbatim instead.
+ *
+ * Two deliberate tolerances, because a false fallback costs a translated sentence and a
+ * passed-through invented amount costs a person a bus fare and a day's wage:
+ *
+ * - Digit grouping and script. `1,000`, `1000` and `१,०००` are the same amount, so figures
+ *   are compared after Indic digits are folded to ASCII and separators are dropped.
+ * - The currency marker may sit on either side of the number (`Rs.300`, `300 rupees`).
+ *
+ * Two known limits, both failing in the *lenient* direction and both stated so nobody
+ * assumes more coverage than exists:
+ *
+ * - A figure written with a non-Latin currency word and no `₹`/`Rs` marker (e.g. Tamil
+ *   "300 ரூபாய்") is not recognised as a rupee figure at all, so it is not checked. The
+ *   list of thirteen currency words is not encoded here because getting one of them subtly
+ *   wrong fails silently and open, which is indistinguishable from not having it.
+ * - Restating the same amount in another form (`Rs.5 lakh` → `₹5,00,000`) reads as a
+ *   mismatch and falls back. That is the cheap direction to be wrong in.
+ */
+function verifiedBenefit(explanation: Explanation, input: ExplainInput): string {
+  const benefit = input.scheme.benefit;
+  if (typeof explanation.whatYouGet !== "string") return benefit;
+
+  const allowed = new Set(rupeeFigures(benefit));
+  const claimed = rupeeFigures(explanation.whatYouGet);
+  if (claimed.some((figure) => !allowed.has(figure))) return benefit;
+
+  return explanation.whatYouGet;
+}
+
+/**
+ * First code point of each script's digit block in the thirteen-language roster; every
+ * block runs 0-9 contiguously from there.
+ */
+const DIGIT_BLOCK_STARTS = [
+  0x0660, // Arabic-Indic
+  0x06f0, // Extended Arabic-Indic (Urdu)
+  0x0966, // Devanagari (Hindi, Marathi)
+  0x09e6, // Bengali, Assamese
+  0x0a66, // Gurmukhi (Punjabi)
+  0x0ae6, // Gujarati
+  0x0b66, // Odia
+  0x0be6, // Tamil
+  0x0c66, // Telugu
+  0x0ce6, // Kannada
+  0x0d66, // Malayalam
+];
+
+function toAsciiDigits(text: string): string {
+  let out = "";
+  for (const character of text) {
+    const codePoint = character.codePointAt(0) ?? 0;
+    const start = DIGIT_BLOCK_STARTS.find((b) => codePoint >= b && codePoint <= b + 9);
+    out += start === undefined ? character : String(codePoint - start);
+  }
+  return out;
+}
+
+/**
+ * A number carrying a rupee marker on either side. The lookbehind is what stops `rs` being
+ * matched inside a word: without it any word ending in those two letters followed by a
+ * number — "years 60", "members 4" — hands back a figure that was never a rupee amount,
+ * and a spurious extraction here means a spurious fallback to English.
+ */
+const RUPEE_FIGURE =
+  /(?:₹|₨|(?<![\p{L}\p{N}])(?:rs\.?|inr))\s*(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?)\s*rupees?(?![\p{L}])/giu;
+
+function rupeeFigures(text: string): string[] {
+  const figures: string[] = [];
+  for (const match of toAsciiDigits(text).matchAll(RUPEE_FIGURE)) {
+    const raw = match[1] ?? match[2];
+    if (raw === undefined) continue;
+    const value = Number(raw.replace(/,/g, ""));
+    if (Number.isFinite(value)) figures.push(String(value));
+  }
+  return figures;
 }
