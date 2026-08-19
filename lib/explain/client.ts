@@ -40,7 +40,7 @@ Rules for your writing:
 - Keep every document from the input list. Do not add documents.
 - Write entirely in the requested language, including numbers of rupees.`;
 
-function stubNextStep(input: ExplainInput): string {
+export function stubNextStep(input: ExplainInput): string {
   const { scheme, determination } = input;
 
   if (determination.outcome === "qualifies") {
@@ -62,7 +62,7 @@ function stubNextStep(input: ExplainInput): string {
   return "This does not apply to you right now.";
 }
 
-function stubExplanation(input: ExplainInput): Explanation {
+export function stubExplanation(input: ExplainInput): Explanation {
   const { scheme } = input;
   return {
     headline: scheme.name,
