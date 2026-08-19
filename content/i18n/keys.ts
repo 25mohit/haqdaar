@@ -24,6 +24,8 @@ export const KEYS = [
   "results.empty.message", "results.empty.action",
   "language.unreviewed",
   "error.generic",
+  "theme.light", "theme.dark",
+  "nav.progress",
 ] as const;
 
 export type MessageKey = (typeof KEYS)[number];

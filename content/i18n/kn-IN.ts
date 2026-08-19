@@ -56,6 +56,9 @@ const messages: Record<MessageKey, string> = {
   "results.empty.action": "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",
   "language.unreviewed": "ಈ ಭಾಷೆಯನ್ನು ಕಂಪ್ಯೂಟರ್ ಮೂಲಕ ಅನುವಾದಿಸಲಾಗಿದೆ. ಈ ಭಾಷೆ ಮಾತನಾಡುವ ಯಾರೂ ಇದನ್ನು ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ, ಆದ್ದರಿಂದ ಕೆಲವು ಪದಗಳು ತಪ್ಪಾಗಿರಬಹುದು.",
   "error.generic": "ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "theme.light": "ಬೆಳಕು",
+  "theme.dark": "ಕತ್ತಲೆ",
+  "nav.progress": "ನೀವು ಎಷ್ಟು ದೂರ ಬಂದಿದ್ದೀರಿ",
 };
 
 export default messages;

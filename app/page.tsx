@@ -14,35 +14,35 @@ const PRE_LANGUAGE_CODES = [DEFAULT_LANGUAGE_CODE, "en-IN"];
 
 export default function LanguagePicker() {
   return (
-    <main className="mx-auto max-w-md p-6">
-      <div className="sheet">
-      <h1 className="mb-4 text-[2.5rem] font-extrabold leading-none tracking-tight">{APP_NAME}</h1>
+    <div className="mx-auto w-full max-w-2xl px-5 py-10">
+      <h1 className="text-[2.75rem] font-extrabold leading-[1.05] tracking-tight text-text sm:text-6xl">
+        {APP_NAME}
+      </h1>
 
       {PRE_LANGUAGE_CODES.map((code) => (
-        <p key={code} className="mb-2 text-xl text-ink-soft">
+        <p key={code} className="mt-3 max-w-prose text-xl leading-relaxed text-text-muted">
           {t(code, "app.tagline")}
         </p>
       ))}
 
-      <h2 id="picker-heading" className="mb-4 mt-8 text-2xl font-bold">
+      <h2 id="picker-heading" className="mb-5 mt-12 text-2xl font-bold text-text">
         {PRE_LANGUAGE_CODES.map((code) => t(code, "picker.heading")).join(" / ")}
       </h2>
 
-      <ul aria-labelledby="picker-heading" className="grid grid-cols-2 gap-3">
+      <ul aria-labelledby="picker-heading" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {LANGUAGES.map((lang) => (
           <li key={lang.code}>
             <Link
               href={`/${lang.code}/questions`}
               dir={lang.rtl ? "rtl" : "ltr"}
               lang={lang.code}
-              className="block min-h-16 rounded border border-rule bg-white px-4 py-5 text-center text-2xl transition-colors hover:border-stamp"
+              className="card card-interactive flex min-h-20 items-center justify-center px-4 py-5 text-center text-2xl font-medium text-text no-underline"
             >
               {lang.nativeLabel}
             </Link>
           </li>
         ))}
       </ul>
-      </div>
-    </main>
+    </div>
   );
 }

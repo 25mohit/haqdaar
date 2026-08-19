@@ -53,6 +53,9 @@ const messages: Record<MessageKey, string> = {
   "results.empty.action": "Start again",
   "language.unreviewed": "This language was translated by a computer. Nobody who speaks it has checked it yet, so some words may be wrong.",
   "error.generic": "Something went wrong. Please try again.",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
+  "nav.progress": "How far you have come",
 };
 
 export default messages;

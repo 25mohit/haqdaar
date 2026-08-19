@@ -16,23 +16,26 @@ type QuestionProps = {
   backLabel: string;
   onBack?: () => void;
   /**
-   * Present only for steps that need an explicit confirm tap (free-text/number entry, and
-   * the final step). Choice-style steps omit this — selecting an option is itself the one
-   * big action for that screen, and immediately advances.
+   * Present only for steps that need an explicit confirm tap (number entry, and the final
+   * step). Choice steps omit it — the tapped option is the one big action on that screen.
    */
   primary?: PrimaryAction;
-  /**
-   * Rendered under the primary action when set — today, the "this language has not been
-   * checked by a native speaker" label the spec requires on every unreviewed language.
-   * It sits last so it never pushes the question or the answer control off a small screen.
-   */
+  /** The "not checked by a native speaker" label, on every unreviewed language. */
   notice?: string;
+  /** 1-based position among the steps this person will actually see, and the total. */
+  step: number;
+  stepTotal: number;
+  progressLabel: string;
 };
 
 /**
- * The chrome shared by every questionnaire screen: one question, its example text, a slot
- * for the answer control, an optional back button that never clears state (the caller owns
- * all answer state, this component only renders it), and an optional primary confirm button.
+ * The chrome shared by every questionnaire screen. One question, its example, the answer
+ * control, and a progress bar — the bar is not decoration: a ten-screen form with no sense
+ * of an end is a form people abandon, and this audience has no prior model of how long an
+ * online form runs.
+ *
+ * `key` on the animated wrapper is set by the caller, so React remounts it per step and the
+ * fade-up actually replays. Reduced motion cancels it in `globals.css`.
  */
 export default function Question({
   dir,
@@ -43,36 +46,72 @@ export default function Question({
   onBack,
   primary,
   notice,
+  step,
+  stepTotal,
+  progressLabel,
 }: QuestionProps) {
+  const pct = Math.round((step / stepTotal) * 100);
+
   return (
-    <div dir={dir} className="mx-auto flex min-h-dvh max-w-md flex-col p-6">
-      <div className="sheet flex flex-1 flex-col">
+    <div dir={dir} className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-5 py-6">
+      <div className="mb-8">
+        <div
+          role="progressbar"
+          aria-label={progressLabel}
+          aria-valuenow={step}
+          aria-valuemin={1}
+          aria-valuemax={stepTotal}
+          className="h-2 w-full overflow-hidden rounded-full bg-neutral-soft"
+        >
+          <div
+            className="h-full rounded-full bg-accent transition-[width] duration-300 ease-out"
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+        <p className="mt-2 text-lg font-medium tabular-nums text-text-muted">
+          {step} / {stepTotal}
+        </p>
+      </div>
+
       {onBack && (
         <button
           type="button"
           onClick={onBack}
-          className="mb-8 min-h-12 self-start rounded border border-rule px-5 py-3 text-xl text-ink-soft transition-colors hover:border-stamp hover:text-stamp"
+          className="mb-6 inline-flex min-h-12 w-fit items-center gap-2 rounded-xl px-4 py-2 text-xl font-medium text-text-muted transition-colors hover:bg-neutral-soft hover:text-text"
         >
+          <span aria-hidden="true">&larr;</span>
           {backLabel}
         </button>
       )}
-      <h1 id="question-label" className="mb-3 text-3xl font-bold leading-tight tracking-tight">
-        {label}
-      </h1>
-      <p className="mb-8 text-xl text-ink-soft">{example}</p>
-      <div className="flex-1">{children}</div>
-      {primary && (
-        <button
-          type="button"
-          onClick={primary.onClick}
-          disabled={primary.disabled}
-          className="mt-8 min-h-14 rounded bg-stamp px-6 py-4 text-2xl font-bold text-paper transition-opacity disabled:opacity-35"
+
+      <div className="step-enter flex flex-1 flex-col">
+        <h1
+          id="question-label"
+          className="text-3xl font-bold leading-tight tracking-tight text-text sm:text-4xl"
         >
-          {primary.label}
-        </button>
-      )}
-      {notice && <p className="mt-8 border-t border-rule pt-4 text-xl text-ink-soft">{notice}</p>}
+          {label}
+        </h1>
+        <p className="mb-8 mt-3 text-xl leading-relaxed text-text-muted">{example}</p>
+
+        <div className="flex-1">{children}</div>
+
+        {primary && (
+          <button
+            type="button"
+            onClick={primary.onClick}
+            disabled={primary.disabled}
+            className="mt-8 min-h-14 w-full rounded-2xl bg-accent px-6 py-4 text-2xl font-semibold text-accent-text shadow-[var(--shadow-sm)] transition-all hover:bg-accent-hover hover:shadow-[var(--shadow-md)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+          >
+            {primary.label}
+          </button>
+        )}
       </div>
+
+      {notice && (
+        <p className="mt-10 border-t border-border pt-5 text-xl leading-relaxed text-text-muted">
+          {notice}
+        </p>
+      )}
     </div>
   );
 }

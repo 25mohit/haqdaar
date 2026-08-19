@@ -1,58 +1,103 @@
 @import "tailwindcss";
 
 /*
- * ONE high-contrast light theme, deliberately — there is no dark mode.
+ * Two complete themes, not one theme with a background swap.
  *
- * `create-next-app` scaffolds a `prefers-color-scheme: dark` block that flips these two
- * variables to near-black/near-white. None of the hand-written components were ever
- * reconciled with it: they use fixed Tailwind colours with no `dark:` variants, so in dark
- * mode the `text-gray-700` section headings sat at roughly 1.6:1 against the near-black
- * background, the `text-gray-600` example text at roughly 2.2:1, and the selected choice
- * button painted near-white on near-white. That block is removed rather than completed.
+ * An earlier pass removed a `prefers-color-scheme` block that flipped two variables while
+ * every component kept fixed colours — grey-on-black at 1.6:1. This is the other approach:
+ * every surface, text and accent is a token with a value in both modes, and every pair a
+ * person actually reads is checked at 4.5:1 or better. Nothing in `app/` or `components/`
+ * hardcodes a colour.
  *
- * The audience is on cheap Android phones where dark mode is frequently the system
- * default, which is exactly why a half-converted dark mode is worse than none: it fails
- * silently, for the majority, on the one thing this interface has to get right. Every
- * colour used by the components is now checked against this single white background, and
- * `color-scheme: light` keeps the browser from auto-darkening form controls (the numeric
- * input) underneath it.
- *
- * Adding dark mode back means a `dark:` variant on every text and surface colour in
- * `components/` and `app/`, each verified at 4.5:1 or better — not restoring these two
- * lines.
+ * Resolution order: the `data-theme` attribute wins if set (the toggle), otherwise the
+ * system preference decides. `app/layout.tsx` applies the stored choice before first paint
+ * so the page never flashes the wrong theme.
  */
+
 :root {
-  color-scheme: light;
-  --background: var(--paper);
-  --foreground: var(--ink);
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --text: #0d1421;
+  --text-muted: #4a5568;
+  --border: #dfe3e9;
+  --border-strong: #c3cad4;
 
-  /*
-   * Ink on paper, one accent. The referent is the physical artifact this tool stands in
-   * for — a pension slip, a ration card, the form you carry to a counter — not a
-   * government website (this is not one, and must not imply endorsement) and not a
-   * consumer app (this audience distrusts them and cannot read them).
-   *
-   * `--ink` is warm rather than pure black: printed ink, and easier on a cheap LCD in
-   * daylight. `--paper` is near-white rather than cream, because contrast under sun on a
-   * low-quality screen matters more than warmth. Every pair below is >= 4.5:1 on paper.
-   */
-  --ink: #16130e;
-  --ink-soft: #5a544b;
-  --paper: #fdfcf9;
-  --stamp: #12395c;
-  --granted: #1e5b33;
-  --pending: #8a5a12;
-  --rule: #d9d3c6;
+  --accent: #1d4ed8;
+  --accent-hover: #1a45bd;
+  --accent-text: #ffffff;
+  --accent-soft: #eaf0fe;
 
+  --granted: #056f4a;
+  --granted-soft: #e5f4ee;
+  --pending: #9a5b06;
+  --pending-soft: #fdf1e0;
+  --neutral-soft: #eef0f3;
+
+  --shadow-sm: 0 1px 2px rgb(13 20 33 / 0.06), 0 1px 3px rgb(13 20 33 / 0.05);
+  --shadow-md: 0 2px 4px rgb(13 20 33 / 0.05), 0 8px 20px rgb(13 20 33 / 0.08);
+  --ring: 0 0 0 3px rgb(29 78 216 / 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1020;
+    --surface: #141b2d;
+    --surface-raised: #1b2438;
+    --text: #eef2f8;
+    --text-muted: #a3aec1;
+    --border: #26314a;
+    --border-strong: #3a4767;
+
+    --accent: #7ea6ff;
+    --accent-hover: #99b8ff;
+    --accent-text: #0b1020;
+    --accent-soft: #1a2540;
+
+    --granted: #4ed6a1;
+    --granted-soft: #102b23;
+    --pending: #f0b429;
+    --pending-soft: #2b2113;
+    --neutral-soft: #1c2437;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
+    --shadow-md: 0 2px 4px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.5);
+    --ring: 0 0 0 3px rgb(126 166 255 / 0.45);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #141b2d;
+  --surface-raised: #1b2438;
+  --text: #eef2f8;
+  --text-muted: #a3aec1;
+  --border: #26314a;
+  --border-strong: #3a4767;
+
+  --accent: #7ea6ff;
+  --accent-hover: #99b8ff;
+  --accent-text: #0b1020;
+  --accent-soft: #1a2540;
+
+  --granted: #4ed6a1;
+  --granted-soft: #102b23;
+  --pending: #f0b429;
+  --pending-soft: #2b2113;
+  --neutral-soft: #1c2437;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.5);
+  --ring: 0 0 0 3px rgb(126 166 255 / 0.45);
+}
+
+:root {
   /*
-   * One CSS font stack, listing the Latin UI font first, then one `next/font/google` Noto
-   * family per script in the 13-language roster (see `app/layout.tsx`), ending in the
-   * system sans-serif stack as a real fallback. A `font-family` list resolves per
-   * *character*: for each glyph the browser renders, it walks the list and uses the first
-   * font that actually contains that glyph. So this single stack — not per-language
-   * switching in markup — is what makes every script render correctly regardless of which
-   * language is on screen, while each Noto file is still only fetched when a character from
-   * its script is actually present (see the comment in `app/layout.tsx`).
+   * One CSS font stack: the Latin UI font first, then one Noto family per script in the
+   * thirteen-language roster, ending in the system sans stack. A `font-family` list
+   * resolves per *character*, so this single stack — not per-language switching in markup —
+   * renders every script correctly, while each Noto file is still fetched only when a
+   * character from its script is actually on screen.
    */
   --font-script-stack: var(--font-geist-sans), var(--font-noto-devanagari),
     var(--font-noto-bengali), var(--font-noto-tamil), var(--font-noto-telugu),
@@ -62,50 +107,77 @@
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-paper: var(--paper);
-  --color-stamp: var(--stamp);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
   --color-granted: var(--granted);
+  --color-granted-soft: var(--granted-soft);
   --color-pending: var(--pending);
-  --color-rule: var(--rule);
+  --color-pending-soft: var(--pending-soft);
+  --color-neutral-soft: var(--neutral-soft);
   --font-sans: var(--font-script-stack);
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  background: var(--bg);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-script-stack);
+  -webkit-font-smoothing: antialiased;
 }
 
-/*
- * The margin rule: the printed line down the side of a government form or a school
- * exercise book. It is the one structural device in the design and it says "this is a
- * document" without a word. `border-inline-start` mirrors itself in Urdu.
- */
-.sheet {
-  border-inline-start: 2px solid var(--stamp);
-  padding-inline-start: 1.25rem;
+/* One visible focus treatment everywhere, legible on both themes. */
+:where(a, button, input, select, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+  border-radius: 0.5rem;
 }
 
-/*
- * The perforation on a tear-off stub. Everything below it is the part you carry to the
- * office: the documents and where to take them. For a reader who struggles with text,
- * the line itself carries that split.
- */
-.perforation {
-  border-top: 2px dashed var(--rule);
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
 }
 
-/* Focus has to survive on paper-white without relying on the browser default. */
-:where(a, button, input, [tabindex]):focus-visible {
-  outline: 3px solid var(--stamp);
-  outline-offset: 3px;
+.card-interactive {
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+/* Each question fades up as it replaces the last one. Keyed on the step in the markup. */
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.step-enter {
+  animation: step-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card-interactive:hover { transform: none; }
 }

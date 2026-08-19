@@ -37,7 +37,7 @@ export default function ResultsPage() {
   // Nothing has been read yet (first paint, effect not yet run). Render nothing rather
   // than flash the empty-state screen.
   if (pending === undefined) {
-    return <div dir={dir} className="min-h-dvh" />;
+    return <div dir={dir} className="min-h-[60vh]" />;
   }
 
   // A hard refresh, a direct visit, or a second read: there is nothing to show. This must
@@ -47,13 +47,13 @@ export default function ResultsPage() {
     return (
       <div
         dir={dir}
-        className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-6 p-6 text-center"
+        className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center gap-6 px-5 py-16 text-center"
       >
-        <p className="text-2xl leading-snug">{t(langCode, "results.empty.message")}</p>
+        <p className="max-w-prose text-2xl leading-snug text-text">{t(langCode, "results.empty.message")}</p>
         <button
           type="button"
           onClick={() => router.push(`/${langCode}/questions`)}
-          className="min-h-14 rounded bg-stamp px-6 py-4 text-2xl font-bold text-paper"
+          className="min-h-14 rounded-2xl bg-accent px-8 py-4 text-2xl font-semibold text-accent-text shadow-[var(--shadow-sm)] transition-all hover:bg-accent-hover hover:shadow-[var(--shadow-md)] active:scale-[0.99]"
         >
           {t(langCode, "results.empty.action")}
         </button>
@@ -62,17 +62,17 @@ export default function ResultsPage() {
   }
 
   return (
-    <div dir={dir} className="mx-auto max-w-md p-6">
-      <div className="sheet flex flex-col gap-12">
+    <div dir={dir} className="mx-auto w-full max-w-2xl px-5 py-8">
+      <div className="flex flex-col gap-12">
       {GROUPS.map((group) => {
         const items = pending.results.filter((r) => r.outcome === group.outcome);
         if (items.length === 0) return null;
         return (
           <section key={group.outcome}>
-            <h2 className="mb-5 text-[1.7rem] font-extrabold leading-tight tracking-tight">
+            <h2 className="mb-5 text-3xl font-extrabold leading-tight tracking-tight text-text">
               {t(langCode, group.headingKey)}
             </h2>
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-5">
               {items.map((item) => (
                 <SchemeCard key={item.schemeId} result={item} langCode={langCode} />
               ))}
@@ -80,11 +80,11 @@ export default function ResultsPage() {
           </section>
         );
       })}
-      <p className="border-t border-rule pt-5 text-xl leading-relaxed text-ink-soft">
+      <p className="rounded-2xl border border-border bg-surface p-5 text-xl leading-relaxed text-text-muted">
           {t(langCode, "results.disclaimer")}
         </p>
       {!language.nativeSpeakerReviewed && (
-        <p className="text-xl text-ink-soft">{t(langCode, "language.unreviewed")}</p>
+        <p className="text-xl leading-relaxed text-text-muted">{t(langCode, "language.unreviewed")}</p>
       )}
       </div>
     </div>

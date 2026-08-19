@@ -56,6 +56,9 @@ const messages: Record<MessageKey, string> = {
   "results.empty.action": "আবার শুরু করুন",
   "language.unreviewed": "এই ভাষাটি কম্পিউটার দিয়ে অনুবাদ করা হয়েছে। এই ভাষা জানেন এমন কেউ এখনও এটি দেখেননি, তাই কিছু শব্দ ভুল হতে পারে।",
   "error.generic": "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।",
+  "theme.light": "আলো",
+  "theme.dark": "অন্ধকার",
+  "nav.progress": "আপনি কতদূর এগিয়েছেন",
 };
 
 export default messages;
