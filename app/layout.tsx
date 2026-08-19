@@ -14,6 +14,7 @@ import {
 } from "next/font/google";
 import type { ReactNode } from "react";
 import { headers } from "next/headers";
+import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
 import { APP_NAME } from "@/lib/config";
 import { LANG_HEADER, getLanguage } from "@/lib/languages";
@@ -186,12 +187,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body className="flex min-h-full flex-col bg-bg text-text">
         <header className="sticky top-0 z-10 border-b border-border bg-bg/85 backdrop-blur">
           <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-4 px-5 py-3">
-            <a
+            <Link
               href="/"
               className="text-2xl font-bold tracking-tight text-text no-underline"
             >
               {APP_NAME}
-            </a>
+            </Link>
             <ThemeToggle langCode={langCode} />
           </div>
         </header>
