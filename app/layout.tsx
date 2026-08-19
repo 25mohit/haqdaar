@@ -12,7 +12,10 @@ import {
   Noto_Sans_Oriya,
   Noto_Sans_Arabic,
 } from "next/font/google";
+import type { ReactNode } from "react";
+import { headers } from "next/headers";
 import { APP_NAME } from "@/lib/config";
+import { LANG_HEADER, getLanguage } from "@/lib/languages";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -147,9 +150,24 @@ export const metadata: Metadata = {
   description: "Find out what government support you may be entitled to.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/**
+ * `children` is typed explicitly rather than via Next's generated `LayoutProps<"/">`: that
+ * type only exists once `.next/types` has been generated, so a contributor's first
+ * `tsc --noEmit` on a fresh checkout failed with "Cannot find name 'LayoutProps'".
+ *
+ * `lang` comes from the request header `middleware.ts` sets, because a root layout sits
+ * above every dynamic segment and so cannot read the `[lang]` param itself. `dir` stays on
+ * the inner wrappers, which already have it.
+ */
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const requestHeaders = await headers();
+  const langCode = requestHeaders.get(LANG_HEADER) ?? "en-IN";
+
   return (
-    <html lang="en" className={`${SCRIPT_FONT_VARIABLES} h-full antialiased`}>
+    <html
+      lang={getLanguage(langCode).code}
+      className={`${SCRIPT_FONT_VARIABLES} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
