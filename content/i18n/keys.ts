@@ -18,6 +18,7 @@ export const KEYS = [
   "results.nearMiss.heading",
   "results.notEligible.heading",
   "results.documents", "results.office", "results.rejections",
+  "results.nextStep", "results.rulesNotMet",
   "results.source", "results.checkedOn", "results.stateTopUp",
   "results.disclaimer",
   "results.empty.message", "results.empty.action",

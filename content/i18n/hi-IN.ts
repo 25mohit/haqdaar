@@ -44,6 +44,8 @@ const messages: Record<MessageKey, string> = {
   "results.documents": "साथ ले जाने वाले कागज़",
   "results.office": "कहाँ जाएं",
   "results.rejections": "लोगों को वापस क्यों भेजा जाता है",
+  "results.nextStep": "आगे क्या करें",
+  "results.rulesNotMet": "जो नियम आप पूरे नहीं करते",
   "results.source": "इसके लिए सरकारी पेज",
   "results.checkedOn": "जांच की तारीख",
   "results.stateTopUp": "आपके राज्य में इसमें और पैसा जुड़ सकता है। दफ्तर में पूछें।",

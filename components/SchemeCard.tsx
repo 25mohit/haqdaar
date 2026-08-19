@@ -14,9 +14,18 @@ type SchemeCardProps = {
  * `whyRejected` renders for every outcome that has it, not only `not_eligible` — for
  * near-miss schemes (PM-JAY on age, for instance) it is the only place carrying the
  * "go check for yourself" guidance a person actually needs.
+ *
+ * `nextStep` and the failed criteria are the spec's "The rule" row: a plain-language
+ * restatement of what produced this answer, and for a near miss the fact that disqualified
+ * them. Without them a near-miss card is visually identical to a qualifying one apart from
+ * the section heading it sits under, which is precisely the distinction this tool exists to
+ * make. The failed criteria are rule-file English (criterion `describe` is the source of
+ * truth for that text and is not routed through the model), so on a non-English card they
+ * appear untranslated — a known gap, and still better than the person not being told why.
  */
 export default function SchemeCard({ result, langCode }: SchemeCardProps) {
-  const { explanation, sources, stateTopUpPossible } = result;
+  const { explanation, sources, stateTopUpPossible, outcome } = result;
+  const failedCriteria = outcome === "qualifies" ? [] : (result.failedCriteria ?? []);
 
   return (
     <article className="rounded-2xl border p-6">
@@ -58,6 +67,30 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {failedCriteria.length > 0 && (
+        <section className="mb-4">
+          <h4 className="mb-2 text-xl font-semibold text-gray-700">
+            {t(langCode, "results.rulesNotMet")}
+          </h4>
+          <ul className="flex flex-col gap-2">
+            {failedCriteria.map((rule) => (
+              <li key={rule} className="text-xl">
+                {rule}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {explanation.nextStep && (
+        <section className="mb-4">
+          <h4 className="mb-2 text-xl font-semibold text-gray-700">
+            {t(langCode, "results.nextStep")}
+          </h4>
+          <p className="text-xl">{explanation.nextStep}</p>
         </section>
       )}
 

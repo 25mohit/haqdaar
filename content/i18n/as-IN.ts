@@ -44,6 +44,8 @@ const messages: Record<MessageKey, string> = {
   "results.documents": "লগত নিব লগীয়া কাগজ-পত্ৰ",
   "results.office": "ক'লৈ যাব লাগে",
   "results.rejections": "মানুহক কিয় ঘূৰাই পঠোৱা হয়",
+  "results.nextStep": "ইয়াৰ পিছত কি কৰিব",
+  "results.rulesNotMet": "আপুনি পূৰণ নকৰা নিয়মবোৰ",
   "results.source": "ইয়াৰ বাবে চৰকাৰী পৃষ্ঠা",
   "results.checkedOn": "পৰীক্ষা কৰা তাৰিখ",
   "results.stateTopUp": "আপোনাৰ ৰাজ্যই ইয়াত অধিক টকা যোগ দিব পাৰে। কাৰ্যালয়ত সুধিব।",

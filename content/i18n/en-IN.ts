@@ -41,6 +41,8 @@ const messages: Record<MessageKey, string> = {
   "results.documents": "Papers to carry",
   "results.office": "Where to go",
   "results.rejections": "Why people are sent back",
+  "results.nextStep": "What to do next",
+  "results.rulesNotMet": "Rules you do not meet",
   "results.source": "Government page for this",
   "results.checkedOn": "Checked on",
   "results.stateTopUp": "Your state may add more money to this. Ask at the office.",

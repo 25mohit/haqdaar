@@ -7,6 +7,16 @@ export type ExplainResultItem = {
   explanation: Explanation;
   sources: Source[];
   stateTopUpPossible: boolean;
+  /**
+   * The `describe` string of every criterion this person failed — the plain-language
+   * restatement of the rule the spec asks each card to carry, and for a near miss the
+   * fact(s) that disqualified them.
+   *
+   * Deliberately the whole set, not `Determination.blocking`: `blocking` is only
+   * `failedCriteria[0]`, so for a 58-year-old with no ration card it names the BPL list
+   * and says nothing about his being two years short.
+   */
+  failedCriteria: string[];
 };
 
 export type PendingResults = {

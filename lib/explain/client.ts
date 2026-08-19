@@ -44,7 +44,13 @@ export function stubNextStep(input: ExplainInput): string {
   const { scheme, determination } = input;
 
   if (determination.outcome === "qualifies") {
-    return `Take your papers to the ${scheme.office} and ask about ${scheme.name}.`;
+    // `office` is a full sentence in every rule file ("Apply through your Gram
+    // Panchayat…"), not the noun phrase an earlier template assumed — "Take your papers to
+    // the Apply through your Gram Panchayat… and ask about…" is what that produced. Read
+    // it as its own sentence and follow it with the instruction.
+    const office = scheme.office.trim();
+    const officeSentence = /[.!?]$/.test(office) ? office : `${office}.`;
+    return `${officeSentence} Take your papers there and ask about ${scheme.name}.`;
   }
 
   if (determination.outcome === "near_miss") {

@@ -29,6 +29,20 @@ const scheme: Scheme = {
   ],
 };
 
+/** Every field name in the Answers model. None of these may appear in the model payload. */
+const ANSWER_FIELD_NAMES = [
+  "ageYears",
+  "monthlyHouseholdIncomeInr",
+  "landOwnedAcres",
+  "householdSize",
+  "rationCard",
+  "maritalStatus",
+  "hasDisability",
+  "disabilityPercent",
+  "alreadyReceivesGovernmentPension",
+  "stateCode",
+];
+
 describe("explain", () => {
   beforeEach(() => {
     delete process.env.ANTHROPIC_API_KEY;
@@ -56,6 +70,58 @@ describe("explain", () => {
       langCode: "hi-IN",
     });
     expect(out.documents.length).toBe(2);
+  });
+
+  it("stub next step for qualifies composes with a sentence-form office, not a noun phrase", async () => {
+    // Every rule file writes `office` as a full sentence ("Apply through your Gram
+    // Panchayat..."), so a template of the form "Take your papers to the ${office}" reads
+    // as "Take your papers to the Apply through your Gram Panchayat...".
+    const sentenceOffice = {
+      ...scheme,
+      office: "Apply through your Gram Panchayat (rural) or Municipality (urban).",
+    };
+    const out = await explain({
+      scheme: sentenceOffice,
+      determination: { schemeId: "fixture", outcome: "qualifies", failed: [], blocking: null },
+      langCode: "en-IN",
+    });
+    expect(out.nextStep).toBe(
+      "Apply through your Gram Panchayat (rural) or Municipality (urban). " +
+        "Take your papers there and ask about Fixture Pension.",
+    );
+    expect(out.nextStep).not.toMatch(/to the Apply/);
+  });
+
+  it("stub next step for qualifies still reads as a sentence when office has no full stop", async () => {
+    const out = await explain({
+      scheme,
+      determination: { schemeId: "fixture", outcome: "qualifies", failed: [], blocking: null },
+      langCode: "en-IN",
+    });
+    expect(out.nextStep).toBe(
+      "Block Development Office. Take your papers there and ask about Fixture Pension.",
+    );
+  });
+
+  it("sends no raw answer field to the model", async () => {
+    // The branch's most important privacy invariant: only derived facts (the outcome and
+    // the criteria's own plain-language descriptions) leave the process, never the
+    // person's answers or the field names they were collected under.
+    mockParse.mockReset();
+    process.env.ANTHROPIC_API_KEY = "sk-ant-test-dummy-key";
+    mockParse.mockResolvedValueOnce({ parsed_output: null });
+
+    await explain({
+      scheme,
+      determination: { schemeId: "fixture", outcome: "qualifies", failed: [], blocking: null },
+      langCode: "en-IN",
+    });
+
+    const sent = JSON.stringify(mockParse.mock.calls[0][0]);
+    for (const field of ANSWER_FIELD_NAMES) {
+      expect(sent.includes(field), `payload leaked the field name ${field}`).toBe(false);
+    }
+    delete process.env.ANTHROPIC_API_KEY;
   });
 
   it("stub next step for near_miss uses the blocking criterion's own description", async () => {

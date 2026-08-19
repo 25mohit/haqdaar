@@ -47,6 +47,14 @@ export async function POST(request: Request) {
         explanation,
         sources: scheme.sources,
         stateTopUpPossible: scheme.stateTopUpPossible,
+        // Every failed criterion's own words, not just `determination.blocking` (which is
+        // only the first of them). This is what lets the card tell a near-miss person the
+        // whole reason they are a near miss instead of one arbitrary part of it. These are
+        // rule-file English, the source of truth for criterion text; they are not routed
+        // through the model, so they are not translated.
+        failedCriteria: scheme.criteria
+          .filter((c) => determination.failed.includes(c.id))
+          .map((c) => c.describe),
       };
     }),
   );

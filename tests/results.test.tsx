@@ -29,6 +29,7 @@ const result = {
   },
   sources: [{ url: "https://example.gov.in/f", checkedOn: "2026-08-19" }],
   stateTopUpPossible: true,
+  failedCriteria: [],
 };
 
 const nearMissResult = {
@@ -44,6 +45,10 @@ const nearMissResult = {
   },
   sources: [{ url: "https://example.gov.in/pmjay", checkedOn: "2026-08-19" }],
   stateTopUpPossible: false,
+  failedCriteria: [
+    "You are 70 years old or above",
+    "Your household is on the BPL (Below Poverty Line) list",
+  ],
 };
 
 describe("SchemeCard", () => {
@@ -77,6 +82,29 @@ describe("SchemeCard", () => {
     expect(
       screen.getByText(/Check your name in the 2011 deprivation census list/),
     ).toBeDefined();
+  });
+
+  it("renders the next step, which is the plain restatement of what to actually do", () => {
+    render(<SchemeCard result={result} langCode="en-IN" />);
+    expect(screen.getByText("What to do next")).toBeDefined();
+    expect(screen.getByText("Take your papers to the office.")).toBeDefined();
+  });
+
+  it("renders EVERY failed criterion on a near miss, not just the blocking one", () => {
+    // `Determination.blocking` is only failedCriteria[0]: for a 58-year-old with no ration
+    // card it names the BPL list and silently omits that he is two years short. The card
+    // must show the whole set, or the near-miss reason is a half-truth.
+    render(<SchemeCard result={nearMissResult} langCode="en-IN" />);
+    expect(screen.getByText("Rules you do not meet")).toBeDefined();
+    expect(screen.getByText("You are 70 years old or above")).toBeDefined();
+    expect(
+      screen.getByText("Your household is on the BPL (Below Poverty Line) list"),
+    ).toBeDefined();
+  });
+
+  it("does not tell a qualifying person about rules they do not meet", () => {
+    render(<SchemeCard result={result} langCode="en-IN" />);
+    expect(screen.queryByText("Rules you do not meet")).toBeNull();
   });
 });
 

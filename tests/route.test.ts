@@ -115,6 +115,32 @@ describe("POST /api/explain", () => {
     expect(others).toHaveLength(SCHEMES.length - 1);
   });
 
+  it("carries every failed criterion's own words through to the client, not just the first", async () => {
+    // `Determination.blocking` is only failedCriteria[0], so the route must send the whole
+    // set: a person failing two rules must be told about both, not one arbitrary one.
+    const res = await POST(request({ answers, langCode: "en-IN" }));
+    const { results } = await res.json();
+
+    const parsed = AnswersSchema.parse(answers);
+    const determinations = evaluate(parsed, SCHEMES);
+
+    for (const r of results) {
+      const scheme = SCHEMES.find((s) => s.id === r.schemeId)!;
+      const determination = determinations.find((d) => d.schemeId === r.schemeId)!;
+      const expected = scheme.criteria
+        .filter((c) => determination.failed.includes(c.id))
+        .map((c) => c.describe);
+      expect(r.failedCriteria, `${r.schemeId} failed criteria`).toEqual(expected);
+    }
+
+    // the 67-year-old widow in `answers` fails PM-KISAN on land AND is not close on it,
+    // so at least one scheme must actually carry a non-empty list — otherwise this test
+    // would pass vacuously on six empty arrays.
+    expect(results.some((r: { failedCriteria: string[] }) => r.failedCriteria.length > 0)).toBe(
+      true,
+    );
+  });
+
   it("never echoes the request body back to the client on success", async () => {
     const res = await POST(request({ answers, langCode: "en-IN" }));
     const body = await res.json();

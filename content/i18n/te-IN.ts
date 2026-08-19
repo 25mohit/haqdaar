@@ -44,6 +44,8 @@ const messages: Record<MessageKey, string> = {
   "results.documents": "వెంట తీసుకెళ్లాల్సిన కాగితాలు",
   "results.office": "ఎక్కడికి వెళ్లాలి",
   "results.rejections": "ప్రజలను ఎందుకు వెనక్కి పంపుతారు",
+  "results.nextStep": "తర్వాత ఏమి చేయాలి",
+  "results.rulesNotMet": "మీరు నెరవేర్చని నియమాలు",
   "results.source": "దీని కోసం ప్రభుత్వ పేజీ",
   "results.checkedOn": "పరిశీలించిన తేదీ",
   "results.stateTopUp": "మీ రాష్ట్రం దీనికి మరింత డబ్బు జోడించవచ్చు. కార్యాలయంలో అడగండి.",
