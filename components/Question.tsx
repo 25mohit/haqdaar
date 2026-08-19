@@ -46,31 +46,33 @@ export default function Question({
 }: QuestionProps) {
   return (
     <div dir={dir} className="mx-auto flex min-h-dvh max-w-md flex-col p-6">
+      <div className="sheet flex flex-1 flex-col">
       {onBack && (
         <button
           type="button"
           onClick={onBack}
-          className="mb-6 min-h-12 self-start rounded-lg border px-5 py-3 text-xl"
+          className="mb-8 min-h-12 self-start rounded border border-rule px-5 py-3 text-xl text-ink-soft transition-colors hover:border-stamp hover:text-stamp"
         >
           {backLabel}
         </button>
       )}
-      <h1 id="question-label" className="mb-3 text-2xl font-bold leading-snug">
+      <h1 id="question-label" className="mb-3 text-3xl font-bold leading-tight tracking-tight">
         {label}
       </h1>
-      <p className="mb-6 text-xl text-gray-600">{example}</p>
+      <p className="mb-8 text-xl text-ink-soft">{example}</p>
       <div className="flex-1">{children}</div>
       {primary && (
         <button
           type="button"
           onClick={primary.onClick}
           disabled={primary.disabled}
-          className="mt-6 min-h-12 rounded-xl bg-blue-600 px-6 py-4 text-2xl font-semibold text-white disabled:opacity-40"
+          className="mt-8 min-h-14 rounded bg-stamp px-6 py-4 text-2xl font-bold text-paper transition-opacity disabled:opacity-35"
         >
           {primary.label}
         </button>
       )}
-      {notice && <p className="mt-6 text-lg text-gray-700">{notice}</p>}
+      {notice && <p className="mt-8 border-t border-rule pt-4 text-xl text-ink-soft">{notice}</p>}
+      </div>
     </div>
   );
 }

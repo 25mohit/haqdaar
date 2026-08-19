@@ -57,7 +57,7 @@ function prevVisibleIndex(from: number, answers: PartialAnswers): number | null 
 }
 
 const CHOICE_BUTTON_CLASS =
-  "min-h-12 w-full rounded-xl border p-4 text-start text-xl transition-colors data-[selected=true]:border-blue-600 data-[selected=true]:bg-blue-50";
+  "min-h-14 w-full rounded border-2 border-rule bg-white p-4 text-start text-xl transition-colors hover:border-ink-soft data-[selected=true]:border-stamp data-[selected=true]:bg-stamp data-[selected=true]:text-paper data-[selected=true]:font-semibold";
 
 /** A radio-style group of large tap targets. Selecting an option advances immediately —
  * for a one-question-per-screen flow, the tapped option is the one big action for that
@@ -106,7 +106,7 @@ function NumberField({
       dir={dir}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="min-h-12 w-full rounded-xl border p-4 text-xl"
+      className="min-h-16 w-full rounded border-2 border-rule bg-white p-4 text-3xl font-semibold tabular-nums focus:border-stamp"
       aria-labelledby="question-label"
     />
   );

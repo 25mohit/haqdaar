@@ -15,15 +15,16 @@ const PRE_LANGUAGE_CODES = [DEFAULT_LANGUAGE_CODE, "en-IN"];
 export default function LanguagePicker() {
   return (
     <main className="mx-auto max-w-md p-6">
-      <h1 className="mb-3 text-3xl font-bold">{APP_NAME}</h1>
+      <div className="sheet">
+      <h1 className="mb-4 text-[2.5rem] font-extrabold leading-none tracking-tight">{APP_NAME}</h1>
 
       {PRE_LANGUAGE_CODES.map((code) => (
-        <p key={code} className="mb-2 text-xl">
+        <p key={code} className="mb-2 text-xl text-ink-soft">
           {t(code, "app.tagline")}
         </p>
       ))}
 
-      <h2 id="picker-heading" className="mb-4 mt-6 text-2xl font-semibold">
+      <h2 id="picker-heading" className="mb-4 mt-8 text-2xl font-bold">
         {PRE_LANGUAGE_CODES.map((code) => t(code, "picker.heading")).join(" / ")}
       </h2>
 
@@ -34,13 +35,14 @@ export default function LanguagePicker() {
               href={`/${lang.code}/questions`}
               dir={lang.rtl ? "rtl" : "ltr"}
               lang={lang.code}
-              className="block rounded-xl border p-5 text-center text-2xl"
+              className="block min-h-16 rounded border border-rule bg-white px-4 py-5 text-center text-2xl transition-colors hover:border-stamp"
             >
               {lang.nativeLabel}
             </Link>
           </li>
         ))}
       </ul>
+      </div>
     </main>
   );
 }

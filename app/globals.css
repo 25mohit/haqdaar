@@ -23,8 +23,26 @@
  */
 :root {
   color-scheme: light;
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: var(--paper);
+  --foreground: var(--ink);
+
+  /*
+   * Ink on paper, one accent. The referent is the physical artifact this tool stands in
+   * for — a pension slip, a ration card, the form you carry to a counter — not a
+   * government website (this is not one, and must not imply endorsement) and not a
+   * consumer app (this audience distrusts them and cannot read them).
+   *
+   * `--ink` is warm rather than pure black: printed ink, and easier on a cheap LCD in
+   * daylight. `--paper` is near-white rather than cream, because contrast under sun on a
+   * low-quality screen matters more than warmth. Every pair below is >= 4.5:1 on paper.
+   */
+  --ink: #16130e;
+  --ink-soft: #5a544b;
+  --paper: #fdfcf9;
+  --stamp: #12395c;
+  --granted: #1e5b33;
+  --pending: #8a5a12;
+  --rule: #d9d3c6;
 
   /*
    * One CSS font stack, listing the Latin UI font first, then one `next/font/google` Noto
@@ -46,6 +64,13 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-stamp: var(--stamp);
+  --color-granted: var(--granted);
+  --color-pending: var(--pending);
+  --color-rule: var(--rule);
   --font-sans: var(--font-script-stack);
   --font-mono: var(--font-geist-mono);
 }
@@ -54,4 +79,33 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-script-stack);
+}
+
+/*
+ * The margin rule: the printed line down the side of a government form or a school
+ * exercise book. It is the one structural device in the design and it says "this is a
+ * document" without a word. `border-inline-start` mirrors itself in Urdu.
+ */
+.sheet {
+  border-inline-start: 2px solid var(--stamp);
+  padding-inline-start: 1.25rem;
+}
+
+/*
+ * The perforation on a tear-off stub. Everything below it is the part you carry to the
+ * office: the documents and where to take them. For a reader who struggles with text,
+ * the line itself carries that split.
+ */
+.perforation {
+  border-top: 2px dashed var(--rule);
+}
+
+/* Focus has to survive on paper-white without relying on the browser default. */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

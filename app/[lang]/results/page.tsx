@@ -49,11 +49,11 @@ export default function ResultsPage() {
         dir={dir}
         className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-6 p-6 text-center"
       >
-        <p className="text-xl">{t(langCode, "results.empty.message")}</p>
+        <p className="text-2xl leading-snug">{t(langCode, "results.empty.message")}</p>
         <button
           type="button"
           onClick={() => router.push(`/${langCode}/questions`)}
-          className="min-h-12 rounded-xl bg-blue-600 px-6 py-4 text-2xl font-semibold text-white"
+          className="min-h-14 rounded bg-stamp px-6 py-4 text-2xl font-bold text-paper"
         >
           {t(langCode, "results.empty.action")}
         </button>
@@ -62,13 +62,14 @@ export default function ResultsPage() {
   }
 
   return (
-    <div dir={dir} className="mx-auto flex max-w-md flex-col gap-10 p-6">
+    <div dir={dir} className="mx-auto max-w-md p-6">
+      <div className="sheet flex flex-col gap-12">
       {GROUPS.map((group) => {
         const items = pending.results.filter((r) => r.outcome === group.outcome);
         if (items.length === 0) return null;
         return (
           <section key={group.outcome}>
-            <h2 className="mb-4 text-2xl font-bold leading-snug">
+            <h2 className="mb-5 text-[1.7rem] font-extrabold leading-tight tracking-tight">
               {t(langCode, group.headingKey)}
             </h2>
             <div className="flex flex-col gap-6">
@@ -79,10 +80,13 @@ export default function ResultsPage() {
           </section>
         );
       })}
-      <p className="text-xl text-gray-700">{t(langCode, "results.disclaimer")}</p>
+      <p className="border-t border-rule pt-5 text-xl leading-relaxed text-ink-soft">
+          {t(langCode, "results.disclaimer")}
+        </p>
       {!language.nativeSpeakerReviewed && (
-        <p className="text-lg text-gray-700">{t(langCode, "language.unreviewed")}</p>
+        <p className="text-xl text-ink-soft">{t(langCode, "language.unreviewed")}</p>
       )}
+      </div>
     </div>
   );
 }
