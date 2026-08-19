@@ -1,0 +1,167 @@
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import SchemeCard from "@/components/SchemeCard";
+
+const push = vi.fn();
+const { langRef } = vi.hoisted(() => ({ langRef: { current: "en-IN" } }));
+vi.mock("next/navigation", () => ({
+  useParams: () => ({ lang: langRef.current }),
+  useRouter: () => ({ push }),
+}));
+
+afterEach(() => {
+  cleanup();
+  push.mockClear();
+  langRef.current = "en-IN";
+});
+
+import ResultsPage from "@/app/[lang]/results/page";
+import { setPendingResults, takePendingResults } from "@/lib/resultsStore";
+
+const result = {
+  schemeId: "fixture",
+  outcome: "qualifies" as const,
+  explanation: {
+    headline: "Fixture Pension",
+    whatYouGet: "₹1,000 a month",
+    documents: ["Aadhaar card", "Bank passbook"],
+    whereToGo: "Block Development Office",
+    whyRejected: ["Name mismatch"],
+    nextStep: "Take your papers to the office.",
+  },
+  sources: [{ url: "https://example.gov.in/f", checkedOn: "2026-08-19" }],
+  stateTopUpPossible: true,
+  failedCriteria: [],
+};
+
+const nearMissResult = {
+  schemeId: "pmjay-fixture",
+  outcome: "near_miss" as const,
+  explanation: {
+    headline: "Fixture Health Cover",
+    whatYouGet: "₹5,00,000 a year",
+    documents: ["Aadhaar card"],
+    whereToGo: "Common Service Centre",
+    whyRejected: ["Check your name in the 2011 deprivation census list at the CSC."],
+    nextStep: "Ask the CSC to look up your name.",
+  },
+  sources: [{ url: "https://example.gov.in/pmjay", checkedOn: "2026-08-19" }],
+  stateTopUpPossible: false,
+  failedCriteria: [
+    "You are 70 years old or above",
+    "Your household is on the BPL (Below Poverty Line) list",
+  ],
+};
+
+describe("SchemeCard", () => {
+  it("shows the benefit, every document, and where to go", () => {
+    render(<SchemeCard result={result} langCode="en-IN" />);
+    expect(screen.getByText(/₹1,000/)).toBeDefined();
+    expect(screen.getByText("Aadhaar card")).toBeDefined();
+    expect(screen.getByText("Bank passbook")).toBeDefined();
+    expect(screen.getByText(/Block Development Office/)).toBeDefined();
+  });
+
+  it("always shows the source link and its check date", () => {
+    render(<SchemeCard result={result} langCode="en-IN" />);
+    const link = screen.getByRole("link", { name: /government page/i });
+    expect(link.getAttribute("href")).toBe("https://example.gov.in/f");
+    expect(screen.getByText(/2026-08-19/)).toBeDefined();
+  });
+
+  it("says a state top-up may exist without naming an amount", () => {
+    render(<SchemeCard result={result} langCode="en-IN" />);
+    const note = screen.getByText(/state may add more money/i);
+    expect(note.textContent).not.toMatch(/₹\s?\d/);
+  });
+
+  it("renders whyRejected for a near-miss result, not only for not_eligible", () => {
+    // This is the requirement the whole task exists for: PM-JAY qualifies people 70+ on
+    // age alone, and everyone under 70 is a near_miss whose only guidance to "go check
+    // your own name" lives in whyRejected. If the card gates whyRejected on outcome, this
+    // guidance silently disappears for the exact people who need it.
+    render(<SchemeCard result={nearMissResult} langCode="en-IN" />);
+    expect(
+      screen.getByText(/Check your name in the 2011 deprivation census list/),
+    ).toBeDefined();
+  });
+
+  it("renders the next step, which is the plain restatement of what to actually do", () => {
+    render(<SchemeCard result={result} langCode="en-IN" />);
+    expect(screen.getByText("What to do next")).toBeDefined();
+    expect(screen.getByText("Take your papers to the office.")).toBeDefined();
+  });
+
+  it("renders EVERY failed criterion on a near miss, not just the blocking one", () => {
+    // `Determination.blocking` is only failedCriteria[0]: for a 58-year-old with no ration
+    // card it names the BPL list and silently omits that he is two years short. The card
+    // must show the whole set, or the near-miss reason is a half-truth.
+    render(<SchemeCard result={nearMissResult} langCode="en-IN" />);
+    expect(screen.getByText("Rules you do not meet")).toBeDefined();
+    expect(screen.getByText("You are 70 years old or above")).toBeDefined();
+    expect(
+      screen.getByText("Your household is on the BPL (Below Poverty Line) list"),
+    ).toBeDefined();
+  });
+
+  it("does not print the same sentence twice when nextStep only repeats the rule", () => {
+    // The offline stub builds nextStep out of the failed criteria themselves, so without
+    // this the card shows one sentence under two different headings.
+    const echoed = {
+      ...nearMissResult,
+      explanation: { ...nearMissResult.explanation, nextStep: "You are 70 years old or above" },
+    };
+    render(<SchemeCard result={echoed} langCode="en-IN" />);
+    expect(screen.queryByText("What to do next")).toBeNull();
+    expect(screen.getAllByText("You are 70 years old or above")).toHaveLength(1);
+  });
+
+  it("does not tell a qualifying person about rules they do not meet", () => {
+    render(<SchemeCard result={result} langCode="en-IN" />);
+    expect(screen.queryByText("Rules you do not meet")).toBeNull();
+  });
+});
+
+describe("ResultsPage empty state", () => {
+  it("sends the person back to answer again instead of showing an empty results page", async () => {
+    // Drain any leftover pending value so this test is independent of what earlier tests
+    // in this file may have left behind, then render as a direct/refreshed visit would.
+    takePendingResults();
+    render(<ResultsPage />);
+
+    await waitFor(() =>
+      expect(screen.getByText(/could not find your answers/i)).toBeDefined(),
+    );
+    // Must not render an empty "you qualify for nothing" results page.
+    expect(screen.queryByText("You appear to meet the rules for these")).toBeNull();
+    expect(screen.queryByText("These do not apply to you now")).toBeNull();
+  });
+});
+
+describe("ResultsPage with pending results", () => {
+  it("groups a near-miss scheme under its heading and still shows whyRejected", async () => {
+    setPendingResults({ results: [nearMissResult], langCode: "en-IN" });
+    render(<ResultsPage />);
+
+    await waitFor(() => expect(screen.getByText("You are close to these")).toBeDefined());
+    expect(
+      screen.getByText(/Check your name in the 2011 deprivation census list/),
+    ).toBeDefined();
+  });
+});
+
+describe("ResultsPage unreviewed-language label", () => {
+  it("labels an unreviewed language on the results screen too, not only the questionnaire", async () => {
+    langRef.current = "ta-IN";
+    setPendingResults({ results: [result], langCode: "ta-IN" });
+    render(<ResultsPage />);
+    await waitFor(() => expect(screen.getByText(/கணினியால் மொழிபெயர்/)).toBeDefined());
+  });
+
+  it("shows no such label in English", async () => {
+    setPendingResults({ results: [result], langCode: "en-IN" });
+    render(<ResultsPage />);
+    await waitFor(() => expect(screen.getByText("Fixture Pension")).toBeDefined());
+    expect(screen.queryByText(/translated by a computer/i)).toBeNull();
+  });
+});

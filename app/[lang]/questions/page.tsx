@@ -1,0 +1,347 @@
+"use client";
+
+import { useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import Question from "@/components/Question";
+import { t, type MessageKey } from "@/content/i18n";
+import { getLanguage } from "@/lib/languages";
+import { AnswersSchema, type Answers } from "@/lib/answers";
+import { INDIAN_STATES } from "@/lib/states";
+import { setPendingResults } from "@/lib/resultsStore";
+
+type PartialAnswers = Partial<Answers>;
+
+/**
+ * One entry per `Answers` field, in the order the person answers them. `disabilityPercent`
+ * is skipped by `isStepVisible` unless `hasDisability` is true, so ten fields still produce
+ * exactly ten possible screens.
+ */
+const STEP_IDS = [
+  "ageYears",
+  "monthlyHouseholdIncomeInr",
+  "landOwnedAcres",
+  "householdSize",
+  "rationCard",
+  "maritalStatus",
+  "hasDisability",
+  "disabilityPercent",
+  "alreadyReceivesGovernmentPension",
+  "stateCode",
+] as const;
+
+type StepId = (typeof STEP_IDS)[number];
+
+// The task brief warns that `.refine()` turns AnswersSchema into a ZodEffects needing
+// `.innerType()` to reach `.shape`. Verified against the installed zod (4.4.3): `.refine()`
+// on a ZodObject returns a ZodObject here, and `.shape` is available directly — no
+// `.innerType()` call exists on this version's type, so using it would not compile.
+const FIELD_SHAPE = AnswersSchema.shape;
+
+function isStepVisible(id: StepId, answers: PartialAnswers): boolean {
+  if (id === "disabilityPercent") return answers.hasDisability === true;
+  return true;
+}
+
+function nextVisibleIndex(from: number, answers: PartialAnswers): number | null {
+  for (let i = from + 1; i < STEP_IDS.length; i++) {
+    if (isStepVisible(STEP_IDS[i], answers)) return i;
+  }
+  return null;
+}
+
+function prevVisibleIndex(from: number, answers: PartialAnswers): number | null {
+  for (let i = from - 1; i >= 0; i--) {
+    if (isStepVisible(STEP_IDS[i], answers)) return i;
+  }
+  return null;
+}
+
+const CHOICE_BUTTON_CLASS =
+  "min-h-12 w-full rounded-xl border p-4 text-start text-xl transition-colors data-[selected=true]:border-blue-600 data-[selected=true]:bg-blue-50";
+
+/** A radio-style group of large tap targets. Selecting an option advances immediately —
+ * for a one-question-per-screen flow, the tapped option is the one big action for that
+ * screen, so no separate "Next" button is shown alongside it. */
+function ChoiceButtons({
+  options,
+  selected,
+  onSelect,
+}: {
+  options: { value: string; label: string }[];
+  selected: string | undefined;
+  onSelect: (value: string) => void;
+}) {
+  return (
+    <div className="flex flex-col gap-3">
+      {options.map((opt) => (
+        <button
+          key={opt.value}
+          type="button"
+          data-selected={opt.value === selected}
+          onClick={() => onSelect(opt.value)}
+          className={CHOICE_BUTTON_CLASS}
+        >
+          {opt.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** A large numeric field with an explicit confirm button — free typing has no natural
+ * "done" signal, unlike a tap on a choice button, so this step needs one. */
+function NumberField({
+  value,
+  onChange,
+  dir,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  dir: "ltr" | "rtl";
+}) {
+  return (
+    <input
+      type="number"
+      inputMode="decimal"
+      dir={dir}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="min-h-12 w-full rounded-xl border p-4 text-xl"
+      aria-labelledby="question-label"
+    />
+  );
+}
+
+export default function Questionnaire() {
+  const params = useParams<{ lang: string }>();
+  const router = useRouter();
+  const language = getLanguage(params?.lang ?? null);
+  const langCode = language.code;
+  const dir: "ltr" | "rtl" = language.rtl ? "rtl" : "ltr";
+
+  const [stepIndex, setStepIndex] = useState(0);
+  const [answers, setAnswers] = useState<PartialAnswers>({});
+  /**
+   * The text currently typed into a numeric step, or `null` for "nothing typed on this
+   * step yet". The null is load-bearing: with a plain `""` and a falsy check, backspacing
+   * the field to empty was indistinguishable from not having touched it, so the previously
+   * committed answer sprang back into the box under the person's cursor.
+   */
+  const [numberDraft, setNumberDraft] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitFailed, setSubmitFailed] = useState(false);
+
+  const stepId = STEP_IDS[stepIndex];
+  const backLabel = t(langCode, "nav.back");
+  // The spec requires unreviewed languages to be labelled as such. Twelve of the thirteen
+  // i18n files are machine-translated and say so in a source comment, which nobody using
+  // the app can see; this is the same fact, on the screen.
+  const notice = language.nativeSpeakerReviewed
+    ? undefined
+    : t(langCode, "language.unreviewed");
+  const onBack =
+    stepIndex === 0
+      ? undefined
+      : () => {
+          const prev = prevVisibleIndex(stepIndex, answers);
+          if (prev !== null) {
+            setStepIndex(prev);
+            setNumberDraft(null);
+          }
+        };
+
+  async function submit(finalAnswers: PartialAnswers) {
+    const parsed = AnswersSchema.safeParse(finalAnswers);
+    if (!parsed.success) {
+      setSubmitFailed(true);
+      return;
+    }
+    setSubmitting(true);
+    setSubmitFailed(false);
+    try {
+      const res = await fetch("/api/explain", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ answers: parsed.data, langCode }),
+      });
+      if (!res.ok) throw new Error("request failed");
+      const body = await res.json();
+      setPendingResults({ results: body.results, langCode });
+      router.push(`/${langCode}/results`);
+    } catch {
+      setSubmitting(false);
+      setSubmitFailed(true);
+    }
+  }
+
+  function commitAndAdvance(patch: PartialAnswers) {
+    const updated = { ...answers, ...patch };
+    setAnswers(updated);
+    setNumberDraft(null);
+    const next = nextVisibleIndex(stepIndex, updated);
+    if (next !== null) {
+      setStepIndex(next);
+    } else {
+      void submit(updated);
+    }
+  }
+
+  function numberStep(
+    field: "ageYears" | "monthlyHouseholdIncomeInr" | "landOwnedAcres" | "householdSize" | "disabilityPercent",
+    labelKey: MessageKey,
+    exampleKey: MessageKey,
+  ) {
+    const isInt = field === "ageYears" || field === "householdSize";
+    const draft = numberDraft ?? String(answers[field] ?? "");
+    const parsedValue = draft.trim() === "" ? NaN : Number(draft);
+    const valid =
+      draft.trim() !== "" &&
+      Number.isFinite(parsedValue) &&
+      (!isInt || Number.isInteger(parsedValue)) &&
+      FIELD_SHAPE[field].safeParse(parsedValue).success;
+    const isLastVisibleStep = nextVisibleIndex(stepIndex, answers) === null;
+
+    return (
+      <Question
+        dir={dir}
+        label={t(langCode, labelKey)}
+        example={t(langCode, exampleKey)}
+        backLabel={backLabel}
+        onBack={onBack}
+        notice={notice}
+        primary={{
+          label: t(langCode, isLastVisibleStep ? "nav.submit" : "nav.next"),
+          disabled: !valid || submitting,
+          onClick: () => commitAndAdvance({ [field]: parsedValue } as PartialAnswers),
+        }}
+      >
+        <NumberField value={draft} onChange={setNumberDraft} dir={dir} />
+      </Question>
+    );
+  }
+
+  function choiceStep(
+    field: "rationCard" | "maritalStatus",
+    labelKey: MessageKey,
+    exampleKey: MessageKey,
+    options: { value: string; key: MessageKey }[],
+  ) {
+    return (
+      <Question
+        dir={dir}
+        label={t(langCode, labelKey)}
+        example={t(langCode, exampleKey)}
+        backLabel={backLabel}
+        onBack={onBack}
+        notice={notice}
+      >
+        <ChoiceButtons
+          options={options.map((o) => ({ value: o.value, label: t(langCode, o.key) }))}
+          selected={answers[field]}
+          onSelect={(value) => commitAndAdvance({ [field]: value } as PartialAnswers)}
+        />
+      </Question>
+    );
+  }
+
+  function booleanStep(
+    field: "hasDisability" | "alreadyReceivesGovernmentPension",
+    labelKey: MessageKey,
+    exampleKey: MessageKey,
+  ) {
+    const patchForNo: PartialAnswers =
+      field === "hasDisability" ? { hasDisability: false, disabilityPercent: null } : { [field]: false };
+    return (
+      <Question
+        dir={dir}
+        label={t(langCode, labelKey)}
+        example={t(langCode, exampleKey)}
+        backLabel={backLabel}
+        onBack={onBack}
+        notice={notice}
+      >
+        <ChoiceButtons
+          options={[
+            { value: "yes", label: t(langCode, "nav.yes") },
+            { value: "no", label: t(langCode, "nav.no") },
+          ]}
+          selected={answers[field] === undefined ? undefined : answers[field] ? "yes" : "no"}
+          onSelect={(value) =>
+            commitAndAdvance(value === "yes" ? { [field]: true } : patchForNo)
+          }
+        />
+      </Question>
+    );
+  }
+
+  switch (stepId) {
+    case "ageYears":
+      return numberStep("ageYears", "q.age.label", "q.age.example");
+    case "monthlyHouseholdIncomeInr":
+      return numberStep("monthlyHouseholdIncomeInr", "q.income.label", "q.income.example");
+    case "landOwnedAcres":
+      return numberStep("landOwnedAcres", "q.land.label", "q.land.example");
+    case "householdSize":
+      return numberStep("householdSize", "q.household.label", "q.household.example");
+    case "rationCard":
+      return choiceStep("rationCard", "q.rationCard.label", "q.rationCard.example", [
+        { value: "antyodaya", key: "q.rationCard.antyodaya" },
+        { value: "priority", key: "q.rationCard.priority" },
+        { value: "other", key: "q.rationCard.other" },
+        { value: "none", key: "q.rationCard.none" },
+      ]);
+    case "maritalStatus":
+      return choiceStep("maritalStatus", "q.marital.label", "q.marital.example", [
+        { value: "married", key: "q.marital.married" },
+        { value: "widowed", key: "q.marital.widowed" },
+        { value: "single", key: "q.marital.single" },
+      ]);
+    case "hasDisability":
+      return booleanStep("hasDisability", "q.disability.label", "q.disability.example");
+    case "disabilityPercent":
+      return numberStep(
+        "disabilityPercent",
+        "q.disabilityPercent.label",
+        "q.disabilityPercent.example",
+      );
+    case "alreadyReceivesGovernmentPension":
+      return booleanStep(
+        "alreadyReceivesGovernmentPension",
+        "q.existingPension.label",
+        "q.existingPension.example",
+      );
+    case "stateCode": {
+      const isLastVisibleStep = nextVisibleIndex(stepIndex, answers) === null;
+      return (
+        <Question
+          dir={dir}
+          label={t(langCode, "q.state.label")}
+          example={t(langCode, "q.state.example")}
+          backLabel={backLabel}
+          onBack={onBack}
+          notice={notice}
+          primary={{
+            label: t(langCode, isLastVisibleStep ? "nav.submit" : "nav.next"),
+            disabled: !answers.stateCode || submitting,
+            onClick: () => {
+              if (answers.stateCode) commitAndAdvance({});
+            },
+          }}
+        >
+          <div className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto pe-1">
+            <ChoiceButtons
+              options={INDIAN_STATES.map((s) => ({ value: s.code, label: s.name }))}
+              selected={answers.stateCode}
+              onSelect={(value) => setAnswers((prev) => ({ ...prev, stateCode: value }))}
+            />
+          </div>
+          {submitFailed && (
+            <p role="alert" className="mt-4 text-xl text-red-600">
+              {t(langCode, "error.generic")}
+            </p>
+          )}
+        </Question>
+      );
+    }
+  }
+}

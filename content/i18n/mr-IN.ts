@@ -1,0 +1,61 @@
+// Native-speaker reviewed: NO — machine-translated. Must be reviewed by a
+// native speaker before this language is offered to a real user.
+
+import type { MessageKey } from "./keys";
+
+const messages: Record<MessageKey, string> = {
+  "app.tagline": "सरकारकडून तुम्हाला कोणती मदत मिळू शकते, हे जाणून घ्या.",
+  "picker.heading": "तुमची भाषा निवडा",
+  "q.age.label": "तुमचे वय किती आहे?",
+  "q.age.example": "उदाहरणार्थ: 67",
+  "q.income.label": "तुमच्या घरात महिन्याला साधारण किती पैसे येतात?",
+  "q.income.example": "तुमच्यासोबत राहणाऱ्या सर्वांना मोजा. उदाहरणार्थ: 2000 रुपये",
+  "q.land.label": "तुमच्याकडे शेतजमीन आहे का?",
+  "q.land.example": "जमीन नसेल, तर 0 लिहा",
+  "q.household.label": "तुम्हाला धरून तुमच्या घरात किती लोक राहतात?",
+  "q.household.example": "उदाहरणार्थ: 2",
+  "q.rationCard.label": "तुमच्याकडे रेशन कार्ड आहे का?",
+  "q.rationCard.example": "असल्यास, त्यावर छापलेला रंग आणि शब्द बघा",
+  "q.rationCard.antyodaya": "अंत्योदय (AAY)",
+  "q.rationCard.priority": "प्राधान्य (PHH)",
+  "q.rationCard.other": "दुसरे कार्ड",
+  "q.rationCard.none": "रेशन कार्ड नाही",
+  "q.marital.label": "तुम्ही विवाहित आहात, विधवा/विधुर आहात, की एकटे आहात?",
+  "q.marital.example": "फक्त स्वतःबद्दल सांगा, दुसऱ्या कोणाबद्दल नाही",
+  "q.marital.married": "विवाहित",
+  "q.marital.widowed": "विधवा/विधुर",
+  "q.marital.single": "एकटे",
+  "q.disability.label": "तुमच्याकडे अपंगत्व प्रमाणपत्र आहे का?",
+  "q.disability.example": "त्या प्रमाणपत्रावर एक टक्केवारी लिहिलेली असते",
+  "q.disabilityPercent.label": "तुमच्या प्रमाणपत्रावर किती टक्केवारी लिहिली आहे?",
+  "q.disabilityPercent.example": "उदाहरणार्थ: 60",
+  "q.existingPension.label": "तुम्हाला आधीच कोणतीही सरकारी पेन्शन मिळते का?",
+  "q.existingPension.example": "दर महिन्याला तुमच्या बँक खात्यात येणारे पैसे",
+  "q.state.label": "तुम्ही कोणत्या राज्यात राहता?",
+  "q.state.example": "यादीतून निवडा",
+  "nav.next": "पुढे",
+  "nav.back": "मागे",
+  "nav.submit": "मला काय मिळू शकते ते दाखवा",
+  "nav.yes": "होय",
+  "nav.no": "नाही",
+  "results.qualifies.heading": "तुम्ही यांचे नियम पूर्ण करत असल्याचे दिसते",
+  "results.nearMiss.heading": "तुम्ही यांच्या अगदी जवळ आहात",
+  "results.notEligible.heading": "हे सध्या तुम्हाला लागू होत नाहीत",
+  "results.documents": "सोबत न्यायचे कागदपत्र",
+  "results.office": "कुठे जायचे",
+  "results.rejections": "लोकांना परत का पाठवले जाते",
+  "results.nextStep": "पुढे काय करावे",
+  "results.rulesNotMet": "तुम्ही पूर्ण करत नसलेले नियम",
+  "results.source": "यासाठी सरकारी पान",
+  "results.checkedOn": "तपासणी केल्याची तारीख",
+  "results.stateTopUp": "तुमचे राज्य यात आणखी पैसे भर घालू शकते. कार्यालयात विचारा.",
+  "results.disclaimer":
+    "हा निर्णय नाही. निर्णय कार्यालय घेते. तुमची कागदपत्रे सोबत न्या आणि त्यांना विचारा.",
+  "results.empty.message":
+    "आम्हाला तुमची उत्तरे सापडली नाहीत. पान पुन्हा लोड झाल्यास असे होऊ शकते. कृपया प्रश्नांची उत्तरे पुन्हा द्या.",
+  "results.empty.action": "पुन्हा सुरू करा",
+  "language.unreviewed": "ही भाषा संगणकाने भाषांतरित केली आहे. ही भाषा बोलणाऱ्या कोणीही ती अजून तपासलेली नाही, त्यामुळे काही शब्द चुकीचे असू शकतात.",
+  "error.generic": "काहीतरी चूक झाली. कृपया पुन्हा प्रयत्न करा.",
+};
+
+export default messages;

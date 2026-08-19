@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/*
+ * ONE high-contrast light theme, deliberately — there is no dark mode.
+ *
+ * `create-next-app` scaffolds a `prefers-color-scheme: dark` block that flips these two
+ * variables to near-black/near-white. None of the hand-written components were ever
+ * reconciled with it: they use fixed Tailwind colours with no `dark:` variants, so in dark
+ * mode the `text-gray-700` section headings sat at roughly 1.6:1 against the near-black
+ * background, the `text-gray-600` example text at roughly 2.2:1, and the selected choice
+ * button painted near-white on near-white. That block is removed rather than completed.
+ *
+ * The audience is on cheap Android phones where dark mode is frequently the system
+ * default, which is exactly why a half-converted dark mode is worse than none: it fails
+ * silently, for the majority, on the one thing this interface has to get right. Every
+ * colour used by the components is now checked against this single white background, and
+ * `color-scheme: light` keeps the browser from auto-darkening form controls (the numeric
+ * input) underneath it.
+ *
+ * Adding dark mode back means a `dark:` variant on every text and surface colour in
+ * `components/` and `app/`, each verified at 4.5:1 or better — not restoring these two
+ * lines.
+ */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /*
+   * One CSS font stack, listing the Latin UI font first, then one `next/font/google` Noto
+   * family per script in the 13-language roster (see `app/layout.tsx`), ending in the
+   * system sans-serif stack as a real fallback. A `font-family` list resolves per
+   * *character*: for each glyph the browser renders, it walks the list and uses the first
+   * font that actually contains that glyph. So this single stack — not per-language
+   * switching in markup — is what makes every script render correctly regardless of which
+   * language is on screen, while each Noto file is still only fetched when a character from
+   * its script is actually present (see the comment in `app/layout.tsx`).
+   */
+  --font-script-stack: var(--font-geist-sans), var(--font-noto-devanagari),
+    var(--font-noto-bengali), var(--font-noto-tamil), var(--font-noto-telugu),
+    var(--font-noto-kannada), var(--font-noto-gujarati), var(--font-noto-malayalam),
+    var(--font-noto-gurmukhi), var(--font-noto-oriya), var(--font-noto-arabic), ui-sans-serif,
+    system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-script-stack);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-script-stack);
+}

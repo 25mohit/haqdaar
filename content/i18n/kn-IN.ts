@@ -1,0 +1,61 @@
+// Native-speaker reviewed: NO — machine-translated. Must be reviewed by a
+// native speaker before this language is offered to a real user.
+
+import type { MessageKey } from "./keys";
+
+const messages: Record<MessageKey, string> = {
+  "app.tagline": "ಸರ್ಕಾರದಿಂದ ನಿಮಗೆ ಯಾವ ಸಹಾಯ ಸಿಗಬಹುದು ಎಂದು ತಿಳಿದುಕೊಳ್ಳಿ.",
+  "picker.heading": "ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆರಿಸಿ",
+  "q.age.label": "ನಿಮ್ಮ ವಯಸ್ಸು ಎಷ್ಟು?",
+  "q.age.example": "ಉದಾಹರಣೆಗೆ: 67",
+  "q.income.label": "ನಿಮ್ಮ ಮನೆಗೆ ತಿಂಗಳಿಗೆ ಸುಮಾರು ಎಷ್ಟು ಹಣ ಬರುತ್ತದೆ?",
+  "q.income.example": "ನಿಮ್ಮೊಂದಿಗೆ ವಾಸಿಸುವ ಎಲ್ಲರನ್ನೂ ಎಣಿಸಿ. ಉದಾಹರಣೆಗೆ: 2000 ರೂಪಾಯಿ",
+  "q.land.label": "ನಿಮ್ಮ ಬಳಿ ಯಾವುದಾದರೂ ಕೃಷಿ ಭೂಮಿ ಇದೆಯೇ?",
+  "q.land.example": "ಭೂಮಿ ಇಲ್ಲದಿದ್ದರೆ, 0 ಎಂದು ಬರೆಯಿರಿ",
+  "q.household.label": "ನಿಮ್ಮನ್ನು ಸೇರಿಸಿ ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ಎಷ್ಟು ಜನರು ವಾಸಿಸುತ್ತಾರೆ?",
+  "q.household.example": "ಉದಾಹರಣೆಗೆ: 2",
+  "q.rationCard.label": "ನಿಮ್ಮ ಬಳಿ ಪಡಿತರ ಚೀಟಿ ಇದೆಯೇ?",
+  "q.rationCard.example": "ಇದ್ದರೆ, ಅದರ ಮೇಲೆ ಮುದ್ರಿಸಿದ ಬಣ್ಣ ಮತ್ತು ಪದಗಳನ್ನು ನೋಡಿ",
+  "q.rationCard.antyodaya": "ಅಂತ್ಯೋದಯ (AAY)",
+  "q.rationCard.priority": "ಆದ್ಯತೆ (PHH)",
+  "q.rationCard.other": "ಬೇರೆ ಕಾರ್ಡ್",
+  "q.rationCard.none": "ಪಡಿತರ ಚೀಟಿ ಇಲ್ಲ",
+  "q.marital.label": "ನೀವು ಮದುವೆಯಾಗಿದ್ದೀರಾ, ವಿಧವೆ/ವಿಧುರರಾ, ಅಥವಾ ಒಂಟಿಯಾಗಿದ್ದೀರಾ?",
+  "q.marital.example": "ನಿಮ್ಮ ಬಗ್ಗೆ ಮಾತ್ರ ಹೇಳಿ, ಬೇರೆ ಯಾರ ಬಗ್ಗೆಯೂ ಅಲ್ಲ",
+  "q.marital.married": "ವಿವಾಹಿತ",
+  "q.marital.widowed": "ವಿಧವೆ/ವಿಧುರ",
+  "q.marital.single": "ಒಂಟಿ",
+  "q.disability.label": "ನಿಮ್ಮ ಬಳಿ ಅಂಗವೈಕಲ್ಯ ಪ್ರಮಾಣಪತ್ರ ಇದೆಯೇ?",
+  "q.disability.example": "ಆ ಪ್ರಮಾಣಪತ್ರದಲ್ಲಿ ಒಂದು ಶೇಕಡಾವಾರು ಬರೆದಿರುತ್ತದೆ",
+  "q.disabilityPercent.label": "ನಿಮ್ಮ ಪ್ರಮಾಣಪತ್ರದಲ್ಲಿ ಎಷ್ಟು ಶೇಕಡಾವಾರು ಬರೆದಿದೆ?",
+  "q.disabilityPercent.example": "ಉದಾಹರಣೆಗೆ: 60",
+  "q.existingPension.label": "ನೀವು ಈಗಾಗಲೇ ಯಾವುದಾದರೂ ಸರ್ಕಾರಿ ಪಿಂಚಣಿ ಪಡೆಯುತ್ತಿದ್ದೀರಾ?",
+  "q.existingPension.example": "ಪ್ರತಿ ತಿಂಗಳು ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಬರುವ ಹಣ",
+  "q.state.label": "ನೀವು ಯಾವ ರಾಜ್ಯದಲ್ಲಿ ವಾಸಿಸುತ್ತೀರಿ?",
+  "q.state.example": "ಪಟ್ಟಿಯಿಂದ ಆಯ್ಕೆಮಾಡಿ",
+  "nav.next": "ಮುಂದೆ",
+  "nav.back": "ಹಿಂದೆ",
+  "nav.submit": "ನನಗೆ ಏನು ಸಿಗಬಹುದು ಎಂದು ತೋರಿಸಿ",
+  "nav.yes": "ಹೌದು",
+  "nav.no": "ಇಲ್ಲ",
+  "results.qualifies.heading": "ನೀವು ಇವುಗಳ ನಿಯಮಗಳನ್ನು ಪೂರೈಸುತ್ತಿರುವಂತೆ ಕಾಣುತ್ತದೆ",
+  "results.nearMiss.heading": "ನೀವು ಇವುಗಳಿಗೆ ತುಂಬಾ ಹತ್ತಿರದಲ್ಲಿದ್ದೀರಿ",
+  "results.notEligible.heading": "ಇವು ಈಗ ನಿಮಗೆ ಅನ್ವಯಿಸುವುದಿಲ್ಲ",
+  "results.documents": "ಜೊತೆಗೆ ತರಬೇಕಾದ ಕಾಗದಪತ್ರಗಳು",
+  "results.office": "ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು",
+  "results.rejections": "ಜನರನ್ನು ಏಕೆ ಹಿಂದಕ್ಕೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ",
+  "results.nextStep": "ಮುಂದೆ ಏನು ಮಾಡಬೇಕು",
+  "results.rulesNotMet": "ನೀವು ಪೂರೈಸದ ನಿಯಮಗಳು",
+  "results.source": "ಇದಕ್ಕಾಗಿ ಸರ್ಕಾರಿ ಪುಟ",
+  "results.checkedOn": "ಪರಿಶೀಲಿಸಿದ ದಿನಾಂಕ",
+  "results.stateTopUp": "ನಿಮ್ಮ ರಾಜ್ಯ ಇದಕ್ಕೆ ಇನ್ನಷ್ಟು ಹಣ ಸೇರಿಸಬಹುದು. ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ.",
+  "results.disclaimer":
+    "ಇದು ಒಂದು ನಿರ್ಧಾರವಲ್ಲ. ನಿರ್ಧಾರವನ್ನು ಕಚೇರಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. ನಿಮ್ಮ ಕಾಗದಪತ್ರಗಳನ್ನು ತೆಗೆದುಕೊಂಡು ಹೋಗಿ ಅವರನ್ನು ಕೇಳಿ.",
+  "results.empty.message":
+    "ನಿಮ್ಮ ಉತ್ತರಗಳು ನಮಗೆ ಸಿಗಲಿಲ್ಲ. ಪುಟ ಮತ್ತೆ ಲೋಡ್ ಆದಾಗ ಹೀಗಾಗಬಹುದು. ದಯವಿಟ್ಟು ಪ್ರಶ್ನೆಗಳಿಗೆ ಮತ್ತೆ ಉತ್ತರಿಸಿ.",
+  "results.empty.action": "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",
+  "language.unreviewed": "ಈ ಭಾಷೆಯನ್ನು ಕಂಪ್ಯೂಟರ್ ಮೂಲಕ ಅನುವಾದಿಸಲಾಗಿದೆ. ಈ ಭಾಷೆ ಮಾತನಾಡುವ ಯಾರೂ ಇದನ್ನು ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ, ಆದ್ದರಿಂದ ಕೆಲವು ಪದಗಳು ತಪ್ಪಾಗಿರಬಹುದು.",
+  "error.generic": "ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+};
+
+export default messages;

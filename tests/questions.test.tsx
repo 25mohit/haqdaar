@@ -1,0 +1,158 @@
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { render, screen, fireEvent, cleanup, waitFor } from "@testing-library/react";
+
+const push = vi.fn();
+const { langRef } = vi.hoisted(() => ({ langRef: { current: "en-IN" } }));
+vi.mock("next/navigation", () => ({
+  useParams: () => ({ lang: langRef.current }),
+  useRouter: () => ({ push }),
+}));
+
+afterEach(() => {
+  cleanup();
+  push.mockClear();
+  langRef.current = "en-IN";
+});
+
+import Questionnaire from "@/app/[lang]/questions/page";
+
+/** Walks the four leading numeric steps with fixed, valid values so each test can start
+ * from the ration-card step without repeating this boilerplate. */
+function answerLeadingNumericSteps() {
+  fireEvent.change(screen.getByLabelText("How old are you?"), { target: { value: "67" } });
+  fireEvent.click(screen.getByText("Next"));
+  fireEvent.change(screen.getByLabelText(/household earn in a month/), {
+    target: { value: "1000" },
+  });
+  fireEvent.click(screen.getByText("Next"));
+  fireEvent.change(screen.getByLabelText(/own any farmland/), { target: { value: "0" } });
+  fireEvent.click(screen.getByText("Next"));
+  fireEvent.change(screen.getByLabelText(/live in your home/), { target: { value: "2" } });
+  fireEvent.click(screen.getByText("Next"));
+  fireEvent.click(screen.getByText("Antyodaya (AAY)"));
+  fireEvent.click(screen.getByText("Widowed"));
+}
+
+describe("questionnaire branching", () => {
+  it("answering hasDisability=yes shows the percentage step, worded differently from the yes/no question", () => {
+    render(<Questionnaire />);
+    answerLeadingNumericSteps();
+    expect(screen.getByText("Do you have a disability certificate?")).toBeDefined();
+    fireEvent.click(screen.getByText("Yes"));
+    // The percent step must not repeat the yes/no question's own text.
+    expect(screen.queryByText("Do you have a disability certificate?")).toBeNull();
+    expect(screen.getByText("What percentage does your disability certificate show?")).toBeDefined();
+  });
+
+  it("answering hasDisability=no skips straight past the percentage step going forward", () => {
+    render(<Questionnaire />);
+    answerLeadingNumericSteps();
+    fireEvent.click(screen.getByText("No"));
+    expect(screen.getByText("Do you already receive any government pension?")).toBeDefined();
+  });
+
+  it("skips the percentage step going backward too, once hasDisability is no", () => {
+    render(<Questionnaire />);
+    answerLeadingNumericSteps();
+    fireEvent.click(screen.getByText("No")); // hasDisability = false, lands on existingPension
+    fireEvent.click(screen.getByText("Back"));
+    // Must land back on the disability yes/no question, not the (now hidden) percent step.
+    expect(screen.getByText("Do you have a disability certificate?")).toBeDefined();
+  });
+
+  it("preserves a committed numeric answer when the person goes back and returns", () => {
+    render(<Questionnaire />);
+    fireEvent.change(screen.getByLabelText("How old are you?"), { target: { value: "72" } });
+    fireEvent.click(screen.getByText("Next"));
+    fireEvent.change(screen.getByLabelText(/household earn in a month/), {
+      target: { value: "3500" },
+    });
+    fireEvent.click(screen.getByText("Next"));
+
+    fireEvent.click(screen.getByText("Back"));
+    const income = screen.getByLabelText(/household earn in a month/) as HTMLInputElement;
+    expect(income.value).toBe("3500");
+
+    fireEvent.click(screen.getByText("Back"));
+    const age = screen.getByLabelText("How old are you?") as HTMLInputElement;
+    expect(age.value).toBe("72");
+  });
+
+  it("posts { answers, langCode } with all ten fields, and disabilityPercent is null (not undefined) when hasDisability is false", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ results: [] }),
+    });
+    const originalFetch = global.fetch;
+    global.fetch = fetchMock as unknown as typeof fetch;
+
+    render(<Questionnaire />);
+    answerLeadingNumericSteps();
+    fireEvent.click(screen.getByText("No")); // hasDisability = false, skips the percent step
+    fireEvent.click(screen.getByText("No")); // alreadyReceivesGovernmentPension = false
+    fireEvent.click(screen.getByText("Karnataka"));
+    fireEvent.click(screen.getByText("Show what I can get"));
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe("/api/explain");
+    const body = JSON.parse((init as RequestInit).body as string);
+
+    expect(Object.keys(body)).toEqual(["answers", "langCode"]);
+    expect(body.langCode).toBe("en-IN");
+    expect(Object.keys(body.answers).sort()).toEqual(
+      [
+        "ageYears",
+        "monthlyHouseholdIncomeInr",
+        "landOwnedAcres",
+        "householdSize",
+        "rationCard",
+        "maritalStatus",
+        "hasDisability",
+        "disabilityPercent",
+        "alreadyReceivesGovernmentPension",
+        "stateCode",
+      ].sort(),
+    );
+    expect(body.answers.hasDisability).toBe(false);
+    expect(body.answers.disabilityPercent).toBeNull();
+    expect("disabilityPercent" in body.answers).toBe(true);
+
+    global.fetch = originalFetch;
+  });
+});
+
+describe("numeric entry", () => {
+  it("lets a person clear the box without the previous answer springing back", () => {
+    render(<Questionnaire />);
+    const age = () => screen.getByLabelText("How old are you?") as HTMLInputElement;
+
+    fireEvent.change(age(), { target: { value: "67" } });
+    fireEvent.click(screen.getByText("Next"));
+    fireEvent.click(screen.getByText("Back"));
+    expect(age().value).toBe("67");
+
+    // Backspacing to empty must leave the field empty and the step un-confirmable, not
+    // silently re-display the committed answer under the person's cursor.
+    fireEvent.change(age(), { target: { value: "" } });
+    expect(age().value).toBe("");
+    expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(true);
+
+    fireEvent.change(age(), { target: { value: "72" } });
+    expect(age().value).toBe("72");
+    expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(false);
+  });
+});
+
+describe("unreviewed-language label", () => {
+  it("tells a Hindi speaker the translation has not been checked by a person", () => {
+    langRef.current = "hi-IN";
+    render(<Questionnaire />);
+    expect(screen.getByText(/कंप्यूटर से अनुवाद/)).toBeDefined();
+  });
+
+  it("does not show the label in English, the reviewed source-of-truth language", () => {
+    render(<Questionnaire />);
+    expect(screen.queryByText(/translated by a computer/i)).toBeNull();
+  });
+});
