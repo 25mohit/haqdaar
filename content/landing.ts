@@ -26,12 +26,23 @@ export const HERO = {
     hi: "कुछ आसान सवालों के जवाब दीजिए। देखिए आप किन योजनाओं के लिए पात्र लगते हैं, कौन से कागज़ ले जाने हैं, और किस दफ़्तर जाना है।",
   },
   cta: { en: "Choose your language", hi: "अपनी भाषा चुनिए" },
+  start: { en: "Start now", hi: "अभी शुरू कीजिए" },
+  howLink: { en: "How it works", hi: "यह कैसे काम करता है" },
+  duration: {
+    en: "About two minutes. No account, no forms to sign.",
+    hi: "लगभग दो मिनट। न कोई खाता, न कोई फ़ॉर्म भरना।",
+  },
 } satisfies Record<string, Bilingual>;
 
-export const STATS: { value: string; label: Bilingual }[] = [
-  { value: "6", label: { en: "schemes checked", hi: "योजनाएँ जाँची जाती हैं" } },
-  { value: "13", label: { en: "languages", hi: "भाषाएँ" } },
-  { value: "0", label: { en: "answers stored", hi: "जवाब सेव होते हैं" } },
+/**
+ * The counts are derived at render time from the registry and the language roster rather
+ * than typed here, so the page cannot advertise "6 schemes" after a seventh is added. Only
+ * the label is copy; the number is a fact the code already holds.
+ */
+export const STATS: { key: "schemes" | "languages" | "stored"; label: Bilingual }[] = [
+  { key: "schemes", label: { en: "schemes checked", hi: "योजनाएँ जाँची जाती हैं" } },
+  { key: "languages", label: { en: "languages", hi: "भाषाएँ" } },
+  { key: "stored", label: { en: "answers stored", hi: "जवाब सेव होते हैं" } },
 ];
 
 export const STEPS: { title: Bilingual; body: Bilingual }[] = [
@@ -101,6 +112,44 @@ export const SCHEMES_HEADING: Bilingual = {
   en: "What it checks for you",
   hi: "यह आपके लिए क्या जाँचता है",
 };
+
+/** Section labels and sub-headings. Each section opens with an eyebrow and a heading. */
+export const SECTION = {
+  pickerEyebrow: { en: "Step one", hi: "पहला क़दम" },
+  stepsEyebrow: { en: "How it works", hi: "यह कैसे काम करता है" },
+  stepsHeading: {
+    en: "Three steps, and you are done",
+    hi: "तीन क़दम, और काम पूरा",
+  },
+  schemesEyebrow: { en: "Schemes", hi: "योजनाएँ" },
+  schemesSub: {
+    en: "Every scheme it checks, and what each one pays.",
+    hi: "यह जिन योजनाओं को जाँचता है, और हर एक से क्या मिलता है।",
+  },
+  exampleEyebrow: { en: "Example result", hi: "उदाहरण परिणाम" },
+  exampleHeading: {
+    en: "What you take with you",
+    hi: "आप क्या लेकर जाते हैं",
+  },
+  exampleSub: {
+    en: "A card for each scheme: what you get, the papers to carry, the office to go to — and the government page every line came from.",
+    hi: "हर योजना के लिए एक कार्ड: क्या मिलेगा, कौन से कागज़ ले जाने हैं, किस दफ़्तर जाना है — और वह सरकारी पन्ना जहाँ से हर बात ली गई है।",
+  },
+  trustEyebrow: { en: "Why trust it", hi: "भरोसा क्यों करें" },
+  trustHeading: {
+    en: "Nothing here is guesswork",
+    hi: "यहाँ कुछ भी अंदाज़े से नहीं है",
+  },
+} satisfies Record<string, Bilingual>;
+
+/** The closing band, which exists to send a reader who scrolled past the picker back to it. */
+export const CLOSING = {
+  title: { en: "Ready? Pick your language.", hi: "तैयार हैं? अपनी भाषा चुनिए।" },
+  body: {
+    en: "You will not be asked for your name, your Aadhaar number, or a phone number.",
+    hi: "आपसे न नाम पूछा जाएगा, न आधार नंबर, न फ़ोन नंबर।",
+  },
+} satisfies Record<string, Bilingual>;
 
 export const FOOTER_NOTE: Bilingual = {
   en: "Twelve of the thirteen languages were translated by a computer and have not yet been checked by a native speaker.",

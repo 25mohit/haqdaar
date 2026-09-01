@@ -226,11 +226,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           Skip to content
         </a>
 
-        <header className="sticky top-0 z-20 border-b border-border bg-bg/90 backdrop-blur-md">
-          <div className="measure flex items-center justify-between gap-4 px-5 py-3">
+        <header className="sticky top-0 z-20 border-b border-border bg-bg/85 backdrop-blur-md">
+          <div className="frame flex items-center justify-between gap-4 px-5 py-3 sm:px-8">
             <Link
               href="/"
-              className="group flex items-center gap-2.5 no-underline"
+              className="group flex items-center gap-3 no-underline"
               aria-label={APP_NAME}
             >
               {/*
@@ -240,12 +240,24 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               */}
               <span
                 aria-hidden="true"
-                className="bubble bubble-square bg-accent-fill font-display text-xl font-extrabold text-accent-text"
+                className="bubble bubble-square bg-accent-fill font-display text-xl font-extrabold text-accent-text shadow-[var(--shadow-sm)]"
               >
                 ह
               </span>
-              <span className="font-display text-2xl font-extrabold tracking-[-0.02em] text-text">
-                {APP_NAME}
+              <span className="flex flex-col leading-none">
+                <span className="font-display text-2xl font-extrabold tracking-[-0.02em] text-text">
+                  {APP_NAME}
+                </span>
+                {/*
+                  The wordmark alone says nothing to someone who has not been told what
+                  this is — and the header is on every page, including one reached from a
+                  shared results link. The gloss is the word's own meaning.
+                */}
+                <span className="mt-1 hidden text-sm text-text-faint sm:block">
+                  <span lang="hi-IN">हक़दार</span>
+                  <span aria-hidden="true"> · </span>
+                  <span lang="en-IN">the one entitled to it</span>
+                </span>
               </span>
             </Link>
             <ThemeToggle langCode={langCode} />

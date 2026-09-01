@@ -38,6 +38,11 @@ type QuestionProps = {
  * the way a placeholder does the moment someone starts typing. And validation is a
  * sentence in their own language, not a red outline — a colour change alone tells a person
  * with weak eyesight nothing about what to do next.
+ *
+ * The whole flow sits in a reading column on the `--wide` page frame, so it lines up with
+ * the header above it while the question itself stays at a comfortable width. There is
+ * deliberately nothing else on the screen: no scheme list, no sidebar, no progress detail
+ * beyond the bar and the fraction.
  */
 export default function Question({
   dir,
@@ -58,90 +63,98 @@ export default function Question({
   const pct = Math.round((step / stepTotal) * 100);
 
   return (
-    <div dir={dir} className="measure flex flex-1 flex-col px-5 py-6">
-      <div className="mb-6">
-        <div
-          role="progressbar"
-          aria-label={progressLabel}
-          aria-valuenow={step}
-          aria-valuemin={1}
-          aria-valuemax={stepTotal}
-          className="h-2.5 w-full overflow-hidden rounded-full bg-neutral-soft"
-        >
+    <div dir={dir} className="frame flex flex-1 flex-col px-5 py-6 sm:px-8">
+      <div className="measure flex w-full flex-1 flex-col">
+        <div className="mb-6">
+          <div className="mb-2 flex items-center justify-between gap-4">
+            {/* Announced on every advance, not just drawn. */}
+            <p
+              aria-live="polite"
+              className="font-display text-base font-bold tabular-nums text-text-muted"
+            >
+              {step} / {stepTotal}
+            </p>
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-md)] px-2 text-base font-medium text-text-faint no-underline hover:text-accent"
+            >
+              <Home aria-hidden="true" className="size-5" strokeWidth={2} />
+              {exitLabel}
+            </Link>
+          </div>
           <div
-            className="h-full rounded-full bg-accent-fill shadow-[0_0_12px_var(--mint-glow)] transition-[width] duration-500 ease-out"
-            style={{ width: `${pct}%` }}
-          />
-        </div>
-        <div className="mt-2 flex items-center justify-between gap-4">
-          {/* Announced on every advance, not just drawn. */}
-          <p aria-live="polite" className="text-base font-semibold tabular-nums text-text-muted">
-            {step} / {stepTotal}
-          </p>
-          <Link
-            href="/"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-md)] px-2 text-base font-medium text-text-faint no-underline hover:text-accent"
+            role="progressbar"
+            aria-label={progressLabel}
+            aria-valuenow={step}
+            aria-valuemin={1}
+            aria-valuemax={stepTotal}
+            className="h-2.5 w-full overflow-hidden rounded-full bg-neutral-soft"
           >
-            <Home aria-hidden="true" className="size-5" strokeWidth={2} />
-            {exitLabel}
-          </Link>
+            <div
+              className="h-full rounded-full bg-accent-fill transition-[width] duration-500 ease-out"
+              style={{ width: `${pct}%` }}
+            />
+          </div>
         </div>
-      </div>
 
-      {onBack && (
-        <button
-          type="button"
-          onClick={onBack}
-          className="mb-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-[var(--radius-md)] px-3 py-2 text-lg font-medium text-text-muted transition-colors hover:bg-neutral-soft hover:text-text active:scale-95"
-        >
-          <ArrowLeft aria-hidden="true" className="size-5 rtl:rotate-180" strokeWidth={2} />
-          {backLabel}
-        </button>
-      )}
-
-      <div className="card step-enter flex flex-1 flex-col p-6 sm:p-8">
-        <h1
-          id="question-label"
-          className="font-display text-center text-[1.875rem] font-bold leading-tight text-text"
-        >
-          {label}
-        </h1>
-
-        <div className="mt-6 flex-1">{children}</div>
-
-        {/* Below the control and tied to it, so it is announced with the field. */}
-        <p id="question-example" className="mt-3 text-center text-lg leading-relaxed text-text-muted">
-          {example}
-        </p>
-
-        {validationMessage && (
-          <p
-            role="status"
-            className="mt-3 rounded-[var(--radius-md)] bg-pending-soft px-4 py-3 text-lg leading-relaxed text-pending"
-          >
-            {validationMessage}
-          </p>
-        )}
-
-        {primary && (
+        {onBack && (
           <button
             type="button"
-            onClick={primary.onClick}
-            disabled={primary.disabled}
-            className="sheen pop mt-7 inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-[var(--radius-lg)] bg-accent-fill px-6 py-4 text-xl font-bold text-accent-text shadow-[var(--shadow-sm)] hover:bg-accent-fill-hover disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+            onClick={onBack}
+            className="mb-4 inline-flex min-h-11 w-fit items-center gap-2 rounded-[var(--radius-md)] px-3 py-2 text-lg font-medium text-text-muted transition-colors hover:bg-neutral-soft hover:text-text active:scale-95"
           >
-            {primary.label}
-            <ArrowRight aria-hidden="true" className="size-6 rtl:rotate-180" strokeWidth={2} />
+            <ArrowLeft aria-hidden="true" className="size-5 rtl:rotate-180" strokeWidth={2} />
+            {backLabel}
           </button>
         )}
-      </div>
 
-      {notice && (
-        <p className="mt-8 border-t border-border pt-5 text-base leading-relaxed text-text-muted">
-          {notice}
-        </p>
-      )}
-      <span hidden>{langCode}</span>
+        <div className="card card-feature step-enter flex flex-1 flex-col p-6 sm:p-9">
+          <h1
+            id="question-label"
+            className="font-display text-center text-[1.875rem] font-bold leading-tight text-text sm:text-4xl"
+          >
+            {label}
+          </h1>
+
+          <div className="mt-8 flex-1">{children}</div>
+
+          {/* Below the control and tied to it, so it is announced with the field. */}
+          <p
+            id="question-example"
+            className="mt-4 text-center text-lg leading-relaxed text-text-muted"
+          >
+            {example}
+          </p>
+
+          {validationMessage && (
+            <p
+              role="status"
+              className="mt-4 rounded-[var(--radius-md)] border border-pending-rail bg-pending-soft px-4 py-3 text-lg leading-relaxed text-pending"
+            >
+              {validationMessage}
+            </p>
+          )}
+
+          {primary && (
+            <button
+              type="button"
+              onClick={primary.onClick}
+              disabled={primary.disabled}
+              className="btn-primary sheen pop mt-8 w-full text-xl"
+            >
+              {primary.label}
+              <ArrowRight aria-hidden="true" className="size-6 rtl:rotate-180" strokeWidth={2.5} />
+            </button>
+          )}
+        </div>
+
+        {notice && (
+          <p className="mt-8 border-t border-border pt-5 text-base leading-relaxed text-text-muted">
+            {notice}
+          </p>
+        )}
+        <span hidden>{langCode}</span>
+      </div>
     </div>
   );
 }

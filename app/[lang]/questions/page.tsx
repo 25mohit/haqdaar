@@ -68,7 +68,7 @@ function prevVisibleIndex(from: number, answers: PartialAnswers): number | null 
 }
 
 const CHOICE_BUTTON_CLASS =
-  "pop flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-4 text-start text-xl text-text shadow-[var(--shadow-sm)] data-[selected=true]:border-accent data-[selected=true]:bg-accent-soft data-[selected=true]:font-semibold data-[selected=true]:text-text data-[selected=true]:shadow-[var(--shadow-pop)]";
+  "pop flex min-h-[3.75rem] w-full items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-border bg-surface px-5 py-4 text-start text-xl text-text shadow-[var(--shadow-sm)] hover:border-border-strong data-[selected=true]:border-accent data-[selected=true]:bg-accent-soft data-[selected=true]:font-semibold data-[selected=true]:text-text data-[selected=true]:shadow-[var(--shadow-pop)]";
 
 /** A radio-style group of large tap targets. Selecting an option advances immediately —
  * for a one-question-per-screen flow, the tapped option is the one big action for that
@@ -143,7 +143,7 @@ function NumberField({
       dir={dir}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="min-h-16 w-full rounded-2xl border border-border bg-surface px-5 py-4 text-3xl font-semibold tabular-nums text-text shadow-[var(--shadow-sm)] transition-colors hover:border-border-strong focus:border-accent"
+      className="min-h-[4.5rem] w-full rounded-[var(--radius-lg)] border border-border bg-surface px-5 py-4 text-center text-4xl font-extrabold tabular-nums text-text shadow-[var(--shadow-sm)] transition-colors hover:border-border-strong focus:border-accent"
       aria-labelledby="question-label"
     />
   );
@@ -153,7 +153,7 @@ function NumberField({
   return (
     <div className="flex items-stretch gap-3">
       <div className="min-w-0 flex-1">{field}</div>
-      <span className="flex min-h-16 shrink-0 items-center rounded-2xl border border-border bg-neutral-soft px-5 text-xl font-medium text-text-muted">
+      <span className="flex min-h-[4.5rem] shrink-0 items-center rounded-[var(--radius-lg)] border border-border bg-neutral-soft px-5 text-xl font-medium text-text-muted">
         {unit}
       </span>
     </div>
@@ -416,7 +416,7 @@ export default function Questionnaire() {
             },
           }}
         >
-          <div className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto pe-1">
+          <div className="flex max-h-[55vh] flex-col gap-3 overflow-y-auto pe-1">
             <ChoiceButtons
               options={INDIAN_STATES.map((s) => ({ value: s.code, label: s.name }))}
               selected={answers.stateCode}
@@ -424,7 +424,7 @@ export default function Questionnaire() {
             />
           </div>
           {submitFailed && (
-            <p role="alert" className="mt-4 text-xl text-red-600">
+            <p role="alert" className="mt-4 text-xl text-pending">
               {t(langCode, "error.generic")}
             </p>
           )}
