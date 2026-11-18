@@ -16,61 +16,66 @@
 
 :root {
   /*
-   * Built from four given colours: mint #17E774, indigo #575A8B, pale lavender #EEEDFF,
-   * muted lavender #8E8EB1.
+   * "Civic paper."
    *
-   * The one hard constraint they impose: mint on pale lavender is 1.43:1. It cannot carry
-   * text on a light background, and no amount of wanting it to changes that. So mint is a
-   * *fill* here — buttons, rails, the progress bar, checkbox glyphs, glows — with very dark
-   * green ink on it (9.5:1), and it becomes a text colour only in dark mode, where it hits
-   * 10.9:1. `--accent-ink` is a deep green of the same hue, derived for the places light
-   * mode needs green text.
+   * The palette this replaced was built from a neon mint (#17E774) on pale lavender. Two
+   * problems with it, and they are the reason for this rewrite. The first is arithmetic:
+   * mint on lavender is 1.43:1, so it could never carry text in light mode and had to be
+   * demoted to a fill with dark ink on it — which meant the brand colour was never
+   * actually readable as a colour. The second is tone: a saturated neon green reads as a
+   * crypto exchange, and this is a tool an elderly person on a state pension is meant to
+   * trust with a question about their own money.
    *
-   * The indigo and muted lavender are used as given. The near-black text is derived from
-   * the indigo's own hue so the family stays coherent.
+   * So: a warm paper ground, deep indigo-black ink, and one confident deep emerald that is
+   * legible as text *and* as a fill with white on it. The result looks like a document you
+   * would carry to a counter, which is literally what the product outputs.
+   *
+   * What is deliberately NOT here: saffron-white-green together. That combination reads as
+   * the tricolour, and the one claim this app must never accidentally make is that it is a
+   * government service. The warm accent below is a terracotta, used only for decoration
+   * and never beside the emerald in a way that could be mistaken for a flag.
    */
-  --mint: #17e774;
-  --mint-bright: #3ff08d;
-  --mint-deep: #0b7a41;
-  --mint-ink: #052915;
-  --mint-glow: rgb(23 231 116 / 0.35);
+  --emerald: #0a6b43;
+  --emerald-deep: #085637;
+  --emerald-bright: #12a15e;
+  --mint: #34d07c;
+  --mint-glow: rgb(18 161 94 / 0.28);
 
-  --indigo: #575a8b;
-  --indigo-deep: #3d3f66;
-  --lavender: #eeedff;
-  --lavender-muted: #8e8eb1;
+  /* Decorative only — the aurora and the hero illustration. Never carries text. */
+  --terracotta: #c9663a;
+  --terracotta-soft: #f7e7dd;
 
-  --n-ink: #23243d;
-  --n-muted: #4b4e79;
-  --n-faint: #6f719c;
-  --n-border: #dcdaf3;
-  --n-border-strong: #b9b6dd;
+  --indigo: #4c4860;
+  --indigo-deep: #191624;
 
-  --bg: var(--lavender);
-  --bg-elevated: #f7f6ff;
+  --paper: #faf6f0;
+  --paper-2: #f4ede3;
+
+  --bg: var(--paper);
+  --bg-elevated: var(--paper-2);
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --text: var(--n-ink);
-  --text-muted: var(--n-muted);
-  --text-faint: var(--n-faint);
-  --border: var(--n-border);
-  --border-strong: var(--n-border-strong);
+  --text: var(--indigo-deep);
+  --text-muted: var(--indigo);
+  --text-faint: #6e697f;
+  --border: #e7dfd3;
+  --border-strong: #cfc5b5;
 
-  --accent: var(--mint-deep);
-  --accent-hover: #096433;
-  --accent-fill: var(--mint);
-  --accent-fill-hover: var(--mint-bright);
-  --accent-text: var(--mint-ink);
-  --accent-soft: #e2fced;
-  --accent-soft-border: #b4f0cd;
+  --accent: var(--emerald);
+  --accent-hover: var(--emerald-deep);
+  --accent-fill: var(--emerald);
+  --accent-fill-hover: var(--emerald-deep);
+  --accent-text: #ffffff;
+  --accent-soft: #e3f5ea;
+  --accent-soft-border: #bce4cc;
 
-  --granted: var(--mint-deep);
-  --granted-soft: #e2fced;
-  --granted-rail: var(--mint);
-  --pending: #8a5200;
-  --pending-soft: #fdf5e8;
-  --pending-rail: #e0a53c;
-  --neutral-soft: #e7e5f8;
+  --granted: var(--emerald);
+  --granted-soft: #e3f5ea;
+  --granted-rail: var(--emerald-bright);
+  --pending: #92500a;
+  --pending-soft: #fbf0dc;
+  --pending-rail: #d08a28;
+  --neutral-soft: #efe9df;
 
   /* 8px grid. Every margin, gap and pad in the app comes from this ramp. */
   --space-1: 0.5rem;
@@ -86,10 +91,25 @@
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
   --radius-full: 999px;
 
-  /* Reading measure: the spec's ~680px. Everything text-first is capped here. */
+  /*
+   * TWO widths, and only two, each with a stated job.
+   *
+   * `--measure` is a reading measure: one column of prose or one question, capped where a
+   * line stops being comfortable to read. `--wide` is a layout frame: the page's outer
+   * edge, shared by the header, the footer, and any section built out of a grid rather
+   * than a paragraph.
+   *
+   * This is not a return to the four-widths bug an earlier pass fixed. That page changed
+   * width four times *on the way down a single scroll* with no rule behind it, so every
+   * edge jumped. Here the outer frame is `--wide` on every page and never moves; a
+   * reading column sits centred inside it and is obviously a reading column. The rule is
+   * "grids get the frame, prose gets the measure", and it is applied everywhere.
+   */
   --measure: 46rem;
+  --wide: 74rem;
 
   /* Type scale. Base is 18px on mobile — the floor this audience needs — and the
      question heading lands at 30px, inside the 28-32px the brief asks for. */
@@ -104,86 +124,95 @@
   --leading-body: 1.6;
   --leading-tight: 1.15;
 
-  --shadow-sm: 0 1px 2px rgb(35 36 61 / 0.06), 0 1px 3px rgb(35 36 61 / 0.05);
-  --shadow-md: 0 2px 4px rgb(35 36 61 / 0.05), 0 10px 24px rgb(35 36 61 / 0.10);
-  --shadow-lg: 0 4px 8px rgb(35 36 61 / 0.06), 0 24px 56px rgb(35 36 61 / 0.16);
-  --shadow-pop: 0 12px 32px rgb(35 36 61 / 0.16), 0 0 0 1px var(--accent-soft-border),
-    0 0 28px var(--mint-glow);
-  --ring: 0 0 0 3px rgb(23 231 116 / 0.55), 0 0 0 5px rgb(35 36 61 / 0.25);
+  --shadow-sm: 0 1px 2px rgb(25 22 36 / 0.05), 0 1px 3px rgb(25 22 36 / 0.04);
+  --shadow-md: 0 2px 4px rgb(25 22 36 / 0.04), 0 10px 24px rgb(25 22 36 / 0.08);
+  --shadow-lg: 0 4px 8px rgb(25 22 36 / 0.05), 0 24px 56px rgb(25 22 36 / 0.13);
+  --shadow-pop: 0 12px 32px rgb(25 22 36 / 0.14), 0 0 0 1px var(--accent-soft-border),
+    0 0 24px var(--mint-glow);
+  --ring: 0 0 0 3px rgb(18 161 94 / 0.5), 0 0 0 5px rgb(25 22 36 / 0.25);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #14152a;
-    --bg-elevated: #191b33;
-    --surface: #1e2040;
-    --surface-raised: #2a2c52;
-    --text: var(--lavender);
-    --text-muted: #adacd0;
-    --text-faint: var(--lavender-muted);
-    --border: #32345c;
-    --border-strong: #464879;
+    --bg: #14121d;
+    --bg-elevated: #1b1828;
+    --surface: #211e30;
+    --surface-raised: #2b2740;
+    --text: #f2ede6;
+    --text-muted: #c3bccf;
+    --text-faint: #9a93ab;
+    --border: #332e44;
+    --border-strong: #47415c;
 
-    --accent: var(--mint);
-    --accent-hover: var(--mint-bright);
+    --accent: #4ade8a;
+    --accent-hover: #7bebac;
     --accent-fill: var(--mint);
-    --accent-fill-hover: var(--mint-bright);
-    --accent-text: var(--mint-ink);
-    --accent-soft: #0d2b1e;
-    --accent-soft-border: #17472f;
+    --accent-fill-hover: #4ade8a;
+    --accent-text: #06210f;
+    --accent-soft: #10301f;
+    --accent-soft-border: #1c4d31;
 
-    --granted: var(--mint);
-    --granted-soft: #0d2b1e;
+    --granted: #4ade8a;
+    --granted-soft: #10301f;
     --granted-rail: var(--mint);
-    --pending: #f2b64a;
-    --pending-soft: #2a1f0d;
-    --pending-rail: #f2b64a;
-    --neutral-soft: #232546;
+    --pending: #f0b44e;
+    --pending-soft: #2c2110;
+    --pending-rail: #f0b44e;
+    --neutral-soft: #272338;
+
+    --terracotta: #d9825a;
+    --terracotta-soft: #2e1d15;
+    /* The aurora reads off this directly; the light value is too dark to glow on #14121d. */
+    --emerald-bright: #2fbe77;
+    --mint-glow: rgb(52 208 124 / 0.3);
 
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.6);
     --shadow-md: 0 2px 4px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.55);
     --shadow-lg: 0 4px 8px rgb(0 0 0 / 0.5), 0 28px 56px rgb(0 0 0 / 0.6);
     --shadow-pop: 0 14px 36px rgb(0 0 0 / 0.6), 0 0 0 1px var(--accent-soft-border),
-      0 0 34px var(--mint-glow);
-    --ring: 0 0 0 3px rgb(23 231 116 / 0.6), 0 0 0 5px rgb(0 0 0 / 0.4);
-
+      0 0 30px var(--mint-glow);
+    --ring: 0 0 0 3px rgb(74 222 138 / 0.55), 0 0 0 5px rgb(0 0 0 / 0.4);
   }
 }
 
 :root[data-theme="dark"] {
-    --bg: #14152a;
-    --bg-elevated: #191b33;
-    --surface: #1e2040;
-    --surface-raised: #2a2c52;
-    --text: var(--lavender);
-    --text-muted: #adacd0;
-    --text-faint: var(--lavender-muted);
-    --border: #32345c;
-    --border-strong: #464879;
+  --bg: #14121d;
+  --bg-elevated: #1b1828;
+  --surface: #211e30;
+  --surface-raised: #2b2740;
+  --text: #f2ede6;
+  --text-muted: #c3bccf;
+  --text-faint: #9a93ab;
+  --border: #332e44;
+  --border-strong: #47415c;
 
-    --accent: var(--mint);
-    --accent-hover: var(--mint-bright);
-    --accent-fill: var(--mint);
-    --accent-fill-hover: var(--mint-bright);
-    --accent-text: var(--mint-ink);
-    --accent-soft: #0d2b1e;
-    --accent-soft-border: #17472f;
+  --accent: #4ade8a;
+  --accent-hover: #7bebac;
+  --accent-fill: var(--mint);
+  --accent-fill-hover: #4ade8a;
+  --accent-text: #06210f;
+  --accent-soft: #10301f;
+  --accent-soft-border: #1c4d31;
 
-    --granted: var(--mint);
-    --granted-soft: #0d2b1e;
-    --granted-rail: var(--mint);
-    --pending: #f2b64a;
-    --pending-soft: #2a1f0d;
-    --pending-rail: #f2b64a;
-    --neutral-soft: #232546;
+  --granted: #4ade8a;
+  --granted-soft: #10301f;
+  --granted-rail: var(--mint);
+  --pending: #f0b44e;
+  --pending-soft: #2c2110;
+  --pending-rail: #f0b44e;
+  --neutral-soft: #272338;
 
-    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.6);
-    --shadow-md: 0 2px 4px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.55);
-    --shadow-lg: 0 4px 8px rgb(0 0 0 / 0.5), 0 28px 56px rgb(0 0 0 / 0.6);
-    --shadow-pop: 0 14px 36px rgb(0 0 0 / 0.6), 0 0 0 1px var(--accent-soft-border),
-      0 0 34px var(--mint-glow);
-    --ring: 0 0 0 3px rgb(23 231 116 / 0.6), 0 0 0 5px rgb(0 0 0 / 0.4);
+  --terracotta: #d9825a;
+  --terracotta-soft: #2e1d15;
+  --emerald-bright: #2fbe77;
+  --mint-glow: rgb(52 208 124 / 0.3);
 
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.6);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.5), 0 10px 28px rgb(0 0 0 / 0.55);
+  --shadow-lg: 0 4px 8px rgb(0 0 0 / 0.5), 0 28px 56px rgb(0 0 0 / 0.6);
+  --shadow-pop: 0 14px 36px rgb(0 0 0 / 0.6), 0 0 0 1px var(--accent-soft-border),
+    0 0 30px var(--mint-glow);
+  --ring: 0 0 0 3px rgb(74 222 138 / 0.55), 0 0 0 5px rgb(0 0 0 / 0.4);
 }
 
 :root {
@@ -211,6 +240,8 @@
   --color-granted-rail: var(--granted-rail);
   --color-pending-rail: var(--pending-rail);
   --color-mint: var(--mint);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-soft: var(--terracotta-soft);
   --spacing-1: var(--space-1);
   --spacing-2: var(--space-2);
   --spacing-3: var(--space-3);
@@ -222,6 +253,7 @@
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
   --radius-full: var(--radius-full);
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
@@ -255,19 +287,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/*
- * ONE container width for the entire site — header, hero, every section, the question
- * flow, results and the footer.
- *
- * Before this, the page changed width four times on the way down: a 1152px header and
- * hero, a 680px steps section, a 768px trust grid, a 680px footer. Every left and right
- * edge jumped as you scrolled, which reads as "nothing is lined up" long before anyone can
- * say why. A single measure is the fix, and it is worth more than any amount of styling
- * inside those containers.
- */
+/* The reading column: prose, one question, one result. See the --measure comment above. */
 .measure {
   width: 100%;
   max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* The page frame: header, footer, and any section built from a grid. */
+.frame {
+  width: 100%;
+  max-width: var(--wide);
   margin-inline: auto;
 }
 
@@ -291,6 +321,22 @@ body {
 
 .skip-link:focus {
   inset-block-start: var(--space-1);
+}
+
+/*
+ * The numeric steps ask for an age or a rupee figure, and the browser's own spinner arrows
+ * sit inside that field as two tiny hit targets a few pixels tall — unusable for the hands
+ * this is built for, and visual noise next to a 36px number. The keyboard and the confirm
+ * button are the only ways forward, in both directions.
+ */
+input[type="number"] {
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
 }
 
 /* One visible focus treatment everywhere, legible on both themes. */
@@ -331,22 +377,17 @@ body {
   border-radius: var(--radius-md);
 }
 
-/* Pills share one height with the bubbles, so a badge row and an icon tile line up. */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding-inline: 1rem;
-  border-radius: var(--radius-full);
-  line-height: 1.2;
-}
-
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
+}
+
+/* A card that is the focus of its section rather than one of a row. */
+.card-feature {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
 }
 
 .card-interactive {
@@ -359,6 +400,55 @@ body {
   border-color: var(--border-strong);
 }
 
+/*
+ * The primary action, as one class rather than a repeated string of utilities. It appears
+ * on the landing page, at the foot of every question, and on the results empty state, and
+ * before this those three were three different sizes.
+ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.5rem;
+  padding: 0.875rem 1.75rem;
+  border-radius: var(--radius-lg);
+  background: var(--accent-fill);
+  color: var(--accent-text);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background: var(--accent-fill-hover);
+}
+
+.btn-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
 /* Each question fades up as it replaces the last one. Keyed on the step in the markup. */
 @keyframes step-in {
   from { opacity: 0; transform: translateY(10px); }
@@ -367,16 +457,6 @@ body {
 
 .step-enter {
   animation: step-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .card-interactive:hover { transform: none; }
 }
 
 /*
@@ -389,7 +469,6 @@ body {
   letter-spacing: -0.02em;
 }
 
-
 /*
  * Sections lift into place once as they enter the viewport.
  *
@@ -399,29 +478,18 @@ body {
  * blank column. The animation is a nicety; the content is not.
  */
 .reveal {
-  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .js .reveal[data-shown="false"] {
   opacity: 0;
-  transform: translateY(18px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js .reveal[data-shown="false"] {
-    opacity: 1;
-    transform: none;
-  }
-  .reveal { transition: none; }
+  transform: translateY(22px);
 }
 
 html {
   scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -431,9 +499,10 @@ html {
  * ------------------------------------------------------------------------- */
 
 /*
- * Aurora: three slow-drifting colour fields behind the hero, drawn from the palette. They
+ * Aurora: two slow-drifting colour fields behind the hero, drawn from the palette. They
  * sit on a `-1` layer inside an isolated stacking context, so they can never paint over
- * text or intercept a tap.
+ * text or intercept a tap. On paper they are deliberately faint — the point is a warm
+ * gradient wash, not two visible blobs.
  */
 .aurora {
   position: relative;
@@ -448,27 +517,27 @@ html {
   position: absolute;
   z-index: -1;
   border-radius: 50%;
-  filter: blur(72px);
-  opacity: 0.55;
+  filter: blur(80px);
+  opacity: 0.4;
   pointer-events: none;
 }
 
 .aurora::before {
-  width: 40rem;
-  height: 40rem;
-  inset-block-start: -14rem;
-  inset-inline-start: -10rem;
-  background: radial-gradient(circle, var(--mint) 0%, transparent 68%);
-  animation: drift-a 22s ease-in-out infinite alternate;
+  width: 44rem;
+  height: 44rem;
+  inset-block-start: -18rem;
+  inset-inline-start: -12rem;
+  background: radial-gradient(circle, var(--emerald-bright) 0%, transparent 68%);
+  animation: drift-a 24s ease-in-out infinite alternate;
 }
 
 .aurora::after {
-  width: 34rem;
-  height: 34rem;
-  inset-block-start: -8rem;
+  width: 36rem;
+  height: 36rem;
+  inset-block-end: -14rem;
   inset-inline-end: -12rem;
-  background: radial-gradient(circle, var(--indigo) 0%, transparent 66%);
-  animation: drift-b 26s ease-in-out infinite alternate;
+  background: radial-gradient(circle, var(--terracotta) 0%, transparent 66%);
+  animation: drift-b 28s ease-in-out infinite alternate;
 }
 
 @keyframes drift-a {
@@ -478,14 +547,14 @@ html {
 
 @keyframes drift-b {
   from { transform: translate3d(0, 0, 0) scale(1.08); }
-  to   { transform: translate3d(-5rem, 5rem, 0) scale(0.95); }
+  to   { transform: translate3d(-5rem, -4rem, 0) scale(0.95); }
 }
 
 /*
  * The hover "pop". One utility so every interactive surface lifts identically: a rise, a
- * slight scale, and a mint glow. `will-change` is deliberately absent — on the cheap
- * Android hardware this audience uses, promoting a dozen cards to their own layers costs
- * more than the animation is worth.
+ * slight scale, and a glow. `will-change` is deliberately absent — on the cheap Android
+ * hardware this audience uses, promoting a dozen cards to their own layers costs more than
+ * the animation is worth.
  */
 .pop {
   transition:
@@ -496,14 +565,14 @@ html {
 
 @media (hover: hover) {
   .pop:hover {
-    transform: translateY(-6px) scale(1.02);
+    transform: translateY(-4px);
     box-shadow: var(--shadow-pop);
     border-color: var(--accent-soft-border);
   }
 }
 
 .pop:active {
-  transform: translateY(-2px) scale(0.995);
+  transform: translateY(-1px) scale(0.995);
 }
 
 /* The primary action gets a light sweep across it on hover, once. */
@@ -520,7 +589,7 @@ html {
   background: linear-gradient(
     100deg,
     transparent 20%,
-    rgb(255 255 255 / 0.45) 50%,
+    rgb(255 255 255 / 0.28) 50%,
     transparent 80%
   );
   pointer-events: none;
@@ -536,19 +605,15 @@ html {
   to { translate: 120% 0; }
 }
 
-/* Scroll reveal, upgraded: rises and settles from slightly small. */
-.js .reveal[data-shown="false"] {
-  opacity: 0;
-  transform: translateY(26px) scale(0.985);
-}
-
-.reveal {
-  transition:
-    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 @media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html { scroll-behavior: auto; }
+  .card-interactive:hover { transform: none; }
   .aurora::before,
   .aurora::after { animation: none; }
   .pop, .pop:hover, .pop:active { transform: none; transition: none; }
@@ -575,6 +640,7 @@ html {
     --shadow-sm: none;
     --shadow-md: none;
     --shadow-lg: none;
+    --shadow-pop: none;
   }
 
   header,

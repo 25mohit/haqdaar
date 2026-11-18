@@ -13,7 +13,7 @@ export default function PrintButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => window.print()}
-      className="pop inline-flex min-h-12 items-center gap-2 rounded-[var(--radius-lg)] border border-border bg-surface px-5 py-3 text-lg font-semibold text-text print:hidden"
+      className="btn-secondary pop w-full text-lg print:hidden"
     >
       <Printer aria-hidden="true" className="size-5" strokeWidth={2} />
       {label}

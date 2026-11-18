@@ -13,9 +13,9 @@ import { APP_NAME } from "@/lib/config";
 export default function SiteFooter({ langCode }: { langCode: string }) {
   return (
     <footer className="mt-auto border-t border-border bg-bg-elevated print:hidden">
-      <div className="measure flex items-start gap-3 px-5 py-5">
+      <div className="frame flex items-start gap-3 px-5 py-6 sm:px-8">
         <Landmark aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-text-faint" />
-        <p className="text-base leading-relaxed text-text-muted">
+        <p className="max-w-[var(--measure)] text-base leading-relaxed text-text-muted">
           {t(langCode, "footer.notGovernment")}
           <span className="ms-2 text-text-faint">{APP_NAME}</span>
         </p>

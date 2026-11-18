@@ -26,13 +26,8 @@ export const HERO = {
     hi: "कुछ आसान सवालों के जवाब दीजिए। देखिए आप किन योजनाओं के लिए पात्र लगते हैं, कौन से कागज़ ले जाने हैं, और किस दफ़्तर जाना है।",
   },
   cta: { en: "Choose your language", hi: "अपनी भाषा चुनिए" },
+  start: { en: "Start now", hi: "अभी शुरू कीजिए" },
 } satisfies Record<string, Bilingual>;
-
-export const STATS: { value: string; label: Bilingual }[] = [
-  { value: "6", label: { en: "schemes checked", hi: "योजनाएँ जाँची जाती हैं" } },
-  { value: "13", label: { en: "languages", hi: "भाषाएँ" } },
-  { value: "0", label: { en: "answers stored", hi: "जवाब सेव होते हैं" } },
-];
 
 export const STEPS: { title: Bilingual; body: Bilingual }[] = [
   {
@@ -102,21 +97,21 @@ export const SCHEMES_HEADING: Bilingual = {
   hi: "यह आपके लिए क्या जाँचता है",
 };
 
+/** Section headings. */
+export const SECTION = {
+  stepsHeading: {
+    en: "Three steps, and you are done",
+    hi: "तीन क़दम, और काम पूरा",
+  },
+  trustHeading: {
+    en: "Nothing here is guesswork",
+    hi: "यहाँ कुछ भी अंदाज़े से नहीं है",
+  },
+} satisfies Record<string, Bilingual>;
+
 export const FOOTER_NOTE: Bilingual = {
   en: "Twelve of the thirteen languages were translated by a computer and have not yet been checked by a native speaker.",
   hi: "तेरह में से बारह भाषाओं का अनुवाद कंप्यूटर ने किया है और किसी मूल वक्ता ने अभी उसे जाँचा नहीं है।",
-};
-
-/** The three claims in the hero badge row, each shown with its own icon. */
-export const TRUST_BADGES: { key: "free" | "noAccount" | "noDatabase"; text: Bilingual }[] = [
-  { key: "free", text: { en: "Free", hi: "मुफ़्त" } },
-  { key: "noAccount", text: { en: "No account", hi: "कोई खाता नहीं" } },
-  { key: "noDatabase", text: { en: "Nothing saved", hi: "कुछ सेव नहीं होता" } },
-];
-
-export const EXAMPLE_LABEL: Bilingual = {
-  en: "Example result",
-  hi: "उदाहरण परिणाम",
 };
 
 export const VERIFIED_LABEL: Bilingual = {

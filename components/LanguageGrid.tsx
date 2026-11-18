@@ -1,14 +1,19 @@
 import Link from "next/link";
-import { BadgeCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck } from "lucide-react";
 import { LANGUAGES } from "@/lib/languages";
 
 /**
  * Choosing a language is the first step of the product, not a link to a step, so this grid
- * sits in the hero rather than behind a call-to-action that scrolls somewhere.
+ * is the page's centrepiece rather than a footnote under the copy.
  *
  * Each tile carries the language in its own script at full size and its English name
  * beneath, muted — the second line is for the younger relative or clerk helping an elderly
  * user, who may not read the script but will recognise "Malayalam".
+ *
+ * The grid tops out at four columns, not five or six. Thirteen tiles across five columns
+ * leaves a three-tile orphan row that reads as a mistake; four gives 4/4/4/1, and the
+ * single tile on the last row is English, which is the one language a reader who has not
+ * found their own script will fall back to — so the odd tile out is the useful one.
  */
 export default function LanguageGrid({
   verifiedLabel,
@@ -18,29 +23,45 @@ export default function LanguageGrid({
   className?: string;
 }) {
   return (
-    <ul className={`grid grid-cols-2 items-stretch gap-3 sm:grid-cols-3 ${className}`}>
+    <ul
+      className={`grid grid-cols-2 items-stretch gap-3 sm:grid-cols-3 lg:grid-cols-4 ${className}`}
+    >
       {LANGUAGES.map((lang) => (
         <li key={lang.code}>
           <Link
             href={`/${lang.code}/questions`}
             lang={lang.code}
             dir={lang.rtl ? "rtl" : "ltr"}
-            className="card pop relative flex h-full min-h-[4.5rem] flex-col items-center justify-center gap-0.5 px-3 py-3 text-center no-underline"
+            className="card pop group relative flex h-full min-h-[6rem] flex-col items-center justify-center gap-1 px-4 py-5 text-center no-underline"
           >
             {lang.nativeSpeakerReviewed && (
               <span
-                className="absolute end-2 top-2 text-accent"
+                className="absolute end-2.5 top-2.5 text-accent"
                 title={verifiedLabel}
                 aria-label={verifiedLabel}
               >
                 <BadgeCheck aria-hidden="true" className="size-5" strokeWidth={2} />
               </span>
             )}
-            <span className="text-xl font-semibold leading-tight text-text">
+            <span className="font-display text-2xl font-bold leading-tight text-text">
               {lang.nativeLabel}
             </span>
-            <span lang="en-IN" dir="ltr" className="text-sm leading-tight text-text-faint">
+            <span
+              lang="en-IN"
+              dir="ltr"
+              className="flex items-center gap-1 text-sm leading-tight text-text-faint"
+            >
               {lang.englishName}
+              {/*
+                The arrow appears on hover on a pointer device and is simply absent on a
+                touch screen, where there is no hover state to reveal it and the whole tile
+                is already the tap target.
+              */}
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 opacity-0 transition-opacity group-hover:opacity-100 rtl:rotate-180"
+                strokeWidth={2.5}
+              />
             </span>
           </Link>
         </li>
