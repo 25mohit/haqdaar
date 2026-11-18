@@ -377,22 +377,6 @@ input[type="number"]::-webkit-inner-spin-button {
   border-radius: var(--radius-md);
 }
 
-.bubble-lg {
-  width: 3.5rem;
-  height: 3.5rem;
-}
-
-/* Pills share one height with the bubbles, so a badge row and an icon tile line up. */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding-inline: 1rem;
-  border-radius: var(--radius-full);
-  line-height: 1.2;
-}
-
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -463,21 +447,6 @@ input[type="number"]::-webkit-inner-spin-button {
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
-}
-
-/*
- * A section label: small, wide-tracked, in the accent. It replaces the pattern of opening
- * every section with a bare heading, which left the page with no visual rhythm at all.
- */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
 }
 
 /* Each question fades up as it replaces the last one. Keyed on the step in the markup. */
@@ -579,30 +548,6 @@ html {
 @keyframes drift-b {
   from { transform: translate3d(0, 0, 0) scale(1.08); }
   to   { transform: translate3d(-5rem, -4rem, 0) scale(0.95); }
-}
-
-/*
- * A hairline grid behind a section — the graph-paper texture of a form. Two repeating
- * gradients, no image request, and it fades out towards the bottom so it never competes
- * with the content sitting on it.
- */
-.ruled {
-  position: relative;
-  isolation: isolate;
-}
-
-.ruled::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 3rem 3rem;
-  opacity: 0.5;
-  mask-image: linear-gradient(to bottom, black, transparent 78%);
 }
 
 /*
@@ -732,8 +677,7 @@ html {
   }
 
   .aurora::before,
-  .aurora::after,
-  .ruled::before {
+  .aurora::after {
     display: none;
   }
 }

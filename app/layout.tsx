@@ -205,6 +205,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html
       lang={getLanguage(langCode).code}
       className={`${SCRIPT_FONT_VARIABLES} h-full antialiased`}
+      // The pre-paint script below adds `js` and `data-theme` to this element before
+      // React hydrates. Expected, and scoped to this element's own attributes only.
+      suppressHydrationWarning
     >
       <head>
         {/*
