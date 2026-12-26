@@ -1,0 +1,33 @@
+name: Bug
+description: Something in the app is broken or hard to use.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Please use made-up answers, and remove personal details from screenshots.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+      placeholder: |
+        1. Choose Tamil
+        2. Enter age 67
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language chosen in the app
+  - type: input
+    id: device
+    attributes:
+      label: Phone or computer, and browser
+      description: Mention a screen reader or large text if you use one.

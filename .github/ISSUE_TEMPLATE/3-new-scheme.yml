@@ -1,0 +1,39 @@
+name: New scheme
+description: Suggest a central or state scheme to add.
+title: "Scheme: "
+labels: ["scheme"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Official name of the scheme
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Central, or which state?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: A link to a .gov.in or .nic.in page, or the site of the body that officially runs the scheme.
+      placeholder: https://...gov.in/...
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Who can get it, and what do they get?
+      description: From the official page. Say what you are unsure about.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I can do the research
+        - label: I can write the code

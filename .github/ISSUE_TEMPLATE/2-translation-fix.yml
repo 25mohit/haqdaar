@@ -1,0 +1,35 @@
+name: Translation fix
+description: Some words are wrong, unclear or too formal.
+title: "Translation: "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: You can also fix it yourself on GitHub's website. See the [translator guide](https://github.com/waazy-w/haqdaar/blob/main/CONTRIBUTING.md#review-a-translation).
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [Assamese, Bengali, English, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Urdu]
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Text now
+      description: Copy it from the app, or say which screen it is on.
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: Better text, and why
+    validations:
+      required: true
+  - type: dropdown
+    id: fluent
+    attributes:
+      label: Are you fluent in this language?
+      options: ["Yes", "Partly", "No, someone told me about it"]
+    validations:
+      required: true

@@ -1,0 +1,122 @@
+# Contributing to Haqdaar
+
+Thank you for helping. A mistake here can cost someone a day's wage and a bus fare, so we check things carefully. Small, well-checked changes are the best kind.
+
+Pick your path:
+
+- [Review a translation](#review-a-translation): no coding needed
+- [Add or fix a scheme](#add-or-fix-a-scheme)
+- [Improve the code](#improve-the-code)
+
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). By contributing, you agree that your work is released under the [MIT License](LICENSE).
+
+**Never put a real person's details in an issue, a pull request or a screenshot.** Use made-up answers.
+
+## Review a translation
+
+You need to be fluent in the language. You can do everything on GitHub's website.
+
+All twelve languages except English were translated by a computer. The app tells users this until a fluent speaker has reviewed the whole file.
+
+| Language | File | Language | File |
+|---|---|---|---|
+| Assamese | [as-IN.ts](content/i18n/as-IN.ts) | Marathi | [mr-IN.ts](content/i18n/mr-IN.ts) |
+| Bengali | [bn-IN.ts](content/i18n/bn-IN.ts) | Odia | [or-IN.ts](content/i18n/or-IN.ts) |
+| Gujarati | [gu-IN.ts](content/i18n/gu-IN.ts) | Punjabi | [pa-IN.ts](content/i18n/pa-IN.ts) |
+| Hindi | [hi-IN.ts](content/i18n/hi-IN.ts) | Tamil | [ta-IN.ts](content/i18n/ta-IN.ts) |
+| Kannada | [kn-IN.ts](content/i18n/kn-IN.ts) | Telugu | [te-IN.ts](content/i18n/te-IN.ts) |
+| Malayalam | [ml-IN.ts](content/i18n/ml-IN.ts) | Urdu | [ur-IN.ts](content/i18n/ur-IN.ts) |
+
+### Steps
+
+1. Open the [English file](content/i18n/en-IN.ts) in one browser tab. It is the original.
+2. Open your language's file in another tab and click the pencil icon, "Edit this file". GitHub makes your own copy (a "fork") for you.
+3. Each line looks like this. Change only the text inside the quotes on the right:
+
+   ```ts
+   "q.age.label": "How old are you?",
+   ```
+
+   Keep the name on the left, both pairs of quotes and the comma. To use a `"` inside the text, write `\"`.
+4. Click **Commit changes**, then **Propose changes**, then **Create pull request**.
+5. In the pull request, say whether you checked the **whole file** or only some lines, and that you are fluent. Checks run by themselves. If one fails, we will help.
+
+You don't have to finish the file. Fixing one bad line is useful.
+
+### What to check
+
+- **Meaning.** Does it say the same thing as the English? Watch "appear to" and "may": we never promise that someone will get a benefit.
+- **Everyday words.** Would an older person with little schooling understand it when it is read aloud? Prefer the word people say to the formal one.
+- **Respect.** Use the polite form of "you" everywhere.
+- **Official names.** Ration card types and certificates should match the words on the real papers in your state. If people use the English word, keep it.
+- **Numbers and units.** The examples, "acres" and "%" must match the English.
+- **Buttons.** Short, and clear about what happens next.
+- **Nothing missing.** No line left in English by accident, or cut short.
+
+If a word differs by region, choose the most widely understood one and mention the other in the pull request.
+
+### When a language counts as reviewed
+
+`nativeSpeakerReviewed` changes to `true` only after a fluent speaker has reviewed **the whole file**. Fixing some lines is not enough. A translation by another tool or AI model never counts.
+
+A maintainer makes this change, in one commit: the `Native-speaker reviewed:` line at the top of the language file, the flag in [`lib/languages.ts`](lib/languages.ts), and the "twelve languages" notice in the README and [`content/landing.ts`](content/landing.ts). A test fails if the line and the flag disagree.
+
+## Add or fix a scheme
+
+**Every number, document and exclusion needs an official source.** That means a `.gov.in` or `.nic.in` page, or the site of the body that officially runs the scheme (for example PFRDA for Atal Pension Yojana). News sites, blogs, exam-preparation sites, Wikipedia and AI answers can help you find the official page, but they are never the source.
+
+If you can't write code, open a ["New scheme"](https://github.com/waazy-w/haqdaar/issues/new/choose) or ["Wrong or outdated rule"](https://github.com/waazy-w/haqdaar/issues/new/choose) issue with the official links. That research is most of the work.
+
+1. **Research.** Open the official pages yourself. Add `docs/research/<scheme>.md` in the same format as [pmjjby.md](docs/research/pmjjby.md): what you opened, each value with its link, conflicts between sources, and what you could *not* verify.
+2. **Look hard at the edges.** "18 to 40" can mean "until the 40th birthday" or "including age 40". [apy.md](docs/research/apy.md) shows how this changes the answer.
+3. **Write the rule file.** Add `lib/rules/<scheme>.ts`, following [pmjjby.ts](lib/rules/pmjjby.ts) (simple) or [ignoaps.ts](lib/rules/ignoaps.ts) (with "you are close" bands). The fields are described in [types.ts](lib/rules/types.ts).
+   - `test` decides if a rule is met. `withinReach` marks a failed rule as "you are close", for example age 58 when the limit is 60. Leave it out if the person can never meet the rule.
+   - If the questionnaire doesn't ask about something, don't guess. Put it in `commonRejections` and explain it in the comment at the top.
+   - Set `checkedOn` to the day you opened the page.
+4. **Test both sides of every limit.** In `tests/rules/`, check the last value that passes, the first that fails, and the edges of any "you are close" band. See [ignoaps.test.ts](tests/rules/ignoaps.test.ts).
+5. **Register it** in [`lib/rules/index.ts`](lib/rules/index.ts), then run the checks below.
+
+If a value can't be verified, leave the scheme unregistered and say so in the pull request.
+
+**State schemes:** no state scheme exists yet, and results are not filtered by state. The first one needs a small change so that people in other states don't see it. Please open an issue before you start.
+
+## Improve the code
+
+You need Node.js 24 (see [`.nvmrc`](.nvmrc)). No API key is needed for anything here.
+
+```bash
+npm ci
+npm run dev        # http://localhost:3000
+```
+
+Before you open a pull request, run what CI runs:
+
+```bash
+npm test
+npm run typecheck
+npm run lint
+npm run build
+```
+
+The build downloads fonts from Google, so it needs the internet. The tests don't.
+
+Read [docs/architecture.md](docs/architecture.md) first. A few rules don't bend:
+
+- **Code decides eligibility. The model only explains.** Nothing a model writes may affect an outcome.
+- **Nothing is stored or logged.** No analytics, no cookies, no answers in URLs or logs.
+- **It must work with no API key**, and tests must never call a real API.
+- **Every visible word goes through `content/i18n`**, in all thirteen languages. Mark new machine translations in the pull request.
+- **It must work for its users:** cheap phones, slow connections, screen readers, large text, and right-to-left Urdu. Use `ms-`/`me-`/`text-start`, not `ml-`/`mr-`/`text-left`.
+
+This project uses a recent Next.js. If something looks unfamiliar, the matching docs are in `node_modules/next/dist/docs/`.
+
+### Adding a language
+
+1. Add a row to `LANGUAGES` in [`lib/languages.ts`](lib/languages.ts) with `nativeSpeakerReviewed: false`.
+2. Create `content/i18n/<code>.ts` with every key from [`keys.ts`](content/i18n/keys.ts), starting with the same "Native-speaker reviewed: NO" comment as the others. Register it in [`content/i18n/index.ts`](content/i18n/index.ts).
+3. If the script is new, add its Noto Sans font in [`app/layout.tsx`](app/layout.tsx) and to `--font-script-stack` in [`app/globals.css`](app/globals.css).
+4. Update the counts in [`tests/languages.test.ts`](tests/languages.test.ts).
+
+## Pull requests
+
+Keep each one to a single change. A maintainer reviews every pull request, and scheme changes are checked against the official source again before merging. This is a volunteer project, so replies can take a few days.
