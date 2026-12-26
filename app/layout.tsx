@@ -70,7 +70,7 @@ const geistMono = Geist_Mono({
  * language; Geist (Latin) keeps `next/font`'s default preload too, since it is the base UI
  * font on every route including the language picker. The picker itself still fetches all
  * eleven scripts, because it is the one page that genuinely renders all thirteen native
- * labels at once — see the page-weight measurements in `README.md`.
+ * labels at once — see the page-weight measurements in `docs/architecture.md`.
  */
 const notoDevanagari = Noto_Sans_Devanagari({
   variable: "--font-noto-devanagari",

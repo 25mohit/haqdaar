@@ -9,7 +9,7 @@ type Theme = "light" | "dark";
 /**
  * The one thing this app puts in browser storage, and deliberately the only one: a single
  * string, "light" or "dark". It is a display preference, not personal data — no answer, and
- * nothing derived from one, is ever persisted (see the README). Without it the theme resets
+ * nothing derived from one, is ever persisted (see docs/privacy.md). Without it the theme resets
  * on every navigation, which is worse than storing five characters.
  */
 const STORAGE_KEY = "haqdaar-theme";
