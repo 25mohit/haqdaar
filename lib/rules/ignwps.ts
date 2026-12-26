@@ -47,9 +47,8 @@ const scheme: Scheme = {
     "Missing the husband's death registration certificate.",
     "Your household is not on the BPL list — this is checked against the official list, not against your ration card alone.",
     "Remarriage ends the pension; the Gram Panchayat looks into a reported remarriage and gives you a hearing before deciding.",
-    "If you are 60 or older you may also meet the rules for the old-age pension (IGNOAPS) — ask the office which one to apply for.",
+    "If you are 60 or older you may also meet the rules for the old-age pension (IGNOAPS), and some states, such as Tamil Nadu, tell you to apply for that one instead — ask the office which one to apply for.",
     "The office may use the new name, Pradhan Mantri Vidhawa Pension Yojana. It is the same pension.",
-    "In some states, such as Tamil Nadu, a widow aged 60 or over is told to apply for the old-age pension instead — ask which one to apply for.",
   ],
   stateTopUpPossible: true,
   sources: [
