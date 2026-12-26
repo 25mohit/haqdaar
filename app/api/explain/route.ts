@@ -16,7 +16,7 @@ const BodySchema = z.object({
 const ORDER = { qualifies: 0, near_miss: 1, not_eligible: 2 } as const;
 
 export async function POST(request: Request) {
-  // Before anything else: this endpoint makes six model calls per submission, so the cheap
+  // Before anything else: this endpoint makes one model call per scheme on every submission, so the cheap
   // guard runs before the body is even read. The response carries no detail about the
   // caller and nothing is logged.
   const limit = checkRateLimit(clientIdFrom(request.headers));
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
       } catch {
         // explain()/verify() are best-effort and documented as never throwing, but that
         // contract is enforced by convention, not by the type system. One scheme's prose
-        // generation failing must not cost the person the other five determinations —
+        // generation failing must not cost the person every other determination —
         // degrade this entry only, using the rule file's own words.
         explanation = stubExplanation(input);
       }

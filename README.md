@@ -1,8 +1,8 @@
 # Haqdaar
 
 Haqdaar ("the one entitled to it") is a mobile web questionnaire that tells a low-income
-older person in India which central government welfare schemes they appear to qualify for,
-in their own language, on a phone with a small screen and a slow connection.
+person in India which central government welfare schemes they appear to qualify for or can
+join, in their own language, on a phone with a small screen and a slow connection.
 
 It is built for someone who has likely never filled in a government form online: one
 question per screen, large tap targets, short plain-language text, a "how far are you from
@@ -351,7 +351,7 @@ availability, quota, or cost.
 
 ## Rate limiting
 
-`/api/explain` makes six Claude calls per submission, so it is capped per caller: eight
+`/api/explain` makes one Claude call per scheme on every submission (eleven today), so it is capped per caller: eight
 requests a minute, keyed on the forwarded client address, refusing with `429` and a
 `Retry-After` header.
 
