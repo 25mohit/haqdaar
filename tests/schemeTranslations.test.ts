@@ -1,0 +1,194 @@
+import { readFileSync } from "node:fs";
+import { describe, it, expect } from "vitest";
+import { NextRequest } from "next/server";
+import { POST } from "@/app/api/explain/route";
+import {
+  ASK_ABOUT_SCHEME,
+  DOES_NOT_APPLY,
+  SCHEME_TRANSLATIONS,
+  TRANSLATION_NOTE,
+  localizeScheme,
+  schemeText,
+  translationNote,
+} from "@/content/schemes";
+import { stubExplanation } from "@/lib/explain/client";
+import { evaluate } from "@/lib/engine/evaluate";
+import { LANGUAGES } from "@/lib/languages";
+import { SCHEMES } from "@/lib/rules";
+import type { Scheme } from "@/lib/rules/types";
+import type { Answers } from "@/lib/answers";
+
+const MONTHS: Record<string, string[]> = {
+  "en-IN": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  "hi-IN": ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"],
+  "te-IN": ["జనవరి", "ఫిబ్రవరి", "మార్చి", "ఏప్రిల్", "మే", "జూన్", "జూలై", "ఆగస్టు", "సెప్టెంబర్", "అక్టోబర్", "నవంబర్", "డిసెంబర్"],
+};
+const LAKH: Record<string, string> = { "en-IN": "lakh", "hi-IN": "लाख", "te-IN": "లక్ష" };
+const SCRIPT: Record<string, RegExp> = { "hi-IN": /\p{Script=Devanagari}/u, "te-IN": /\p{Script=Telugu}/u };
+
+const asciiDigits = (s: string) =>
+  s.replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x0966)).replace(/[౦-౯]/g, (d) => String(d.charCodeAt(0) - 0x0c66));
+
+/** Everything in a line that must survive translation: every number with its ₹, % or "lakh"
+ * attached, months, web addresses and abbreviations. Sorted, since word order differs. */
+function facts(text: string, lang: string): string[] {
+  const s = asciiDigits(text);
+  const amounts = [...s.matchAll(/₹?\d[\d,]*(?:\.\d+)?%?(?:\s+\p{L}[\p{L}\p{M}]*)?/gu)].map(([m]) => {
+    const [number, word = ""] = m.split(/\s+/);
+    return number.replace(/,/g, "") + (word.startsWith(LAKH[lang]) ? " lakh" : "");
+  });
+  // Not inside a longer word: Telugu "మే" (May) also begins ordinary words.
+  const months = MONTHS[lang].flatMap((name, i) =>
+    [...s.matchAll(new RegExp(`(?<![\\p{L}\\p{M}])${name}(?=\\u200c|(?![\\p{L}\\p{M}]))`, "gu"))].map(() => `month ${i + 1}`),
+  );
+  const sites = [...s.matchAll(/[a-z]{2,}(?:\.[a-z]{2,})+/g)].map(([m]) => m);
+  const short = [...s.matchAll(/(?<![A-Za-z])[A-Z][A-Z-]*[A-Z](?![A-Za-z])/g)].map(([m]) => m);
+  return [...amounts, ...months, ...sites, ...short].sort();
+}
+
+/** Additions that only help the reader: the usual short form after a translated word. */
+const ADDED_SHORT_FORMS = ["KYC", "TC"];
+/** Capitals that are an ordinary word: "voter ID" becomes "voter card". */
+const ORDINARY_WORDS = ["ID"];
+
+function lines(scheme: Scheme): string[] {
+  return [
+    scheme.name,
+    scheme.benefit,
+    ...scheme.documents,
+    scheme.office,
+    ...scheme.commonRejections,
+    ...scheme.criteria.map((c) => c.describe),
+  ];
+}
+const FIXED = [ASK_ABOUT_SCHEME, DOES_NOT_APPLY, TRANSLATION_NOTE];
+const ENGLISH = [...new Set([...SCHEMES.flatMap(lines), ...FIXED])];
+
+describe.each(Object.keys(SCHEME_TRANSLATIONS))("scheme translations: %s", (lang) => {
+  const { reviewed, text } = SCHEME_TRANSLATIONS[lang];
+
+  it("translates every line, and has none left over from an old rule", () => {
+    expect(ENGLISH.filter((e) => !text[e]?.trim()), "missing").toEqual([]);
+    expect(Object.keys(text).filter((e) => !ENGLISH.includes(e)), "no longer used").toEqual([]);
+    for (const e of ENGLISH) expect(text[e], e).toMatch(SCRIPT[lang]);
+  });
+
+  it("keeps every number, amount, percentage, date, web address and abbreviation", () => {
+    for (const english of ENGLISH) {
+      const expected = facts(english, "en-IN").filter((f) => !ORDINARY_WORDS.includes(f));
+      const actual = facts(text[english], lang).filter(
+        (f) => expected.includes(f) || !ADDED_SHORT_FORMS.includes(f),
+      );
+      expect(actual, `${english}\n→ ${text[english]}`).toEqual(expected);
+    }
+  });
+
+  it("keeps the same number of documents, reasons and rules, with no two alike", () => {
+    for (const scheme of SCHEMES) {
+      const local = localizeScheme(scheme, lang);
+      for (const field of ["documents", "commonRejections", "criteria"] as const) {
+        expect(local[field].length, `${scheme.id} ${field}`).toBe(scheme[field].length);
+      }
+      expect(new Set(local.documents).size, scheme.id).toBe(scheme.documents.length);
+      expect(new Set(local.commonRejections).size, scheme.id).toBe(scheme.commonRejections.length);
+      expect(local.sources).toBe(scheme.sources);
+    }
+  });
+
+  it("keeps the place where the scheme's name goes", () => {
+    expect(text[ASK_ABOUT_SCHEME].split("{scheme}")).toHaveLength(2);
+  });
+
+  it("states its review status in the file and on screen", () => {
+    const file = readFileSync(`content/schemes/${lang}.ts`, "utf8");
+    const header = file.match(/^\/\/ Native-speaker reviewed: (YES|NO)\b/);
+    expect(header?.[1]).toBe(reviewed ? "YES" : "NO");
+    expect(translationNote(lang)).toBe(reviewed ? undefined : text[TRANSLATION_NOTE]);
+  });
+});
+
+describe("the checks above catch real mistakes", () => {
+  it.each([
+    ["a changed amount", "₹300 a month", "₹200 महीना"],
+    ["a lost rupee sign", "₹300 a month", "300 महीना"],
+    ["a lost lakh", "₹2 lakh", "₹2"],
+    ["a changed percentage", "40%", "80%"],
+    ["a lost percent sign", "40%", "40"],
+    ["a changed month", "1 June", "1 जुलाई"],
+    ["an added age", "until 60", "60 से 79 तक"],
+    ["a changed web address", "maandhan.in", "maandhan.com"],
+  ])("%s", (_name, english, hindi) => {
+    expect(facts(hindi, "hi-IN")).not.toEqual(facts(english, "en-IN"));
+  });
+
+  it("reads numbers written in the language's own digits", () => {
+    expect(facts("₹१,०००", "hi-IN")).toEqual(facts("₹1,000", "en-IN"));
+  });
+});
+
+describe("falling back to English", () => {
+  it("shows the English when a rule's wording is newer than its translation", () => {
+    const changed = { ...SCHEMES[0], benefit: "A brand new benefit." };
+    const local = localizeScheme(changed, "te-IN");
+    expect(local.benefit).toBe("A brand new benefit.");
+    expect(local.name).not.toBe(changed.name);
+  });
+
+  it("shows the English for a language without scheme translations", () => {
+    expect(lines(localizeScheme(SCHEMES[0], "ta-IN"))).toEqual(lines(SCHEMES[0]));
+    expect(schemeText("xx-XX", "Aadhaar card")).toBe("Aadhaar card");
+    expect(translationNote("ta-IN")).toBeUndefined();
+    expect(translationNote("en-IN")).toBeUndefined();
+  });
+});
+
+const base: Answers = {
+  ageYears: 65, monthlyHouseholdIncomeInr: 5000, landOwnedAcres: 1, householdSize: 2,
+  rationCard: "priority", maritalStatus: "widowed", hasDisability: false, disabilityPercent: null,
+  alreadyReceivesGovernmentPension: false, stateCode: "TG",
+};
+const PEOPLE: Answers[] = [
+  base,
+  { ...base, ageYears: 58, rationCard: "none" },
+  { ...base, ageYears: 30, maritalStatus: "married", hasDisability: true, disabilityPercent: 80 },
+  { ...base, ageYears: 17, landOwnedAcres: 0, maritalStatus: "single" },
+  { ...base, ageYears: 82, alreadyReceivesGovernmentPension: true, monthlyHouseholdIncomeInr: 20000 },
+];
+
+describe("the language never changes the result", () => {
+  it("gives every language the same outcomes, sources and counts", async () => {
+    for (const [i, answers] of PEOPLE.entries()) {
+      const shape = async (langCode: string) => {
+        const res = await POST(
+          new NextRequest("http://localhost/api/explain", {
+            method: "POST",
+            headers: { "x-forwarded-for": `10.0.${i}.${LANGUAGES.findIndex((l) => l.code === langCode)}` },
+            body: JSON.stringify({ answers, langCode }),
+          }),
+        );
+        expect(res.status).toBe(200);
+        const { results } = await res.json();
+        return results.map((r: Record<string, never> & { explanation: Record<string, string[]> }) => [
+          r.schemeId, r.outcome, r.sources, r.stateTopUpPossible,
+          (r.failedCriteria as string[]).length,
+          r.explanation.documents.length, r.explanation.whyRejected.length,
+        ]);
+      };
+      const english = await shape("en-IN");
+      for (const { code } of LANGUAGES) expect(await shape(code), code).toEqual(english);
+    }
+  });
+
+  it.each(Object.keys(SCHEME_TRANSLATIONS))("leaves no English sentence on a %s card", (langCode) => {
+    for (const answers of PEOPLE) {
+      for (const determination of evaluate(answers, SCHEMES)) {
+        const scheme = SCHEMES.find((s) => s.id === determination.schemeId)!;
+        const e = stubExplanation({ scheme, determination, langCode });
+        for (const line of [e.headline, e.whatYouGet, e.whereToGo, e.nextStep, ...e.documents, ...e.whyRejected]) {
+          expect(line).toMatch(SCRIPT[langCode]);
+          expect(line, "three English words in a row").not.toMatch(/\b[a-z]{2,} [a-z]{2,} [a-z]{2,}\b/);
+        }
+      }
+    }
+  });
+});

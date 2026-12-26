@@ -22,7 +22,7 @@ npm ci
 npm run dev
 ```
 
-Open <http://localhost:3000>, pick a language and answer the questions. Without an API key, the explanations are plain English text from the rule files. The eligibility answers are the same either way.
+Open <http://localhost:3000>, pick a language and answer the questions. Without an API key, the scheme details come from the rule files: in Telugu, Hindi and English, and in English for the other languages. The eligibility answers are the same in every language.
 
 ## Three ways to help
 

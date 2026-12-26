@@ -27,6 +27,15 @@ All twelve languages except English were translated by a computer. The app tells
 | Kannada | [kn-IN.ts](content/i18n/kn-IN.ts) | Telugu | [te-IN.ts](content/i18n/te-IN.ts) |
 | Malayalam | [ml-IN.ts](content/i18n/ml-IN.ts) | Urdu | [ur-IN.ts](content/i18n/ur-IN.ts) |
 
+**Telugu and Hindi have a second file**, with the details of each scheme: what you get, the papers to carry, where to go and why people are turned away. These matter most, because people act on them.
+
+| Language | Scheme details |
+|---|---|
+| Hindi | [content/schemes/hi-IN.ts](content/schemes/hi-IN.ts) |
+| Telugu | [content/schemes/te-IN.ts](content/schemes/te-IN.ts) |
+
+In the other languages the scheme details still appear in English. See [Translate the scheme details](#translate-the-scheme-details) to add one.
+
 ### Steps
 
 1. Open the [English file](content/i18n/en-IN.ts) in one browser tab. It is the original.
@@ -41,6 +50,15 @@ All twelve languages except English were translated by a computer. The app tells
 4. Click **Commit changes**, then **Propose changes**, then **Create pull request**.
 5. In the pull request, say whether you checked the **whole file** or only some lines, and that you are fluent. Checks run by themselves. If one fails, we will help.
 
+For the **scheme details** file, the steps are the same but easier: the English is right there, with the translation on the line below it. Change only the translation:
+
+```ts
+  "Aadhaar card":
+    "आधार कार्ड",
+```
+
+Never change the English line. It has to match the rule exactly, or the app shows English instead. Keep `{scheme}` where you see it: the scheme's name goes there.
+
 You don't have to finish the file. Fixing one bad line is useful.
 
 ### What to check
@@ -50,6 +68,7 @@ You don't have to finish the file. Fixing one bad line is useful.
 - **Respect.** Use the polite form of "you" everywhere.
 - **Official names.** Ration card types and certificates should match the words on the real papers in your state. If people use the English word, keep it.
 - **Numbers and units.** The examples, "acres" and "%" must match the English.
+- **Rules people don't meet.** In the scheme details, a line like "You are between 18 and 50 years old" is shown under "Rules you do not meet", so it is translated as "your age must be between 18 and 50".
 - **Buttons.** Short, and clear about what happens next.
 - **Nothing missing.** No line left in English by accident, or cut short.
 
@@ -60,6 +79,8 @@ If a word differs by region, choose the most widely understood one and mention t
 `nativeSpeakerReviewed` changes to `true` only after a fluent speaker has reviewed **the whole file**. Fixing some lines is not enough. A translation by another tool or AI model never counts.
 
 A maintainer makes this change, in one commit: the `Native-speaker reviewed:` line at the top of the language file, the flag in [`lib/languages.ts`](lib/languages.ts), and the "twelve languages" notice in the README and [`content/landing.ts`](content/landing.ts). A test fails if the line and the flag disagree.
+
+The scheme details are reviewed separately. Their flag is `reviewed` in [`content/schemes/index.ts`](content/schemes/index.ts), next to the same kind of line at the top of the file. Until it changes, every translated card says that a computer translated it.
 
 ## Add or fix a scheme
 
@@ -75,6 +96,7 @@ If you can't write code, open a ["New scheme"](https://github.com/waazy-w/haqdaa
    - Set `checkedOn` to the day you opened the page.
 4. **Test both sides of every limit.** In `tests/rules/`, check the last value that passes, the first that fails, and the edges of any "you are close" band. See [ignoaps.test.ts](tests/rules/ignoaps.test.ts).
 5. **Register it** in [`lib/rules/index.ts`](lib/rules/index.ts), then run the checks below.
+6. **Update the translations.** If you add or change any English text, the tests ask for the matching line in each file in [`content/schemes/`](content/schemes/). If you don't speak the language, say so in the pull request and a maintainer will help. Until a line matches, the app shows the English.
 
 If a value can't be verified, leave the scheme unregistered and say so in the pull request.
 
@@ -109,6 +131,12 @@ Read [docs/architecture.md](docs/architecture.md) first. A few rules don't bend:
 - **It must work for its users:** cheap phones, slow connections, screen readers, large text, and right-to-left Urdu. Use `ms-`/`me-`/`text-start`, not `ml-`/`mr-`/`text-left`.
 
 This project uses a recent Next.js. If something looks unfamiliar, the matching docs are in `node_modules/next/dist/docs/`.
+
+### Translate the scheme details
+
+1. Copy [`content/schemes/te-IN.ts`](content/schemes/te-IN.ts) to `content/schemes/<code>.ts` and translate the line under each English line. Keep the "Native-speaker reviewed: NO" line at the top.
+2. Register it in [`content/schemes/index.ts`](content/schemes/index.ts) with `reviewed: false`.
+3. Add the language's month names, its word for "lakh" and its script to [`tests/schemeTranslations.test.ts`](tests/schemeTranslations.test.ts). The tests then compare every amount, age, percentage, date and web address with the English.
 
 ### Adding a language
 

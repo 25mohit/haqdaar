@@ -4,6 +4,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { MAX_TOKENS, MODEL_ID } from "@/lib/config";
 import type { Determination, Scheme } from "@/lib/rules/types";
 import { getLanguage } from "@/lib/languages";
+import { ASK_ABOUT_SCHEME, DOES_NOT_APPLY, localizeScheme, schemeText } from "@/content/schemes";
 
 export const ExplanationSchema = z.object({
   headline: z.string(),
@@ -41,7 +42,9 @@ Rules for your writing:
 - Write entirely in the requested language, including numbers of rupees.`;
 
 export function stubNextStep(input: ExplainInput): string {
-  const { scheme, determination } = input;
+  const { determination, langCode } = input;
+  const scheme = localizeScheme(input.scheme, langCode);
+  const doesNotApply = schemeText(langCode, DOES_NOT_APPLY);
 
   if (determination.outcome === "qualifies") {
     // `office` is a full sentence in every rule file ("Apply through your Gram
@@ -49,12 +52,14 @@ export function stubNextStep(input: ExplainInput): string {
     // the Apply through your Gram Panchayat… and ask about…" is what that produced. Read
     // it as its own sentence and follow it with the instruction.
     const office = scheme.office.trim();
-    const officeSentence = /[.!?]$/.test(office) ? office : `${office}.`;
-    return `${officeSentence} Take your papers there and ask about ${scheme.name}.`;
+    const officeSentence = /[.!?।]$/.test(office) ? office : `${office}.`;
+    const ask = schemeText(langCode, ASK_ABOUT_SCHEME).replace("{scheme}", () => scheme.name);
+    return `${officeSentence} ${ask}`;
   }
 
   if (determination.outcome === "near_miss") {
-    return determination.blocking?.describe ?? "This does not apply to you right now.";
+    const blocking = determination.blocking?.describe;
+    return blocking ? schemeText(langCode, blocking) : doesNotApply;
   }
 
   // not_eligible: the engine never sets `blocking` for this outcome, so fall back to the
@@ -65,11 +70,11 @@ export function stubNextStep(input: ExplainInput): string {
   if (failedDescriptions.length > 0) {
     return failedDescriptions.join(" ");
   }
-  return "This does not apply to you right now.";
+  return doesNotApply;
 }
 
 export function stubExplanation(input: ExplainInput): Explanation {
-  const { scheme } = input;
+  const scheme = localizeScheme(input.scheme, input.langCode);
   return {
     headline: scheme.name,
     whatYouGet: scheme.benefit,

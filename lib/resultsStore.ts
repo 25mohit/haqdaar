@@ -17,6 +17,8 @@ export type ExplainResultItem = {
    * and says nothing about his being two years short.
    */
   failedCriteria: string[];
+  /** Set when the scheme details are a translation no fluent speaker has checked. */
+  translationNote?: string;
 };
 
 export type PendingResults = {

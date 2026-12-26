@@ -1,4 +1,5 @@
 import type { Explanation, ExplainInput } from "@/lib/explain/client";
+import { localizeScheme } from "@/content/schemes";
 
 /**
  * Best-effort review of generated prose. It must never raise and never make the
@@ -52,7 +53,7 @@ export async function verify(
  * model call (which this layer deliberately does not make) or the index scheme above.
  */
 function verifiedDocuments(explanation: Explanation, input: ExplainInput): string[] {
-  const expected = input.scheme.documents;
+  const expected = localizeScheme(input.scheme, input.langCode).documents;
 
   if (!Array.isArray(explanation.documents)) return [...expected];
   if (explanation.documents.length !== expected.length) return [...expected];
@@ -91,10 +92,10 @@ function verifiedDocuments(explanation: Explanation, input: ExplainInput): strin
  *   mismatch and falls back. That is the cheap direction to be wrong in.
  */
 function verifiedBenefit(explanation: Explanation, input: ExplainInput): string {
-  const benefit = input.scheme.benefit;
+  const benefit = localizeScheme(input.scheme, input.langCode).benefit;
   if (typeof explanation.whatYouGet !== "string") return benefit;
 
-  const allowed = new Set(rupeeFigures(benefit));
+  const allowed = new Set(rupeeFigures(input.scheme.benefit));
   const claimed = rupeeFigures(explanation.whatYouGet);
   if (claimed.some((figure) => !allowed.has(figure))) return benefit;
 

@@ -56,9 +56,22 @@ with little schooling.
 
 One practical consequence: with no `ANTHROPIC_API_KEY` set (the default for local dev and
 for the whole test suite), `explain()` always takes the stub path. The app still works
-end-to-end and gives correct eligibility answers — the prose is just the plain rule-file
-sentences instead of Claude's rephrasing. This is what makes local development and CI fully
+end-to-end and gives correct eligibility answers — the prose is just the rule-file
+sentences, or their stored translation, instead of Claude's rephrasing. This is what makes local development and CI fully
 offline.
+
+## Scheme details in other languages
+
+The rule files are the English source of truth. [`content/schemes/`](../content/schemes/) holds
+translations of their words, today for Telugu and Hindi, keyed by the exact English line. If a
+rule's wording changes, its old translation no longer matches and the card shows the new English
+rather than an out-of-date translation.
+
+Translation happens after `evaluate()` has decided, and only touches words. Tests check that
+every language gets the same outcomes, and that every number, amount, percentage, date, web
+address and abbreviation matches the English. No test can check that the meaning is right. That
+needs a fluent speaker, so each translated card says a computer translated it until one has
+reviewed the file.
 
 ## No value ships without a source
 

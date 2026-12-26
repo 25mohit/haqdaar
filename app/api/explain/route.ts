@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { AnswersSchema } from "@/lib/answers";
 import { SCHEMES } from "@/lib/rules";
+import { localizeScheme, translationNote } from "@/content/schemes";
 import { evaluate } from "@/lib/engine/evaluate";
 import { explain, stubExplanation, type Explanation } from "@/lib/explain/client";
 import { verify } from "@/lib/explain/verify";
@@ -59,12 +60,13 @@ export async function POST(request: Request) {
         explanation,
         sources: scheme.sources,
         stateTopUpPossible: scheme.stateTopUpPossible,
+        translationNote: translationNote(body.langCode),
         // Every failed criterion's own words, not just `determination.blocking` (which is
         // only the first of them). This is what lets the card tell a near-miss person the
-        // whole reason they are a near miss instead of one arbitrary part of it. These are
-        // rule-file English, the source of truth for criterion text; they are not routed
-        // through the model, so they are not translated.
-        failedCriteria: scheme.criteria
+        // whole reason they are a near miss instead of one arbitrary part of it. They never go
+        // through the model: a translation comes from `content/schemes`, or it is the rule
+        // file's English.
+        failedCriteria: localizeScheme(scheme, body.langCode).criteria
           .filter((c) => determination.failed.includes(c.id))
           .map((c) => c.describe),
       };

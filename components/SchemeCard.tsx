@@ -71,9 +71,9 @@ function Section({
  * restatement of what produced this answer, and for a near miss the fact that disqualified
  * them. Without them a near-miss card is visually identical to a qualifying one apart from
  * the section heading it sits under, which is precisely the distinction this tool exists to
- * make. The failed criteria are rule-file English (criterion `describe` is the source of
- * truth for that text and is not routed through the model), so on a non-English card they
- * appear untranslated — a known gap, and still better than the person not being told why.
+ * make. The failed criteria never go through the model. They are translated where
+ * `content/schemes` has the language, and are the rule file's English everywhere else —
+ * still better than the person not being told why.
  */
 export default function SchemeCard({ result, langCode }: SchemeCardProps) {
   const { explanation, sources, stateTopUpPossible, outcome } = result;
@@ -176,6 +176,12 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
           <p className="flex gap-3 rounded-[var(--radius-lg)] bg-neutral-soft p-4 text-xl leading-relaxed text-text-muted">
             <Plus aria-hidden="true" className="mt-1 size-5 shrink-0 text-text-faint" />
             <span>{t(langCode, "results.stateTopUp")}</span>
+          </p>
+        )}
+
+        {result.translationNote && (
+          <p className="border-t border-border pt-5 text-lg leading-relaxed text-text-muted">
+            {result.translationNote}
           </p>
         )}
       </div>
