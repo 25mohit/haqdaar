@@ -12,6 +12,11 @@ Between August and December 2026 the rule file encoded 40–59, from the home pa
 nsap.dord.gov.in as read in August 2026. That site timed out when re-checked in December, so
 its current text is unknown. PIB is more recent and agrees with the states, so it wins.
 
+States can still route older widows elsewhere. Chennai district's page
+(https://chennai.nic.in/oap-eligibility/, last updated 02.10.2021, opened 2026-12-26) lists
+IGNWPS as "40 and above" and below 60, and says to apply for the old-age pension from 60. The
+central rule is encoded, and the card tells people to ask.
+
 ## Sources fetched
 - https://prd.wb.gov.in/services/resources/Notification/05100010.pdf — Government of West Bengal, Department of Panchayat & Rural Development, official Order No. 2089/PN/P/II/3F-9/2006(Part I), dated 12.05.09, implementing IGNWPS in the state — fetched as binary PDF via WebFetch, text recovered by manually decompressing the PDF's internal zlib streams (WebFetch's own text extraction failed on this file). Took: age group at launch (40–64), widowhood-proof requirement (husband's death registration certificate), income condition wording, remarriage as grounds for pension withdrawal, documents used to resolve age disputes, bank/post-office account requirement, central+state combined benefit amount (Rs 400, i.e. Rs 200 central + state matching), and the note that the state pays 50% of scheme cost.
 - https://sjsa.maharashtra.gov.in/en/scheme/indira-gandhi-national-widow-pension-scheme/ — Government of Maharashtra, Social Justice & Special Assistance Department, official scheme page — took: age range (40–79), BPL condition, central benefit (Rs 300/month), application authority (Collector's Office / Tehsildar's Office / Talathi Office), and confirmation that a state top-up exists (Sanjay Gandhi Niradhar Anudan Yojana).
