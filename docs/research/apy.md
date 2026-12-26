@@ -1,5 +1,5 @@
 # Atal Pension Yojana — research findings
-Researched: 2026-08-19
+Researched: 2026-08-19. Re-checked: 2026-12-26
 
 ## Applicability to this software's audience (people already 60+)
 **APY is NOT applicable to this software's core audience.** APY is a working-life
@@ -14,12 +14,22 @@ Maximum age: 40 years"; corroborated by PFRDA's own FAQ page
 (https://www.pfrda.org.in/w/faqs/atal-pension-yojana), which additionally notes the
 effective cutoff is the 40th birthday ("must enroll by 40th birthday").
 
-**Recommendation for the software:** Do not offer APY as an actionable entitlement to
-any user reporting an age of 60 or above — they are categorically ineligible to join.
-It may still be useful to surface APY to a user's *younger family member* (age 18–40)
-as something they could enrol in for their own future pension, since the software's
-stated fallback use is exactly that scenario. This is a legitimate use of the finding,
-not a stretch of the eligibility rule.
+**Update, 2026-12-26 — now encoded.** The first version of Haqdaar was only for people
+already 60 or over, so APY was left out. The questionnaire now also serves younger adults,
+and APY is in `lib/rules/apy.ts`. Anyone aged 40 or over is still shown as not eligible.
+
+The upper edge was re-checked on that date, and both official FAQs agree that "40" means the
+40th birthday, not the end of the year in which a person is 40:
+
+- PFRDA: "A person can join APY till his/ her 40th birthday." In its example, someone who
+  turns 40 on 1 January is ineligible from 2 January.
+  (https://www.pfrda.org.in/w/faqs/atal-pension-yojana)
+- Department of Financial Services: "18 years to 39 years 364 days".
+  (https://financialservices.gov.in/atal-pension-yojana)
+
+The questionnaire holds completed years, so the rule passes 18 to 39 and stops at 40. The
+monthly contribution figures come from a Press Information Bureau factsheet of 8 May 2025:
+https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/may/doc202558551701.pdf
 
 ## Sources fetched
 - https://pfrda.org.in/schemes/atal-pension-yojana-apy — PFRDA official APY scheme page — enrolment age range (18–40), income-tax-payer bar effective date (1 Oct 2022), bank account requirement, pension tiers (₹1,000–₹5,000), death/spouse/nominee provisions, enrolment channels (bank/post office/eAPY)
