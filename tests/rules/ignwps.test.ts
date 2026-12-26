@@ -51,6 +51,10 @@ describe("ignwps", () => {
     expect(d.outcome).toBe("qualifies");
   });
 
+  it("tells people aged 80 or over to ask which pension applies", () => {
+    expect(scheme.commonRejections.some((r) => /80 or older.*ask.*which pension applies/.test(r))).toBe(true);
+  });
+
   it("states both amounts, since the pension rises at 80", () => {
     expect(scheme.benefit).toMatch(/₹300 .*79.*₹500 .*80/);
   });

@@ -17,6 +17,14 @@ States can still route older widows elsewhere. Chennai district's page
 IGNWPS as "40 and above" and below 60, and says to apply for the old-age pension from 60. The
 central rule is encoded, and the card tells people to ask.
 
+## At age 80 (checked 2026-12-26)
+The amount is confirmed: ₹500 a month. Which pension it is paid under is **not** settled, so
+the card tells people aged 80 or over to ask the office.
+
+- NSAP Programme Guidelines, Ministry of Rural Development, October 2014: "After attaining the age of 80 years, the beneficiary will get Rs.500/- per month", with no mention of moving to another scheme. The live copy (https://nsap.dord.gov.in/Guidelines/nsap_guidelines_oct2014.pdf) timed out, so an archived copy of the official file was read: https://web.archive.org/web/2018/http://nsap.nic.in/Guidelines/nsap_guidelines_oct2014.pdf
+- https://static.mygov.in/archive/mygov/en/public/task/logo-national-social-assistance-programme-nsap/index.html — MyGov: "After attaining the age of 80 years, the beneficiaries are shifted to IGNOAPS".
+- https://cag.gov.in/uploads/download_audit_report/2023/9-Chapter-5-065841f5b984d23.19476782.pdf — Comptroller and Auditor General, audit of Jharkhand, section 5.3: all beneficiaries "should be shifted to IGNOAPS (80 years and above)".
+
 ## Sources fetched
 - https://prd.wb.gov.in/services/resources/Notification/05100010.pdf — Government of West Bengal, Department of Panchayat & Rural Development, official Order No. 2089/PN/P/II/3F-9/2006(Part I), dated 12.05.09, implementing IGNWPS in the state — fetched as binary PDF via WebFetch, text recovered by manually decompressing the PDF's internal zlib streams (WebFetch's own text extraction failed on this file). Took: age group at launch (40–64), widowhood-proof requirement (husband's death registration certificate), income condition wording, remarriage as grounds for pension withdrawal, documents used to resolve age disputes, bank/post-office account requirement, central+state combined benefit amount (Rs 400, i.e. Rs 200 central + state matching), and the note that the state pays 50% of scheme cost.
 - https://sjsa.maharashtra.gov.in/en/scheme/indira-gandhi-national-widow-pension-scheme/ — Government of Maharashtra, Social Justice & Special Assistance Department, official scheme page — took: age range (40–79), BPL condition, central benefit (Rs 300/month), application authority (Collector's Office / Tehsildar's Office / Talathi Office), and confirmation that a state top-up exists (Sanjay Gandhi Niradhar Anudan Yojana).

@@ -20,6 +20,11 @@ import type { Scheme } from "@/lib/rules/types";
  * cited below). No guidelines had been found by the date checked, so the existing rules are
  * still encoded and the change is described in `commonRejections`.
  *
+ * At 80 — the amount is settled, the scheme it is paid under is not. The October 2014 NSAP
+ * guidelines say only that the beneficiary "will get Rs.500/- per month" after 80. MyGov's
+ * NSAP page and a CAG audit report say people are shifted to IGNOAPS at 80. So nobody is
+ * turned away here for being over 80, and `commonRejections` tells them to ask.
+ *
  * On `commonRejections`: no government page publishes a list of why IGNDPS applications are
  * turned away. The reasons below are DERIVED from rows that were verified — the required
  * documents, the BPL condition, and the differing disability percentages. They are written
@@ -58,6 +63,7 @@ const scheme: Scheme = {
     "The disability percentage required differs by state — commonly 80%, but some states (such as Kerala) use a lower figure. Carry your disability certificate and ask locally what percentage your state requires.",
     "Missing a valid disability certificate from a recognized medical board.",
     "Your household is not on the BPL list — this is checked against the official list, not against your ration card alone.",
+    "If you are 80 or older, ask the office which pension applies to you — this one or the old-age pension (IGNOAPS). Some official pages say people move to the old-age pension at 80.",
   ],
   stateTopUpPossible: true,
   sources: [
@@ -74,6 +80,10 @@ const scheme: Scheme = {
       checkedOn: "2026-08-19",
     },
     { url: "https://lsgkerala.gov.in/en/welfarepension/ipcp", checkedOn: "2026-08-19" },
+    {
+      url: "https://cag.gov.in/uploads/download_audit_report/2023/9-Chapter-5-065841f5b984d23.19476782.pdf",
+      checkedOn: "2026-12-26",
+    },
   ],
   criteria: [
     {

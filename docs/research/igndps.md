@@ -35,6 +35,14 @@ its current text is unknown. PIB is more recent and agrees with the states, so i
 No published guidelines were found on 2026-12-26, so the change is described to the user but
 not encoded as in force.
 
+## At age 80 (checked 2026-12-26)
+The amount is confirmed: ₹500 a month. Which pension it is paid under is **not** settled, so
+the card tells people aged 80 or over to ask the office.
+
+- NSAP Programme Guidelines, Ministry of Rural Development, October 2014: "After attaining the age of 80 years, the beneficiary will get Rs.500/- per month", with no mention of moving to another scheme. The live copy (https://nsap.dord.gov.in/Guidelines/nsap_guidelines_oct2014.pdf) timed out, so an archived copy of the official file was read: https://web.archive.org/web/2018/http://nsap.nic.in/Guidelines/nsap_guidelines_oct2014.pdf
+- https://static.mygov.in/archive/mygov/en/public/task/logo-national-social-assistance-programme-nsap/index.html — MyGov: "After attaining the age of 80 years, the beneficiaries are shifted to IGNOAPS".
+- https://cag.gov.in/uploads/download_audit_report/2023/9-Chapter-5-065841f5b984d23.19476782.pdf — Comptroller and Auditor General, audit of Jharkhand, section 5.3: all beneficiaries "should be shifted to IGNOAPS (80 years and above)".
+
 ## Sources fetched
 - https://sjsa.maharashtra.gov.in/en/scheme/indira-gandhi-national-disability-pension-scheme/ — Maharashtra Social Justice & Special Assistance Dept scheme page — age 18–79, central ₹300/month, state top-up (Sanjay Gandhi Niradhar Anudan Yojana ₹1,200), application via Collector's/Tehsildar's Office / Talathi Office
 - https://patan.nic.in/scheme/indira-gandhi-national-disability-pension-schemeigndps/ — Patan district (Gujarat) government scheme page — age 18–79, disability "80 percent or higher", BPL condition, central ₹300 + state ₹700, application via VCE (rural) / District Social Security Officer (urban)

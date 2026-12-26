@@ -17,6 +17,11 @@ import type { Scheme } from "@/lib/rules/types";
  * On 14 October 2026 the Cabinet renamed the scheme "Pradhan Mantri Vidhawa Pension Yojana"
  * and kept its rules unchanged (DD News, cited below).
  *
+ * At 80 — the amount is settled, the scheme it is paid under is not. The October 2014 NSAP
+ * guidelines say only that the beneficiary "will get Rs.500/- per month" after 80. MyGov's
+ * NSAP page and a CAG audit report say people are shifted to IGNOAPS at 80. So nobody is
+ * turned away here for being over 80, and `commonRejections` tells them to ask.
+ *
  * On `commonRejections`: no government page publishes a list of why IGNWPS applications are
  * turned away. The reasons below are DERIVED from rows that were verified — the required
  * documents, the BPL condition and the remarriage clause. They are written as things to
@@ -49,6 +54,7 @@ const scheme: Scheme = {
     "Remarriage ends the pension; the Gram Panchayat looks into a reported remarriage and gives you a hearing before deciding.",
     "If you are 60 or older you may also meet the rules for the old-age pension (IGNOAPS), and some states, such as Tamil Nadu, tell you to apply for that one instead — ask the office which one to apply for.",
     "The office may use the new name, Pradhan Mantri Vidhawa Pension Yojana. It is the same pension.",
+    "If you are 80 or older, ask the office which pension applies to you — this one or the old-age pension (IGNOAPS). Some official pages say people move to the old-age pension at 80.",
   ],
   stateTopUpPossible: true,
   sources: [
@@ -70,6 +76,10 @@ const scheme: Scheme = {
     },
     { url: "https://lsgkerala.gov.in/en/welfarepension/wp", checkedOn: "2026-08-19" },
     { url: "https://chennai.nic.in/oap-eligibility/", checkedOn: "2026-12-26" },
+    {
+      url: "https://cag.gov.in/uploads/download_audit_report/2023/9-Chapter-5-065841f5b984d23.19476782.pdf",
+      checkedOn: "2026-12-26",
+    },
   ],
   criteria: [
     {
