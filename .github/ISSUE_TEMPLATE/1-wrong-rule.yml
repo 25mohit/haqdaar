@@ -38,6 +38,6 @@ body:
     id: date
     attributes:
       label: Date you opened that page
-      placeholder: 2027-01-15
+      placeholder: "2027-01-15"
     validations:
       required: true
