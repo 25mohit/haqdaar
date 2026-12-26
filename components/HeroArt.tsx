@@ -2,8 +2,8 @@
  * The hero's focal image.
  *
  * It is inline SVG rather than a file for one reason that matters more here than on most
- * sites: this audience is on a slow connection and a cheap phone, and the README's own
- * font-weight measurements show how quickly bytes on this page add up. An inline vector
+ * sites: this audience is on a slow connection and a cheap phone, and the page-weight
+ * measurements in docs/architecture.md show how quickly bytes on this page add up. An inline vector
  * costs no request, adds about 2 KB to a document that is already being sent, scales to
  * any screen, and — unlike a raster illustration — recolours itself correctly in both
  * themes because every fill is a palette token.

@@ -9,7 +9,7 @@ import type { Scheme } from "@/lib/rules/types";
  * The pensioner exclusion is officially a monthly pension of ₹10,000 or
  * more, but the Answers model records only whether a government pension is
  * received (boolean), not its amount. `notHighPensioner` encodes the
- * logically safe conditional given in the encoding brief: no pension means
+ * logically safe conditional: no pension means
  * the exclusion cannot apply; a pension with household income under
  * ₹10,000 means the pension itself is necessarily under ₹10,000 (so it
  * provably qualifies); a pension with household income at or above

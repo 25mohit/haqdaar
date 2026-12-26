@@ -1,7 +1,7 @@
 /**
  * A per-IP cap on the one endpoint that costs money.
  *
- * `/api/explain` makes six Claude calls per submission, so an unthrottled public endpoint
+ * `/api/explain` makes one Claude call per scheme on every submission, so an unthrottled public endpoint
  * is a spending hazard before it is a correctness one: roughly 7 paise-equivalent per
  * request in model spend, and nothing to stop a loop.
  *

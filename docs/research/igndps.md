@@ -14,6 +14,27 @@ which independently restate the central guidelines for their jurisdictions. Wher
 agree closely, confidence is high. Where they diverge, both values are recorded below as a
 conflict rather than picking a winner.
 
+## Correction, 2026-12-26
+The current rule is **18 and above**, ₹300 a month up to 79 and ₹500 a month from 80.
+
+- https://www.pib.gov.in/PressReleasePage.aspx?PRID=2187327 — Press Information Bureau backgrounder on NSAP, November 2025: people "aged between 18 and 79 years who have severe or multiple disabilities" and live below the poverty line receive "Rs. 300 per month"; those "80 years and above receive Rs. 500 per month". This matches the state pages below.
+
+Between August and December 2026 the rule file encoded 18–59, from the home page of
+nsap.dord.gov.in as read in August 2026. That site timed out when re-checked in December, so
+its current text is unknown. PIB is more recent and agrees with the states, so it wins.
+
+**A change is pending. Re-check this scheme first.** On 14 October 2026 the Cabinet approved
+(https://ddnews.gov.in/en/cabinet-approves-rs-53428-crore-social-assistance-programme-expands-disability-pension-eligibility/ ; https://newsonair.gov.in/cabinet-approves-53428-crore-rupees-for-social-security-net/):
+
+- a new name, "Pradhan Mantri Divyangjan Pension Yojana";
+- ₹375 a month up to 79 and ₹625 a month from 80;
+- a disability level of 40% instead of 80%;
+- no minimum age;
+- guidelines to be issued and implemented within three months.
+
+No published guidelines were found on 2026-12-26, so the change is described to the user but
+not encoded as in force.
+
 ## Sources fetched
 - https://sjsa.maharashtra.gov.in/en/scheme/indira-gandhi-national-disability-pension-scheme/ — Maharashtra Social Justice & Special Assistance Dept scheme page — age 18–79, central ₹300/month, state top-up (Sanjay Gandhi Niradhar Anudan Yojana ₹1,200), application via Collector's/Tehsildar's Office / Talathi Office
 - https://patan.nic.in/scheme/indira-gandhi-national-disability-pension-schemeigndps/ — Patan district (Gujarat) government scheme page — age 18–79, disability "80 percent or higher", BPL condition, central ₹300 + state ₹700, application via VCE (rural) / District Social Security Officer (urban)

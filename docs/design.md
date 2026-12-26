@@ -1,8 +1,8 @@
 # Entitlements Navigator — Design
 
-**Date:** 2026-08-19
-**Status:** Approved design, pending implementation plan
-**Name:** Haqdaar ("the one who is entitled") — held in one config value so it can change without code edits
+**Written:** August 2026, before the first version was built. Kept because it explains *why*
+the project is shaped the way it is. Where it differs from the code or the README, the code
+and README are right. In particular, the tool now also covers younger adults and farmers.
 
 ## The problem
 
@@ -51,8 +51,8 @@ The model does two things it is genuinely good at:
 - turning the person's plain answers into structured facts
 - writing the explanation, checklist, and next steps in their language, plainly
 
-This mirrors Clear Report's non-diagnostic guardrail: **deterministic where being wrong causes
-harm, generative where the job is clarity.** It also means every determination can cite the
+The principle is **deterministic where being wrong causes harm, generative where the job is
+clarity.** It also means every determination can cite the
 exact rule and its official source, which is what makes the answer defensible rather than
 merely fluent.
 
@@ -100,7 +100,7 @@ programmes, application submission, document upload, and any form of account or 
 
 ## Languages
 
-The full launch roster, mirroring Clear Report's proven set and extending it:
+The full launch roster:
 
 | Code | Language | Native label |
 |---|---|---|
@@ -125,12 +125,11 @@ row in the roster plus a translation of the UI strings — not a re-verification
 
 Three consequences the implementation must respect:
 
-- **Hindi is the default**, as in Clear Report, and language is chosen on the first screen
+- **Hindi is the default**, and language is chosen on the first screen
   before any question is asked.
 - **UI strings are keyed, with English as the source of truth**, and a test enforces that every
   key exists in every language. This is the pattern that keeps a 13-language interface from
-  silently rotting — Clear Report's `tests/test_i18n.py` does exactly this and it should be
-  copied.
+  silently rotting.
 - **Verification cost scales with languages, not with schemes.** Native-speaker review is the
   one thing that does not get cheaper with breadth, and it is what stands between a
   well-intentioned tool and one that tells a Malayalam speaker something subtly wrong. Ship
@@ -164,8 +163,7 @@ income drops below X"*, *"when you turn 60 in March"*.
 
 ## Architecture
 
-**Next.js + TypeScript, deployed on Vercel.** One language across the stack, deploys in
-minutes, and it is the frontend skill this project exists partly to build.
+**Next.js + TypeScript.** One language across the whole stack.
 
 ```
 app/                 questionnaire UI, results page
@@ -198,16 +196,6 @@ interface degrades to the English rule text rather than showing nothing.
 - Reading level target: sixth grade, checked by a native speaker in every language before it
   goes in front of a real person in that language. Unreviewed languages are labelled as such.
 - The interface never renders a benefit amount that is not present in a rule file.
-
-## What "finished" means
-
-A deployed page at a real URL where a judge fills in the form on their own phone in ninety
-seconds and receives a real, sourced answer — with 10–15 verified schemes, across the full language
-roster.
-
-**The demo:** fill it in as a 67-year-old widow with no land and a below-poverty-line ration
-card. Four entitlements she has never heard of appear, each with a checklist she could act on
-tomorrow, and each traceable to the rule and government page that granted it.
 
 ## Open questions
 

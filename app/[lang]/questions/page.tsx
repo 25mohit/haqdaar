@@ -31,10 +31,8 @@ const STEP_IDS = [
 
 type StepId = (typeof STEP_IDS)[number];
 
-// The task brief warns that `.refine()` turns AnswersSchema into a ZodEffects needing
-// `.innerType()` to reach `.shape`. Verified against the installed zod (4.4.3): `.refine()`
-// on a ZodObject returns a ZodObject here, and `.shape` is available directly — no
-// `.innerType()` call exists on this version's type, so using it would not compile.
+// In zod 4, `.refine()` on a ZodObject still returns a ZodObject, so `.shape` is available
+// directly. (In zod 3 this needed `.innerType()`, which no longer exists.)
 const FIELD_SHAPE = AnswersSchema.shape;
 
 /**

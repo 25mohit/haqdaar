@@ -8,9 +8,8 @@ These are the provenance behind every rule in `lib/rules/`. The rule files cite 
 URLs; these notes show the working, including the conflicts between state sources and
 how they were resolved.
 
-`apy.md` is retained although Atal Pension Yojana is **not** encoded: its maximum
-joining age is 40, so it is not an entitlement for this tool's audience. The note
-records why it was dropped.
+Some notes carry a dated update or correction near the top. Where it disagrees with the
+older text below it, the update wins.
 
 A note's "Unverified values seen on non-government sources" section is quarantined by
 design. Nothing from it may be encoded.
