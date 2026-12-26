@@ -2,6 +2,8 @@
 
 **Find out which Indian government schemes you may qualify for, in your language. No login, nothing stored, every rule cites its source.**
 
+### [Try it: haqdaar-theta.vercel.app](https://haqdaar-theta.vercel.app)
+
 ![Haqdaar's results screen in English, listing schemes with the papers to carry and the office to visit](docs/images/results.png)
 
 <sub>The app running locally with sample answers. *Haqdaar* (हक़दार) means "the one entitled to it".</sub>
@@ -29,6 +31,8 @@ Open <http://localhost:3000>, pick a language and answer the questions. Without 
 | **Review a translation** | Fluency in one of the 12 languages. No coding: you can do it all on GitHub's website. | [Translator guide](CONTRIBUTING.md#review-a-translation) |
 | **Add or fix a scheme** | Patience with official documents. A little TypeScript helps. | [Scheme guide](CONTRIBUTING.md#add-or-fix-a-scheme) |
 | **Improve the code** | TypeScript and React. | [Developer guide](CONTRIBUTING.md#improve-the-code) |
+
+**New here?** Pick a [good first issue](https://github.com/waazy-w/haqdaar/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
 Found a wrong rule? [Report it](https://github.com/waazy-w/haqdaar/issues/new/choose) with a link to the official page.
 
