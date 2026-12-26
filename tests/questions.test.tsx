@@ -230,6 +230,15 @@ describe("§11 question flow affordances", () => {
     expect(live?.textContent).toMatch(/1\s*\/\s*9/);
   });
 
+  it("keeps the Urdu progress counter left-to-right in the RTL page", () => {
+    langRef.current = "ur-IN";
+    render(<Questionnaire />);
+    const live = document.querySelector('[aria-live="polite"]');
+    const counter = live?.querySelector("bdi");
+    expect(counter?.getAttribute("dir")).toBe("ltr");
+    expect(counter?.textContent).toMatch(/1\s*\/\s*9/);
+  });
+
   it("offers a way out to the home page from the first step", () => {
     render(<Questionnaire />);
     expect(screen.getByRole("link", { name: /Start again/i })).toBeDefined();
