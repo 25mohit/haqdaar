@@ -21,8 +21,8 @@ scheme:
   difference between "you don't qualify" and "you're close, here's what would change it."
 - **`not_eligible`** — at least one failed criterion is not within reach.
 
-Each rule file (one per scheme, such as `lib/rules/ignoaps.ts`) is plain data: a list of `criteria`, each a small `test(answers) => boolean`
-plus an optional `withinReach(answers) => boolean`, together with the scheme's benefit
+Each rule file (one per scheme, such as `lib/rules/ignoaps.ts`) is plain data: a list of
+`criteria`, each a small `test(answers) => boolean` plus an optional `withinReach(answers) => boolean`, together with the scheme's benefit
 amount, required documents, where to apply, common rejection reasons, and its official
 source citations. None of that is generated — it is researched and written by a person and
 reviewed like any other code change.
@@ -144,9 +144,9 @@ behavior change for the other twelve left-to-right languages.
 
 ## Rate limiting
 
-`/api/explain` makes one Claude call per scheme on every submission (eleven today), so it is capped per caller: eight
-requests a minute, keyed on the forwarded client address, refusing with `429` and a
-`Retry-After` header.
+`/api/explain` makes one Claude call per scheme on every submission (eleven today), so it is
+capped per caller: eight requests a minute, keyed on the forwarded client address, refusing
+with `429` and a `Retry-After` header.
 
 Be clear about what that buys. The counter lives in one serverless instance's memory;
 Vercel runs many and recycles them, so spreading requests across instances defeats it. It
