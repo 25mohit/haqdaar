@@ -81,12 +81,13 @@ function ChoiceButtons({
   onSelect: (value: string) => void;
 }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3" role="group" aria-labelledby="question-label">
       {options.map((opt) => (
         <button
           key={opt.value}
           type="button"
           data-selected={opt.value === selected}
+          aria-pressed={opt.value === selected}
           onClick={() => onSelect(opt.value)}
           className={CHOICE_BUTTON_CLASS}
         >

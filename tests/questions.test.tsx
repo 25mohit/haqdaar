@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { render, screen, fireEvent, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, cleanup, waitFor, within } from "@testing-library/react";
 
 const push = vi.fn();
 const { langRef } = vi.hoisted(() => ({ langRef: { current: "en-IN" } }));
@@ -119,6 +119,46 @@ describe("questionnaire branching", () => {
     expect("disabilityPercent" in body.answers).toBe(true);
 
     global.fetch = originalFetch;
+  });
+});
+
+describe("accessible choice answers", () => {
+  it("exposes only the selected answer as pressed after revisiting choice questions", () => {
+    render(<Questionnaire />);
+    answerLeadingNumericSteps();
+    fireEvent.click(screen.getByText("No")); // disability -> pension
+    fireEvent.click(screen.getByText("Back"));
+
+    const disability = within(screen.getByRole("group", { name: "Do you have a disability certificate?" }));
+    expect(disability.getByRole("button", { name: "No", pressed: true })).toBeDefined();
+    expect(disability.getByRole("button", { name: "Yes", pressed: false })).toBeDefined();
+    expect(disability.getAllByRole("button", { pressed: true })).toHaveLength(1);
+
+    fireEvent.click(screen.getByText("Back"));
+    const marital = within(screen.getByRole("group", { name: "Are you married, widowed, or single?" }));
+    expect(marital.getByRole("button", { name: "Widowed", pressed: true })).toBeDefined();
+    expect(marital.getAllByRole("button", { pressed: true })).toHaveLength(1);
+
+    fireEvent.click(screen.getByText("Back"));
+    const ration = within(screen.getByRole("group", { name: "Do you have a ration card?" }));
+    expect(ration.getByRole("button", { name: "Antyodaya (AAY)", pressed: true })).toBeDefined();
+    expect(ration.getAllByRole("button", { pressed: true })).toHaveLength(1);
+  });
+
+  it("exposes new and changed state selections without changing the visible labels", () => {
+    render(<Questionnaire />);
+    answerLeadingNumericSteps();
+    fireEvent.click(screen.getByText("No"));
+    fireEvent.click(screen.getByText("No"));
+
+    const state = within(screen.getByRole("group", { name: "Which state do you live in?" }));
+    expect(state.queryByRole("button", { pressed: true })).toBeNull();
+    fireEvent.click(state.getByRole("button", { name: "Karnataka", pressed: false }));
+    expect(state.getByRole("button", { name: "Karnataka", pressed: true })).toBeDefined();
+    fireEvent.click(state.getByRole("button", { name: "Kerala", pressed: false }));
+    expect(state.getByRole("button", { name: "Karnataka", pressed: false })).toBeDefined();
+    expect(state.getByRole("button", { name: "Kerala", pressed: true })).toBeDefined();
+    expect(state.getAllByRole("button", { pressed: true })).toHaveLength(1);
   });
 });
 
