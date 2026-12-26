@@ -271,7 +271,6 @@
   --color-pending-soft: var(--pending-soft);
   --color-neutral-soft: var(--neutral-soft);
   --font-sans: var(--font-script-stack);
-  --font-mono: var(--font-geist-mono);
 }
 
 html {
@@ -457,6 +456,11 @@ input[type="number"]::-webkit-inner-spin-button {
 
 .step-enter {
   animation: step-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The phone's own font, for text that is not worth downloading a web font for. */
+.font-system {
+  font-family: ui-sans-serif, system-ui, sans-serif;
 }
 
 /*

@@ -127,19 +127,21 @@ defaults every font it loads to `preload: true`, which emits an eager fetch hint
 font on *every route*, whether or not that route's page contains any text in that script.
 Left at the default, a Tamil-speaking user on the questionnaire — a page that only ever
 renders Tamil and Latin text — would still eagerly download Odia, Malayalam, Gurmukhi,
-Arabic, and every other script's files too. `app/layout.tsx` sets `preload: false` on every
-script family except Hindi/Devanagari (the default language, `DEFAULT_LANGUAGE_CODE` in
-`lib/languages.ts`) and Geist (the base Latin UI font, needed on every route including the
-picker); those two keep the default preload since they're genuinely on the likely
-first-paint path.
+Arabic, and every other script's files too. So `app/layout.tsx` sets `preload: false` on every
+script family. Only the two Latin fonts, used on every page, are preloaded.
+
+Devanagari was once preloaded as well, because Hindi is the default language. That sent 120 KB
+ahead of the JavaScript on every page. On a slow connection the page appeared but could not be
+used until both had arrived. The "ह" in the header uses the phone's own font for the same reason:
+with the web font, that one letter would download all of Devanagari in every language.
 
 Measured against a local dev server (Chrome, actual response byte counts, not estimates):
 the language picker — which shows all thirteen native labels on one screen and is therefore
 the unavoidable worst case — loads 11 font files, **~860 KB**. A cold, direct visit to a
 single language's questionnaire page with no prior picker visit (e.g. Tamil, reached
 straight from a bookmarked or shared link) dropped from **~1.02 MB before this fix to ~219
-KB after it** — a ~79% reduction — because it now fetches only Tamil's own file plus the two
-always-preloaded Latin/Devanagari files, instead of eagerly fetching all thirteen scripts
+KB after it** — a ~79% reduction — because it fetched only Tamil's own file plus the
+preloaded Latin and (at that time) Devanagari files, instead of eagerly fetching all thirteen scripts
 regardless of what the page actually shows. **The picker's ~860 KB is real and largely
 irreducible** without changing what the picker shows (it genuinely renders all thirteen
 scripts at once); every page after it is not — and no longer is, since the `preload: false`

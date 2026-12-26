@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Plus_Jakarta_Sans, Geist, Geist_Mono } from "next/font/google";
+  Plus_Jakarta_Sans, Geist } from "next/font/google";
 import {
   Noto_Sans_Devanagari,
   Noto_Sans_Bengali,
@@ -36,12 +36,6 @@ const geistSans = Geist({
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 /**
  * One `next/font/google` family per script in the 13-language roster (see
  * `lib/languages.ts`), each restricted to its own script subset only — no `latin` or
@@ -62,13 +56,12 @@ const geistMono = Geist_Mono({
  * of whether that route's page actually contains any text in that script. Left at the
  * default, a Tamil-speaking user on the questionnaire (a single-script page) would still
  * eagerly download Odia, Malayalam, Gurmukhi, Arabic, and every other script's files. So
- * every family below except `notoDevanagari` sets `preload: false` — the CSS still ships,
+ * every family below sets `preload: false` — the CSS still ships,
  * and the browser still fetches that face the moment matching text is painted (fallback
  * flash is covered by `display: "swap"`), but nothing is fetched on a route that never
- * renders that script. `notoDevanagari` stays preloaded because Hindi
- * (`DEFAULT_LANGUAGE_CODE` in `lib/languages.ts`) is the app's default/likely first-paint
- * language; Geist (Latin) keeps `next/font`'s default preload too, since it is the base UI
- * font on every route including the language picker. The picker itself still fetches all
+ * renders that script. That includes Devanagari: preloading its 120 KB held back the
+ * JavaScript on every page, in every language, on a slow connection. Geist
+ * (Latin) keeps `next/font`'s default preload, since it is the base UI font on every route. The picker itself still fetches all
  * eleven scripts, because it is the one page that genuinely renders all thirteen native
  * labels at once — see the page-weight measurements in `docs/architecture.md`.
  */
@@ -76,6 +69,7 @@ const notoDevanagari = Noto_Sans_Devanagari({
   variable: "--font-noto-devanagari",
   subsets: ["devanagari"],
   weight: ["400", "700"],
+  preload: false,
   display: "swap",
 });
 const notoBengali = Noto_Sans_Bengali({
@@ -147,7 +141,6 @@ const notoArabic = Noto_Sans_Arabic({
 const SCRIPT_FONT_VARIABLES = [
   displaySans.variable,
   geistSans.variable,
-  geistMono.variable,
   notoDevanagari.variable,
   notoBengali.variable,
   notoTamil.variable,
@@ -239,11 +232,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               {/*
                 A small mark rather than an icon from the set: the wordmark's own first
                 letter, set in the accent fill. It reads as a logo at 32px on a cheap
-                screen, where a line icon would disappear.
+                screen, where a line icon would disappear. It uses the phone's own font:
+                naming the web font here would download all of Devanagari, on every page,
+                for one letter.
               */}
               <span
                 aria-hidden="true"
-                className="bubble bubble-square bg-accent-fill font-display text-xl font-extrabold text-accent-text shadow-[var(--shadow-sm)]"
+                className="bubble bubble-square bg-accent-fill font-system text-xl font-extrabold text-accent-text shadow-[var(--shadow-sm)]"
               >
                 ह
               </span>
@@ -257,7 +252,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   shared results link. The gloss is the word's own meaning.
                 */}
                 <span className="mt-1 hidden text-sm text-text-faint sm:block">
-                  <span lang="hi-IN">हक़दार</span>
+                  <span lang="hi-IN" className="font-system">हक़दार</span>
                   <span aria-hidden="true"> · </span>
                   <span lang="en-IN">the one entitled to it</span>
                 </span>
