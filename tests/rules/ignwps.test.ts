@@ -38,34 +38,21 @@ describe("ignwps", () => {
 
   it("fails at the lower age boundary (39 is below 40)", () => {
     const [d] = evaluate({ ...base, ageYears: 39 }, [scheme]);
-    expect(d.failed).toContain("age40to59");
+    expect(d.failed).toContain("age40");
   });
 
   it("passes exactly at the lower age threshold (40)", () => {
     const [d] = evaluate({ ...base, ageYears: 40 }, [scheme]);
-    expect(d.failed).not.toContain("age40to59");
+    expect(d.failed).not.toContain("age40");
   });
 
-  it("passes exactly at the upper age threshold (59)", () => {
-    const [d] = evaluate({ ...base, ageYears: 59 }, [scheme]);
-    expect(d.failed).not.toContain("age40to59");
+  it.each([59, 60, 67, 79, 80, 95])("has no upper age limit — a widow aged %i qualifies", (ageYears) => {
+    const [d] = evaluate({ ...base, ageYears }, [scheme]);
+    expect(d.outcome).toBe("qualifies");
   });
 
-  it("fails at the upper age boundary (60 is above 59 — she moves to IGNOAPS)", () => {
-    const [d] = evaluate({ ...base, ageYears: 60 }, [scheme]);
-    expect(d.failed).toContain("age40to59");
-    // Failing the test is not enough: the reach band must not re-admit her as a
-    // near miss. 60 is past the upper bound and she can never return to it.
-    expect(d.outcome).toBe("not_eligible");
-  });
-
-  it("is not a near miss for the spec's own demo persona, a 67-year-old widow", () => {
-    // The exact over-claim this guards: telling a 67-year-old widow she is "close to" a
-    // pension she is eight years past, with her husband's death certificate on the
-    // checklist and an office to visit for nothing.
-    const [d] = evaluate({ ...base, ageYears: 67 }, [scheme]);
-    expect(d.failed).toContain("age40to59");
-    expect(d.outcome).toBe("not_eligible");
+  it("states both amounts, since the pension rises at 80", () => {
+    expect(scheme.benefit).toMatch(/₹300 .*79.*₹500 .*80/);
   });
 
   it("is a near miss at the bottom of the within-reach band (37)", () => {
