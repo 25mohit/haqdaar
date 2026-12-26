@@ -72,7 +72,9 @@ export default function Question({
               aria-live="polite"
               className="font-display text-base font-bold tabular-nums text-text-muted"
             >
-              {step} / {stepTotal}
+              <bdi dir="ltr">
+                {step} / {stepTotal}
+              </bdi>
             </p>
             <Link
               href="/"
