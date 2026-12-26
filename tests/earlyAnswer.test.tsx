@@ -1,0 +1,56 @@
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
+
+const { langRef } = vi.hoisted(() => ({ langRef: { current: "en-IN" } }));
+vi.mock("next/navigation", () => ({
+  useParams: () => ({ lang: langRef.current }),
+  useRouter: () => ({ push: vi.fn() }),
+}));
+
+import Questionnaire from "@/app/[lang]/questions/page";
+import { t } from "@/content/i18n";
+
+afterEach(() => {
+  cleanup();
+  document.body.innerHTML = "";
+});
+
+/** What a slow phone does: shows the server's HTML, takes typing, and only then runs React. */
+function loadSlowly(langCode: string, typedEarly: string) {
+  langRef.current = langCode;
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(<Questionnaire />);
+  document.body.appendChild(container);
+  container.querySelector("input")!.value = typedEarly;
+  render(<Questionnaire />, { container, hydrate: true });
+  return {
+    input: () => container.querySelector("input")!,
+    next: () => screen.getByText(t(langCode, "nav.next")).closest("button")!,
+  };
+}
+
+describe("an answer typed before the page has finished loading", () => {
+  it.each(["en-IN", "hi-IN", "ur-IN"])("is kept and can be submitted (%s)", (langCode) => {
+    const { input, next } = loadSlowly(langCode, "65");
+    expect(input().value).toBe("65");
+    expect(next().disabled).toBe(false);
+
+    fireEvent.click(next());
+    expect(screen.getByText(t(langCode, "q.income.label"))).toBeDefined();
+    fireEvent.click(screen.getByText(t(langCode, "nav.back")));
+    expect(input().value).toBe("65");
+  });
+
+  it("is still checked: an impossible age cannot be submitted", () => {
+    const { input, next } = loadSlowly("en-IN", "650");
+    expect(input().value).toBe("650");
+    expect(next().disabled).toBe(true);
+  });
+
+  it("leaves an untouched box empty", () => {
+    const { input, next } = loadSlowly("en-IN", "");
+    expect(input().value).toBe("");
+    expect(next().disabled).toBe(true);
+  });
+});

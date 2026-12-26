@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Question from "@/components/Question";
 import { t, type MessageKey } from "@/content/i18n";
@@ -126,8 +126,22 @@ function NumberField({
   /** Fired on Enter, so the keypad's Go key advances the step. */
   onSubmit?: () => void;
 }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const checkedForEarlyTyping = useRef(false);
+
+  // The first question arrives as server HTML, so on a slow phone it can be typed into
+  // seconds before React is running. React leaves that text in the box but fires no change
+  // event for it, so the number was visible while the app believed nothing had been entered.
+  useEffect(() => {
+    if (checkedForEarlyTyping.current) return;
+    checkedForEarlyTyping.current = true;
+    const typed = inputRef.current?.value ?? "";
+    if (typed !== value) onChange(typed);
+  }, [value, onChange]);
+
   const field = (
     <input
+      ref={inputRef}
       type="number"
       inputMode="decimal"
       autoFocus
