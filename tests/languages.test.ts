@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import {
   LANGUAGES,
   DEFAULT_LANGUAGE_CODE,
@@ -30,14 +31,17 @@ describe("languages", () => {
     }
   });
 
-  it("flags every language except English as not yet reviewed by a native speaker", () => {
-    // This mechanically locks the spec constraint "unreviewed languages are labelled as
-    // such". Flipping a flag to true is then a deliberate, reviewable diff that has to be
-    // made at the same time as the i18n file's own `Native-speaker reviewed:` header.
+  it("keeps each review flag in step with the header of its translation file", () => {
+    // The header is for whoever reads the source; the flag puts the "translated by a
+    // computer" notice in front of the person using the app. They state one fact, so
+    // changing either without the other fails here.
     for (const lang of LANGUAGES) {
-      expect(lang.nativeSpeakerReviewed, `${lang.code}`).toBe(lang.code === "en-IN");
+      if (lang.code === "en-IN") continue;
+      const file = readFileSync(`content/i18n/${lang.code}.ts`, "utf8");
+      const header = file.match(/^\/\/ Native-speaker reviewed: (YES|NO)\b/);
+      expect(header, `${lang.code} has no review header`).not.toBeNull();
+      expect(lang.nativeSpeakerReviewed, lang.code).toBe(header![1] === "YES");
     }
-    expect(LANGUAGES.filter((l) => !l.nativeSpeakerReviewed)).toHaveLength(12);
   });
 
   it("recognises supported codes only", () => {
@@ -65,16 +69,9 @@ describe("languageForPath", () => {
   });
 });
 
-/**
- * The brief assumed Hindi was the human-verified language. It is not: English is the source
- * copy, written by hand, and every other language including Hindi is machine-translated and
- * carries the unreviewed header in its own file. The badge follows the flag, so it tells the
- * truth rather than the assumption.
- */
 describe("the verified badge tells the truth", () => {
-  it("marks English as verified and nothing else — Hindi included", () => {
-    const verified = LANGUAGES.filter((l) => l.nativeSpeakerReviewed).map((l) => l.code);
-    expect(verified).toEqual(["en-IN"]);
+  it("marks English, the source text, as verified", () => {
+    expect(LANGUAGES.find((l) => l.code === "en-IN")?.nativeSpeakerReviewed).toBe(true);
   });
 
   it("gives every language an English name, for a helper who cannot read the script", () => {

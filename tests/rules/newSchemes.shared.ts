@@ -20,7 +20,7 @@ export const YOUNG_WORKER: Answers = {
 /** Government domains, plus PFRDA — the statutory regulator that administers APY. */
 const OFFICIAL = /^https:\/\/([a-z0-9-]+\.)*((gov|nic)\.in|pfrda\.org\.in)\//;
 
-/** The README's per-scheme baseline: a source, documents, an office, a rejection reason. */
+/** The baseline for every scheme: a source, documents, an office, a rejection reason. */
 export function itHasTheBasics(scheme: Scheme) {
   it("cites at least one official source with a check date", () => {
     expect(scheme.sources.length).toBeGreaterThan(0);
