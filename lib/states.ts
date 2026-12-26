@@ -2,14 +2,10 @@
  * India's states and union territories, keyed by the 2-letter code the vehicle-registration /
  * postal convention uses. `AnswersSchema.stateCode` accepts 2-3 characters for this reason.
  *
- * Deliberate, documented gap: `content/i18n` has no per-language translation for these 36
- * proper nouns (only the question's own label/example were added for Task 11 — see the
- * task-11 report). Translating 36 place names across 13 scripts without native-speaker
- * review risks shipping wrong names, so the picker shows the English name, which is how
- * state names are printed on most Indian government paperwork regardless of the reader's
- * language. This is a narrower, bounded exception to the "no literal English" rule than
- * leaving the field free-text would be — see the task-11 report for the reasoning and a
- * follow-up recommendation.
+ * Known gap: `content/i18n` has no translation for these 36 names, so the picker shows them
+ * in English for every language. Machine-translating place names without a native-speaker
+ * review risks someone picking the wrong state, and most government paperwork prints the
+ * English name. Reviewed translations are welcome.
  */
 export type IndianState = { code: string; name: string };
 
